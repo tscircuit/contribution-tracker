@@ -24,6 +24,27 @@ export class CachedOctokit {
 
   constructor(options?: ConstructorParameters<typeof Octokit>[0]) {
     this.octokit = new Octokit(options)
+    this.octokit.hook.wrap("request", async (request, requestOptions) => {
+      const isRead = ["GET", "HEAD"].includes(requestOptions.method ?? "GET")
+      const maxRetries = 3
+      for (let attempt = 0; ; attempt++) {
+        try {
+          return await request(requestOptions)
+        } catch (error) {
+          const status = (error as { status?: number } | null)?.status
+          if (
+            !isRead ||
+            attempt >= maxRetries ||
+            ![500, 502, 503, 504].includes(status ?? 0)
+          ) {
+            throw error
+          }
+          const delay = 1000 * 2 ** attempt + Math.floor(Math.random() * 250)
+          console.warn(`GitHub API HTTP ${status}; retrying in ${delay}ms`)
+          await new Promise((resolve) => setTimeout(resolve, delay))
+        }
+      }
+    })
   }
 
   private async getCached<T>(
