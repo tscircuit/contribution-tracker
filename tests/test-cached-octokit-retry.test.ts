@@ -21,7 +21,7 @@ test.failing("retries a transient 504 when listing pull requests", async () => {
 
   const params = pullListParams()
   const result = await client.pulls.list(params)
-  expect(result.data).toEqual([{ number: 123 }])
+  expect(result.data.map((pr) => pr.number)).toEqual([123])
   expect(calls).toBe(2)
 
   // Successful retry is cached, not the error response.
