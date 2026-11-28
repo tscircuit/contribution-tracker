@@ -6,7 +6,7 @@ const pullListParams = () => ({
   repo: `retry-test-${crypto.randomUUID()}`,
 })
 
-test.failing("retries a transient 504 when listing pull requests", async () => {
+test("retries a transient 504 when listing pull requests", async () => {
   let calls = 0
   const client = new CachedOctokit({
     request: {
