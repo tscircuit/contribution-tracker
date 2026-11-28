@@ -320,11 +320,11 @@ describe("standard contribution evaluation", () => {
       "non_substantive_maintenance",
     ]) {
       const attributes = contributionAttributes({ [flag]: true })
-      const starRating = getContributionStarRatingFromAttributes(
+      const starRating = getContributionStarRatingFromAttributes({
         attributes,
-        "tscircuit/core",
-        5,
-      )
+        repo: "tscircuit/core",
+        manualStarRating: 5,
+      })
       expect(starRating).toBe(0)
       expect(
         getContributorScore({
@@ -344,49 +344,53 @@ describe("standard contribution evaluation", () => {
   })
   it("rates docs/test/CI-only fixes at one star and caps standalone reproductions at two", () => {
     expect(
-      getContributionStarRatingFromAttributes(
-        contributionAttributes({
+      getContributionStarRatingFromAttributes({
+        attributes: contributionAttributes({
           changes_runtime_implementation: false,
           only_docs_tests_or_ci: true,
         }),
-        "tscircuit/core",
-        5,
-      ),
+        repo: "tscircuit/core",
+        manualStarRating: 5,
+      }),
     ).toBe(1)
     expect(
-      getContributionStarRatingFromAttributes(
-        contributionAttributes({
+      getContributionStarRatingFromAttributes({
+        attributes: contributionAttributes({
           changes_runtime_implementation: false,
           only_reproduces_a_bug: true,
           high_quality_reproduction: true,
           has_relevant_regression_test: true,
         }),
-        "tscircuit/core",
-        5,
-      ),
+        repo: "tscircuit/core",
+        manualStarRating: 5,
+      }),
     ).toBe(2)
   })
   it("reduces demonstrated missing regression evidence by one star level", () => {
     expect(
-      getContributionStarRatingFromAttributes(
-        contributionAttributes({ missing_regression_evidence: true }),
-        "tscircuit/core",
-        3,
-      ),
+      getContributionStarRatingFromAttributes({
+        attributes: contributionAttributes({
+          missing_regression_evidence: true,
+        }),
+        repo: "tscircuit/core",
+        manualStarRating: 3,
+      }),
     ).toBe(2)
     expect(
-      getContributionStarRatingFromAttributes(
-        contributionAttributes({ missing_regression_evidence: true }),
-        "tscircuit/core",
-        1,
-      ),
+      getContributionStarRatingFromAttributes({
+        attributes: contributionAttributes({
+          missing_regression_evidence: true,
+        }),
+        repo: "tscircuit/core",
+        manualStarRating: 1,
+      }),
     ).toBe(0)
     expect(
-      getContributionStarRatingFromAttributes(
-        contributionAttributes(),
-        "tscircuit/core",
-        3,
-      ),
+      getContributionStarRatingFromAttributes({
+        attributes: contributionAttributes(),
+        repo: "tscircuit/core",
+        manualStarRating: 3,
+      }),
     ).toBe(3)
   })
   it("caps monthly sponsorships at $200, with the $300 exception, without increasing lower amounts", () => {
@@ -414,16 +418,17 @@ describe("standard contribution evaluation", () => {
   })
 })
 
+const rateContribution = (
+  attributes: Partial<PrAttributeSchema>,
+  manualRating?: AnalyzedPR["starRating"],
+) =>
+  getContributionStarRatingFromAttributes({
+    attributes: contributionAttributes(attributes),
+    repo: "tscircuit/core",
+    manualStarRating: manualRating,
+  })
+
 describe("impact and demonstrated regression quality", () => {
-  const rate = (
-    attributes: Partial<PrAttributeSchema>,
-    manualRating?: AnalyzedPR["starRating"],
-  ) =>
-    getContributionStarRatingFromAttributes(
-      contributionAttributes(attributes),
-      "tscircuit/core",
-      manualRating,
-    )
   const strongFix = {
     changes_runtime_implementation: true,
     major_library_algorithm_contribution: true,
@@ -432,36 +437,42 @@ describe("impact and demonstrated regression quality", () => {
     has_relevant_regression_test: true,
   }
   it("requires substantial impact and meaningful coverage for automatic major credit", () => {
-    expect(rate(strongFix)).toBe(3)
+    expect(rateContribution(strongFix)).toBe(3)
     expect(
-      rate({
+      rateContribution({
         ...strongFix,
         has_relevant_regression_test: false,
         has_relevant_visual_snapshot: true,
         visual_snapshot_required: true,
       }),
     ).toBe(3)
-    expect(rate({ ...strongFix, substantial_impact: false })).toBe(2)
-    expect(rate({ ...strongFix, has_relevant_regression_test: false })).toBe(2)
+    expect(rateContribution({ ...strongFix, substantial_impact: false })).toBe(
+      2,
+    )
+    expect(
+      rateContribution({ ...strongFix, has_relevant_regression_test: false }),
+    ).toBe(2)
   })
   it("requires relevant snapshots for visual fixes without requiring screenshots for nonvisual fixes", () => {
-    expect(rate({ ...strongFix, visual_snapshot_required: false })).toBe(3)
     expect(
-      rate({
+      rateContribution({ ...strongFix, visual_snapshot_required: false }),
+    ).toBe(3)
+    expect(
+      rateContribution({
         ...strongFix,
         visual_snapshot_required: true,
         has_relevant_visual_snapshot: true,
       }),
     ).toBe(3)
     expect(
-      rate({
+      rateContribution({
         ...strongFix,
         visual_snapshot_required: true,
         has_relevant_visual_snapshot: false,
       }),
     ).toBe(2)
     expect(
-      rate({
+      rateContribution({
         ...strongFix,
         has_relevant_regression_test: false,
         visual_snapshot_required: true,
@@ -476,11 +487,15 @@ describe("impact and demonstrated regression quality", () => {
       regression_test_required: true,
       has_relevant_regression_test: true,
     }
-    expect(rate(repro)).toBe(1)
-    expect(rate({ ...repro, high_quality_reproduction: true })).toBe(1)
-    expect(rate({ ...repro, high_quality_reproduction: true }, 2)).toBe(2)
+    expect(rateContribution(repro)).toBe(1)
     expect(
-      rate(
+      rateContribution({ ...repro, high_quality_reproduction: true }),
+    ).toBe(1)
+    expect(
+      rateContribution({ ...repro, high_quality_reproduction: true }, 2),
+    ).toBe(2)
+    expect(
+      rateContribution(
         {
           ...repro,
           high_quality_reproduction: true,
@@ -491,13 +506,15 @@ describe("impact and demonstrated regression quality", () => {
       ),
     ).toBe(1)
     expect(
-      rate({
+      rateContribution({
         ...repro,
         high_quality_reproduction: true,
         has_relevant_regression_test: false,
       }),
     ).toBe(0)
-    expect(rate({ ...repro, non_substantive_maintenance: true })).toBe(0)
+    expect(
+      rateContribution({ ...repro, non_substantive_maintenance: true }),
+    ).toBe(0)
   })
   it("keeps snapshot paths in evaluation input without flooding it with SVG payloads or lockfiles", () => {
     const diff =
@@ -534,7 +551,10 @@ it("never gives implementation-major credit to test-only work", () => {
     has_relevant_regression_test: true,
   })
   expect(
-    getContributionStarRatingFromAttributes(attributes, "tscircuit/core"),
+    getContributionStarRatingFromAttributes({
+      attributes,
+      repo: "tscircuit/core",
+    }),
   ).toBe(1)
 })
 
@@ -618,13 +638,16 @@ describe("impact versus regression coverage", () => {
       has_relevant_regression_test: true,
     }
     expect(
-      getContributionStarRatingFromAttributes(fix, "tscircuit/checks"),
+      getContributionStarRatingFromAttributes({
+        attributes: fix,
+        repo: "tscircuit/checks",
+      }),
     ).toBe(2)
     expect(
-      getContributionStarRatingFromAttributes(
-        { ...fix, reproduces_and_fixes_a_bug: true },
-        "tscircuit/checks",
-      ),
+      getContributionStarRatingFromAttributes({
+        attributes: { ...fix, reproduces_and_fixes_a_bug: true },
+        repo: "tscircuit/checks",
+      }),
     ).toBe(2)
   })
 
@@ -636,26 +659,32 @@ describe("impact versus regression coverage", () => {
       substantial_impact: true,
       has_relevant_regression_test: true,
     }
-    expect(getContributionStarRatingFromAttributes(fix, "tscircuit/core")).toBe(
-      1,
-    )
     expect(
-      getContributionStarRatingFromAttributes(fix, "tscircuit/checks"),
+      getContributionStarRatingFromAttributes({
+        attributes: fix,
+        repo: "tscircuit/core",
+      }),
+    ).toBe(1)
+    expect(
+      getContributionStarRatingFromAttributes({
+        attributes: fix,
+        repo: "tscircuit/checks",
+      }),
     ).toBe(1)
   })
 
   it("retains major credit for substantial tested algorithm work", () => {
     expect(
-      getContributionStarRatingFromAttributes(
-        {
+      getContributionStarRatingFromAttributes({
+        attributes: {
           ...attributes,
           changes_runtime_implementation: true,
           substantial_impact: true,
           major_library_algorithm_contribution: true,
           has_relevant_regression_test: true,
         },
-        "tscircuit/checks",
-      ),
+        repo: "tscircuit/checks",
+      }),
     ).toBe(3)
   })
 })
@@ -686,7 +715,10 @@ diff --git a/src/solve.ts b/src/solve.ts
     expect(result.changes_runtime_implementation).toBe(true)
     expect(result.only_dependency_update).toBe(false)
     expect(
-      getContributionStarRatingFromAttributes(result, "tscircuit/solver"),
+      getContributionStarRatingFromAttributes({
+        attributes: result,
+        repo: "tscircuit/solver",
+      }),
     ).toBe(1)
     expect(
       getContributorScore({
@@ -713,7 +745,10 @@ diff --git a/src/solve.ts b/src/solve.ts
     expect(result.changes_runtime_implementation).toBe(false)
     expect(result.only_dependency_update).toBe(true)
     expect(
-      getContributionStarRatingFromAttributes(result, "tscircuit/solver"),
+      getContributionStarRatingFromAttributes({
+        attributes: result,
+        repo: "tscircuit/solver",
+      }),
     ).toBe(0)
   })
 })

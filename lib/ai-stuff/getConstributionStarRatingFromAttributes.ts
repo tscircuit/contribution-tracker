@@ -1,11 +1,15 @@
 import type { StarRating } from "lib/types"
 import type { PrAttributeSchema } from "./pr-attributes"
 
-const getBaseContributionStarRating = (
-  a: PrAttributeSchema,
-  repo: string,
-  manualStarRating?: StarRating,
-): StarRating => {
+function getBaseContributionStarRating({
+  attributes,
+  repo,
+  manualStarRating,
+}: {
+  attributes: PrAttributeSchema
+  repo: string
+  manualStarRating?: StarRating
+}): StarRating {
   if (
     repo === "tscircuit/circuit-json-to-altium" ||
     repo === "tscircuit/circuit-json-to-kicad"
@@ -18,25 +22,25 @@ const getBaseContributionStarRating = (
   let maxRating = 3
   let score = 1
 
-  if (a.only_dependency_update) score *= 0.5
-  if (a.bad_title) score *= 0.5
+  if (attributes.only_dependency_update) score *= 0.5
+  if (attributes.bad_title) score *= 0.5
 
-  if (a.mostly_style) score *= 0.5
+  if (attributes.mostly_style) score *= 0.5
 
-  if (a.fixes_subtle_important_bug) score *= 1.5
-  if (a.only_reproduces_a_bug) score *= 0.75
+  if (attributes.fixes_subtle_important_bug) score *= 1.5
+  if (attributes.only_reproduces_a_bug) score *= 0.75
 
-  if (a.only_adds_autorouter_fixtures) maxRating = 1
-  if (a.minor_developer_experience_improvement) maxRating = 1
-  if (a.major_autorouter_bug_fix) return 3
-  if (a.major_library_algorithm_contribution) return 3
+  if (attributes.only_adds_autorouter_fixtures) maxRating = 1
+  if (attributes.minor_developer_experience_improvement) maxRating = 1
+  if (attributes.major_autorouter_bug_fix) return 3
+  if (attributes.major_library_algorithm_contribution) return 3
 
-  if (a.major_experience_improvement) score *= 2
-  if (a.fixes_schematic_representation) score *= 0.6
-  if (a.improves_parts_engine) score *= 1.5
+  if (attributes.major_experience_improvement) score *= 2
+  if (attributes.fixes_schematic_representation) score *= 0.6
+  if (attributes.improves_parts_engine) score *= 1.5
   // Regression coverage validates a fix; it does not multiply its impact.
-  if (a.new_page_or_component) score *= 1.25
-  if (a.major_improvement_to_core_data_modeling) score *= 1.6
+  if (attributes.new_page_or_component) score *= 1.25
+  if (attributes.major_improvement_to_core_data_modeling) score *= 1.6
 
   return Math.min(maxRating, Math.round(score)) as StarRating
 }
@@ -52,11 +56,15 @@ export function isNonContribution(
   )
 }
 
-export function getContributionStarRatingFromAttributes(
-  attributes: PrAttributeSchema,
-  repo: string,
-  manualStarRating?: StarRating,
-): StarRating {
+export function getContributionStarRatingFromAttributes({
+  attributes,
+  repo,
+  manualStarRating,
+}: {
+  attributes: PrAttributeSchema
+  repo: string
+  manualStarRating?: StarRating
+}): StarRating {
   if (isNonContribution(attributes)) return 0
   const regressionEvidence =
     attributes.has_relevant_regression_test ||
@@ -73,7 +81,11 @@ export function getContributionStarRatingFromAttributes(
     !reproduction
   )
     return 1
-  let stars = getBaseContributionStarRating(attributes, repo, manualStarRating)
+  let stars = getBaseContributionStarRating({
+    attributes,
+    repo,
+    manualStarRating,
+  })
   if (reproduction) {
     // Two stars require an actionable diagnostic case, not just another fixture.
     stars = Math.min(

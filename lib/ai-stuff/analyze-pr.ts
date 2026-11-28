@@ -9,7 +9,7 @@ import type { MergedPullRequest } from "lib/types"
 import type { AnalyzedPR } from "lib/types"
 import { generateAnalyzePRPrompt } from "lib/ai-stuff/prompts"
 import { generateAiObjectCached } from "./sdk"
-import { pr_attribute_schema } from "./pr-attributes"
+import { pr_attribute_schema, type PrAttributeSchema } from "./pr-attributes"
 import { getContributionStarRatingFromAttributes } from "./getConstributionStarRatingFromAttributes"
 
 const prSchema = z
@@ -45,11 +45,11 @@ export async function analyzePRWithAI(
     debug: `PR #${pr.number} - ${pr.title} by ${pr.user.login} in ${repo}`,
   })
   const attributes = normalizeContributionAttributes(result.object, pr.diff)
-  const starRating = getContributionStarRatingFromAttributes(
+  const starRating = getContributionStarRatingFromAttributes({
     attributes,
     repo,
-    pr.manualStarRating,
-  )
+    manualStarRating: pr.manualStarRating,
+  })
   return {
     ...attributes,
     description: cleanDescription(result.object.description),
@@ -71,9 +71,10 @@ export async function analyzePRWithAI(
   }
 }
 
-export function normalizeContributionAttributes<
-  T extends import("./pr-attributes").PrAttributeSchema,
->(input: T, diff: string): T {
+export function normalizeContributionAttributes<T extends PrAttributeSchema>(
+  input: T,
+  diff: string,
+): T {
   const attributes = {
     ...input,
     changes_runtime_implementation:

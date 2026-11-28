@@ -5,7 +5,9 @@ import {
   type PrAttributeSchema,
 } from "lib/ai-stuff/pr-attributes"
 
-const attributes = (value: boolean): PrAttributeSchema =>
+const createConverterAttributes = (
+  hasMajorImpact: boolean,
+): PrAttributeSchema =>
   Object.fromEntries(
     Object.keys(PR_ATTRIBUTES).map((key) => [
       key,
@@ -16,7 +18,7 @@ const attributes = (value: boolean): PrAttributeSchema =>
               "substantial_impact",
               "has_relevant_regression_test",
             ].includes(key)
-          ? value
+          ? hasMajorImpact
           : false,
     ]),
   ) as PrAttributeSchema
@@ -28,21 +30,27 @@ describe("format converter PR scoring", () => {
   ]) {
     it(`always rates PRs to ${repo} as tiny`, () => {
       expect(
-        getContributionStarRatingFromAttributes(attributes(false), repo),
+        getContributionStarRatingFromAttributes({
+          attributes: createConverterAttributes(false),
+          repo,
+        }),
       ).toBe(1)
       expect(
-        getContributionStarRatingFromAttributes(attributes(true), repo),
+        getContributionStarRatingFromAttributes({
+          attributes: createConverterAttributes(true),
+          repo,
+        }),
       ).toBe(1)
     })
 
     it(`overrides manual ratings for ${repo}`, () => {
       for (const rating of [0, 1, 2, 3, 4, 5] as const) {
         expect(
-          getContributionStarRatingFromAttributes(
-            attributes(true),
+          getContributionStarRatingFromAttributes({
+            attributes: createConverterAttributes(true),
             repo,
-            rating,
-          ),
+            manualStarRating: rating,
+          }),
         ).toBe(1)
       }
     })
@@ -51,16 +59,30 @@ describe("format converter PR scoring", () => {
   it("preserves automatic and manual ratings for other repositories", () => {
     const repo = "tscircuit/core"
     expect(
-      getContributionStarRatingFromAttributes(attributes(false), repo),
+      getContributionStarRatingFromAttributes({
+        attributes: createConverterAttributes(false),
+        repo,
+      }),
     ).toBe(1)
     expect(
-      getContributionStarRatingFromAttributes(attributes(true), repo),
+      getContributionStarRatingFromAttributes({
+        attributes: createConverterAttributes(true),
+        repo,
+      }),
     ).toBe(3)
     expect(
-      getContributionStarRatingFromAttributes(attributes(true), repo, 0),
+      getContributionStarRatingFromAttributes({
+        attributes: createConverterAttributes(true),
+        repo,
+        manualStarRating: 0,
+      }),
     ).toBe(0)
     expect(
-      getContributionStarRatingFromAttributes(attributes(false), repo, 5),
+      getContributionStarRatingFromAttributes({
+        attributes: createConverterAttributes(false),
+        repo,
+        manualStarRating: 5,
+      }),
     ).toBe(5)
   })
 })
