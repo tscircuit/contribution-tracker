@@ -89,6 +89,7 @@ export function normalizeContributionAttributes<
   }
   if (isDependencyOnlyDiff(diff)) attributes.only_dependency_update = true
   if (attributes.changes_runtime_implementation) {
+    attributes.only_dependency_update = false
     attributes.only_reproduces_a_bug = false
     attributes.only_adds_autorouter_fixtures = false
     attributes.only_docs_tests_or_ci = false

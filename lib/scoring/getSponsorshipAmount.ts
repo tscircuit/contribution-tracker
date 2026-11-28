@@ -139,8 +139,12 @@ export function getSponsorshipAmount({
     }
   }
 
-  const cap =
-    MONTHLY_SPONSORSHIP_CAP_EXCEPTIONS[username?.toLowerCase() ?? ""] ??
-    MONTHLY_SPONSORSHIP_CAP
+  const normalizedUsername = username?.toLowerCase() ?? ""
+  const cap = Object.hasOwn(
+    MONTHLY_SPONSORSHIP_CAP_EXCEPTIONS,
+    normalizedUsername,
+  )
+    ? MONTHLY_SPONSORSHIP_CAP_EXCEPTIONS[normalizedUsername]
+    : MONTHLY_SPONSORSHIP_CAP
   return Math.min(baseAmount + maintainerBase, cap)
 }

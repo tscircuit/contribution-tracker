@@ -1,3 +1,4 @@
+import { normalizeContributionAttributes } from "../lib/ai-stuff/analyze-pr"
 import {
   hasRuntimeCodeChanges,
   hasMatchingAutomatedVisualSnapshot,
@@ -657,4 +658,86 @@ describe("impact versus regression coverage", () => {
       ),
     ).toBe(3)
   })
+})
+
+describe("contradictory dependency classification", () => {
+  const attributes = Object.fromEntries(
+    Object.keys(PR_ATTRIBUTES).map((name) => [name, false]),
+  ) as PrAttributeSchema
+
+  it("credits proven implementation changes despite a dependency-only model flag", () => {
+    const diff = filterDiff(`diff --git a/package.json b/package.json
+--- a/package.json
++++ b/package.json
+@@ -1 +1 @@
+-  "solver": "1.0.0"
++  "solver": "2.0.0"
+diff --git a/src/solve.ts b/src/solve.ts
+--- a/src/solve.ts
++++ b/src/solve.ts
+@@ -1 +1 @@
+-export const solve = () => null
++export const solve = () => ({ solved: true })
+`)
+    const result = normalizeContributionAttributes<PrAttributeSchema>(
+      { ...attributes, only_dependency_update: true },
+      diff,
+    )
+    expect(result.changes_runtime_implementation).toBe(true)
+    expect(result.only_dependency_update).toBe(false)
+    expect(
+      getContributionStarRatingFromAttributes(result, "tscircuit/solver"),
+    ).toBe(1)
+    expect(
+      getContributorScore({
+        contributorPRs: [
+          { ...result, starRating: 1, impact: "Tiny" } as AnalyzedPR,
+        ],
+        contributorStats: undefined,
+      }).score,
+    ).toBe(1)
+  })
+
+  it("keeps genuine dependency-only updates at zero points", () => {
+    const diff = filterDiff(`diff --git a/package.json b/package.json
+--- a/package.json
++++ b/package.json
+@@ -1 +1 @@
+-  "solver": "1.0.0"
++  "solver": "2.0.0"
+`)
+    const result = normalizeContributionAttributes<PrAttributeSchema>(
+      { ...attributes, changes_runtime_implementation: true },
+      diff,
+    )
+    expect(result.changes_runtime_implementation).toBe(false)
+    expect(result.only_dependency_update).toBe(true)
+    expect(
+      getContributionStarRatingFromAttributes(result, "tscircuit/solver"),
+    ).toBe(0)
+  })
+})
+
+it("uses the default cap for inherited object-property usernames", () => {
+  for (const username of [
+    "constructor",
+    "toString",
+    "__proto__",
+    "CONSTRUCTOR",
+  ]) {
+    const amount = getSponsorshipAmount({
+      weeklyStars: [3, 3, 3, 3],
+      highScore: 100,
+      username,
+    })
+    expect(Number.isFinite(amount)).toBe(true)
+    expect(amount).toBe(200)
+  }
+  expect(
+    getSponsorshipAmount({
+      weeklyStars: [3, 3, 3, 3],
+      highScore: 100,
+      username: "MOHAN-BEE",
+    }),
+  ).toBe(300)
 })
