@@ -1,9 +1,3 @@
-import {
-  hasOnlySupportingFileChanges,
-  hasRuntimeCodeChanges,
-  hasMatchingAutomatedVisualSnapshot,
-  isDependencyOnlyDiff,
-} from "../data-processing/filter-diff"
 import { z } from "zod"
 import type { MergedPullRequest } from "lib/types"
 import type { AnalyzedPR } from "lib/types"
@@ -44,7 +38,7 @@ export async function analyzePRWithAI(
     prompt: generateAnalyzePRPrompt(pr, repo),
     debug: `PR #${pr.number} - ${pr.title} by ${pr.user.login} in ${repo}`,
   })
-  const attributes = normalizeContributionAttributes(result.object, pr.diff)
+  const attributes = normalizeContributionAttributes(result.object)
   const starRating = getContributionStarRatingFromAttributes({
     attributes,
     repo,
@@ -73,22 +67,8 @@ export async function analyzePRWithAI(
 
 export function normalizeContributionAttributes<T extends PrAttributeSchema>(
   input: T,
-  diff: string,
 ): T {
-  const attributes = {
-    ...input,
-    changes_runtime_implementation:
-      hasOnlySupportingFileChanges(diff) || isDependencyOnlyDiff(diff)
-        ? false
-        : hasRuntimeCodeChanges(diff) || input.changes_runtime_implementation,
-  }
-  if (
-    attributes.has_relevant_regression_test &&
-    hasMatchingAutomatedVisualSnapshot(diff)
-  ) {
-    attributes.has_relevant_visual_snapshot = true
-  }
-  if (isDependencyOnlyDiff(diff)) attributes.only_dependency_update = true
+  const attributes = { ...input }
   if (attributes.changes_runtime_implementation) {
     attributes.only_dependency_update = false
     attributes.only_reproduces_a_bug = false

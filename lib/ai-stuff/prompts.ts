@@ -18,7 +18,7 @@ RULES
 - Genuine doc/test/CI repairs are minor. Tests ABOUT code are not runtime implementation.
 - Reproductions need no fix. They demonstrate an existing failure; never call a missing fix a test gap.
 - A focused assertion for the claimed case is sufficient; do not demand every possible edge case.
-- Known automated assertions include toMatchSolverSnapshot, toMatchGraphicsSvg, toMatchSvgSnapshot and inline snapshots. A focused bug test with one of these plus its matching listed artifact demonstrates automated visual coverage. Omitted SVG payload is not missing coverage. A bare image/path or manual screenshot alone is insufficient.
+- Known automated assertions include toMatchSolverSnapshot, toMatchGraphicsSvg, toMatchSvgSnapshot and inline snapshots. Inspect what the test executes and asserts: a matcher name or matching artifact filename alone does not establish relevant coverage. Omitted SVG payload is not missing coverage. A bare image/path or manual screenshot alone is insufficient.
 - No screenshot needed for errors/crashes, parsing, schemas, metadata or performance when assertions cover behavior.
 - Major impact requires broad/critical runtime benefit, not a narrow visual/metadata/UI fix with good tests.
 - Generic build/typecheck success is not regression evidence. Do not invent tests or claim execution.

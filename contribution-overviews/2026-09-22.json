@@ -47,10 +47,10 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 0,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 46.5,
+    "score": 46,
     "major": 9,
     "minor": 4,
-    "tiny": 3,
+    "tiny": 2,
     "stars": "⭐⭐"
   },
   "Abse2001": {
@@ -88,11 +88,11 @@
         ]
       }
     ],
-    "score": 26,
-    "major": 2,
+    "score": 10,
+    "major": 1,
     "minor": 2,
-    "tiny": 3,
-    "stars": "⭐⭐"
+    "tiny": 1,
+    "stars": "⭐"
   },
   "AnasSarkiz": {
     "githubId": 72264380,
@@ -142,7 +142,7 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 9,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 26,
+    "score": 18,
     "major": 3,
     "minor": 1,
     "tiny": 3,
@@ -167,10 +167,10 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 1,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 10,
+    "score": 8,
     "major": 0,
-    "minor": 3,
-    "tiny": 3,
+    "minor": 1,
+    "tiny": 5,
     "stars": "⭐"
   },
   "ElijahBare": {
@@ -239,25 +239,10 @@
     "reviewsReceived": 16,
     "rejectionsReceived": 1,
     "approvalsReceived": 11,
-    "staffReviewedPrs": 2,
+    "staffReviewedPrs": 0,
     "staffRejectionsReceived": 0,
-    "staffApprovalsReceived": 2,
-    "staffReviewedPrLinks": [
-      {
-        "number": 4130,
-        "url": "https://github.com/tscircuit/core/pull/4130",
-        "title": "use graphical body bounds for custom schematic symbols",
-        "staffApprovals": 1,
-        "staffRejections": 0
-      },
-      {
-        "number": 104,
-        "url": "https://github.com/tscircuit/circuit-json-schematic-placement-analysis/pull/104",
-        "title": "fix: preserve series power-path diode orientation",
-        "staffApprovals": 1,
-        "staffRejections": 0
-      }
-    ],
+    "staffApprovalsReceived": 0,
+    "staffReviewedPrLinks": [],
     "approvalsGiven": 0,
     "rejectionsGiven": 0,
     "prsOpened": 11,
@@ -267,11 +252,11 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 0,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 11.5,
+    "score": 7.5,
     "major": 0,
-    "minor": 4,
-    "tiny": 4,
-    "stars": "⭐⭐"
+    "minor": 1,
+    "tiny": 6,
+    "stars": "⭐"
   },
   "JoeJoeflyn": {
     "githubId": 87302343,
@@ -299,21 +284,14 @@
     "reviewsReceived": 10,
     "rejectionsReceived": 0,
     "approvalsReceived": 10,
-    "staffReviewedPrs": 2,
+    "staffReviewedPrs": 1,
     "staffRejectionsReceived": 0,
-    "staffApprovalsReceived": 2,
+    "staffApprovalsReceived": 1,
     "staffReviewedPrLinks": [
       {
         "number": 100,
         "url": "https://github.com/tscircuit/copper-pour-solver/pull/100",
         "title": "fix rectangular hole copper-pour clearance",
-        "staffApprovals": 1,
-        "staffRejections": 0
-      },
-      {
-        "number": 91,
-        "url": "https://github.com/tscircuit/altium-to-circuit-json/pull/91",
-        "title": "Skip hidden Altium component silkscreen text",
         "staffApprovals": 1,
         "staffRejections": 0
       }
@@ -327,10 +305,10 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 0,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 15,
+    "score": 11,
     "major": 0,
-    "minor": 5,
-    "tiny": 5,
+    "minor": 3,
+    "tiny": 6,
     "stars": "⭐⭐"
   },
   "Lathikaa-S": {
@@ -490,10 +468,10 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 8,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 46,
+    "score": 44,
     "major": 4,
     "minor": 9,
-    "tiny": 12,
+    "tiny": 9,
     "stars": "⭐⭐"
   },
   "PINYOPATTANAWASANPORN": {
@@ -584,11 +562,11 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 19,
     "distinctPrsReviewedAsCodeOwner": 1,
-    "score": 63,
+    "score": 48,
     "major": 5,
     "minor": 8,
-    "tiny": 14,
-    "stars": "⭐⭐⭐"
+    "tiny": 11,
+    "stars": "⭐⭐"
   },
   "Strohutt": {
     "githubId": 84200776,
@@ -629,10 +607,10 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 0,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 20,
-    "major": 2,
-    "minor": 5,
-    "tiny": 2,
+    "score": 11.5,
+    "major": 0,
+    "minor": 4,
+    "tiny": 4,
     "stars": "⭐⭐"
   },
   "ayoubharrab95-bit": {
@@ -818,10 +796,10 @@
         ]
       }
     ],
-    "score": 93,
+    "score": 92,
     "major": 17,
     "minor": 6,
-    "tiny": 18,
+    "tiny": 11,
     "stars": "👑"
   },
   "infosbighouse-glitch": {
@@ -930,25 +908,10 @@
     "reviewsReceived": 14,
     "rejectionsReceived": 0,
     "approvalsReceived": 13,
-    "staffReviewedPrs": 2,
+    "staffReviewedPrs": 0,
     "staffRejectionsReceived": 0,
-    "staffApprovalsReceived": 2,
-    "staffReviewedPrLinks": [
-      {
-        "number": 593,
-        "url": "https://github.com/tscircuit/jlcsearch/pull/593",
-        "title": "recognize pin structure when deriving header rows",
-        "staffApprovals": 1,
-        "staffRejections": 0
-      },
-      {
-        "number": 1248,
-        "url": "https://github.com/tscircuit/schematic-trace-solver/pull/1248",
-        "title": "remove redundant bends from earlier label detours",
-        "staffApprovals": 1,
-        "staffRejections": 0
-      }
-    ],
+    "staffApprovalsReceived": 0,
+    "staffReviewedPrLinks": [],
     "approvalsGiven": 2,
     "rejectionsGiven": 0,
     "prsOpened": 42,
@@ -958,11 +921,11 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 1,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 53,
-    "major": 4,
-    "minor": 12,
-    "tiny": 16,
-    "stars": "⭐⭐⭐"
+    "score": 31,
+    "major": 0,
+    "minor": 9,
+    "tiny": 15,
+    "stars": "⭐⭐"
   },
   "ntoledo319": {
     "githubId": 177805862,
@@ -1143,10 +1106,10 @@
         ]
       }
     ],
-    "score": 217,
-    "major": 40,
-    "minor": 22,
-    "tiny": 22,
+    "score": 215,
+    "major": 39,
+    "minor": 23,
+    "tiny": 16,
     "stars": "👑👑👑"
   },
   "techmannih": {
@@ -1198,10 +1161,10 @@
         ]
       }
     ],
-    "score": 31,
+    "score": 25,
     "major": 1,
     "minor": 8,
-    "tiny": 10,
+    "tiny": 4,
     "stars": "⭐⭐"
   },
   "trixie010": {
@@ -1248,11 +1211,11 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 0,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 20,
+    "score": 5,
     "major": 1,
     "minor": 0,
-    "tiny": 477,
-    "stars": "⭐⭐"
+    "tiny": 1,
+    "stars": "⭐"
   },
   "wroscoe": {
     "githubId": 147582,

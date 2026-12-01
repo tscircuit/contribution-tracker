@@ -1,13 +1,5 @@
 import { normalizeContributionAttributes } from "../lib/ai-stuff/analyze-pr"
-import {
-  hasRuntimeCodeChanges,
-  hasMatchingAutomatedVisualSnapshot,
-} from "../lib/data-processing/filter-diff"
-import {
-  filterDiff,
-  hasOnlySupportingFileChanges,
-  isDependencyOnlyDiff,
-} from "../lib/data-processing/filter-diff"
+import { filterDiff } from "../lib/data-processing/filter-diff"
 import { generateAnalyzePRPrompt } from "../lib/ai-stuff/prompts"
 import { describe, expect, it } from "bun:test"
 import { getContributorScore } from "lib/scoring/getContributorScore"
@@ -573,57 +565,6 @@ it("keeps regression assertions before large fixture dumps", () => {
   expect(filtered.indexOf("toThrow")).toBeLessThan(filtered.indexOf("fixture"))
 })
 
-it("recognizes test-only changes from actual paths rather than trusting a runtime claim", () => {
-  const testOnly =
-    "diff --git a/tests/repro.test.ts b/tests/repro.test.ts\n+expect(bug()).toBe(true)\ndiff --git a/tests/fixtures/input.json b/tests/fixtures/input.json\n+{}"
-  expect(hasOnlySupportingFileChanges(testOnly)).toBe(true)
-  expect(
-    hasOnlySupportingFileChanges(
-      testOnly + "\ndiff --git a/lib/solver.ts b/lib/solver.ts\n+fixed()",
-    ),
-  ).toBe(false)
-  expect(hasOnlySupportingFileChanges("")).toBe(false)
-})
-
-it("keeps pure dependency integrations at zero even with supporting regression tests", () => {
-  const dep =
-    'diff --git a/package.json b/package.json\n-  "solver": "0.0.1",\n+  "solver": "0.0.2",\ndiff --git a/tests/repro.test.ts b/tests/repro.test.ts\n+expect(solver()).toMatchSnapshot()'
-  expect(isDependencyOnlyDiff(dep)).toBe(true)
-  expect(
-    isDependencyOnlyDiff(
-      dep + "\ndiff --git a/lib/solver.ts b/lib/solver.ts\n+newAlgorithm()",
-    ),
-  ).toBe(false)
-  expect(
-    isDependencyOnlyDiff(
-      'diff --git a/package.json b/package.json\n-  "main": "missing.js",\n+  "main": "lib/index.js",',
-    ),
-  ).toBe(false)
-})
-
-it("checks simple runtime and matching-snapshot facts locally", () => {
-  const test =
-    "diff --git a/tests/layout.test.ts b/tests/layout.test.ts\n+expect(solver).toMatchSolverSnapshot(import.meta.path)"
-  expect(hasRuntimeCodeChanges(test)).toBe(false)
-  expect(
-    hasRuntimeCodeChanges(
-      test + "\ndiff --git a/lib/solver.ts b/lib/solver.ts\n+fixed()",
-    ),
-  ).toBe(true)
-  expect(
-    hasMatchingAutomatedVisualSnapshot(
-      "[Visual artifact changed: tests/__snapshots__/layout.snap.svg; content omitted]\n" +
-        test,
-    ),
-  ).toBe(true)
-  expect(
-    hasMatchingAutomatedVisualSnapshot(
-      "[Visual artifact changed: tests/__snapshots__/unrelated.snap.svg; content omitted]\n" +
-        test,
-    ),
-  ).toBe(false)
-})
-
 describe("impact versus regression coverage", () => {
   const attributes = Object.fromEntries(
     Object.keys(PR_ATTRIBUTES).map((name) => [name, false]),
@@ -689,30 +630,14 @@ describe("impact versus regression coverage", () => {
   })
 })
 
-describe("contradictory dependency classification", () => {
-  const attributes = Object.fromEntries(
-    Object.keys(PR_ATTRIBUTES).map((name) => [name, false]),
-  ) as PrAttributeSchema
-
-  it("credits proven implementation changes despite a dependency-only model flag", () => {
-    const diff = filterDiff(`diff --git a/package.json b/package.json
---- a/package.json
-+++ b/package.json
-@@ -1 +1 @@
--  "solver": "1.0.0"
-+  "solver": "2.0.0"
-diff --git a/src/solve.ts b/src/solve.ts
---- a/src/solve.ts
-+++ b/src/solve.ts
-@@ -1 +1 @@
--export const solve = () => null
-+export const solve = () => ({ solved: true })
-`)
+describe("evidence classifications without filename overrides", () => {
+  it("resolves a dependency-only contradiction from the runtime assessment", () => {
     const result = normalizeContributionAttributes<PrAttributeSchema>(
-      { ...attributes, only_dependency_update: true },
-      diff,
+      contributionAttributes({
+        changes_runtime_implementation: true,
+        only_dependency_update: true,
+      }),
     )
-    expect(result.changes_runtime_implementation).toBe(true)
     expect(result.only_dependency_update).toBe(false)
     expect(
       getContributionStarRatingFromAttributes({
@@ -720,36 +645,37 @@ diff --git a/src/solve.ts b/src/solve.ts
         repo: "tscircuit/solver",
       }),
     ).toBe(1)
+  })
+
+  it("preserves genuine dependency-only classifications at zero credit", () => {
+    const result = normalizeContributionAttributes(
+      contributionAttributes({
+        changes_runtime_implementation: false,
+        only_dependency_update: true,
+      }),
+    )
     expect(
       getContributorScore({
         contributorPRs: [
-          { ...result, starRating: 1, impact: "Tiny" } as AnalyzedPR,
+          { ...result, starRating: 0, impact: "Tiny" } as AnalyzedPR,
         ],
         contributorStats: undefined,
       }).score,
-    ).toBe(1)
+    ).toBe(0)
   })
 
-  it("keeps genuine dependency-only updates at zero points", () => {
-    const diff = filterDiff(`diff --git a/package.json b/package.json
---- a/package.json
-+++ b/package.json
-@@ -1 +1 @@
--  "solver": "1.0.0"
-+  "solver": "2.0.0"
-`)
-    const result = normalizeContributionAttributes<PrAttributeSchema>(
-      { ...attributes, changes_runtime_implementation: true },
-      diff,
-    )
-    expect(result.changes_runtime_implementation).toBe(false)
-    expect(result.only_dependency_update).toBe(true)
-    expect(
-      getContributionStarRatingFromAttributes({
-        attributes: result,
-        repo: "tscircuit/solver",
+  it("does not infer regression or snapshot quality from a naming convention", () => {
+    const result = normalizeContributionAttributes(
+      contributionAttributes({
+        has_relevant_regression_test: true,
+        has_relevant_visual_snapshot: false,
+        changes_runtime_implementation: false,
+        only_reproduces_a_bug: true,
       }),
-    ).toBe(0)
+    )
+    expect(result.has_relevant_visual_snapshot).toBe(false)
+    expect(result.changes_runtime_implementation).toBe(false)
+    expect(result.only_reproduces_a_bug).toBe(true)
   })
 })
 

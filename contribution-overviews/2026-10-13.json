@@ -130,7 +130,7 @@
         ]
       }
     ],
-    "score": 25,
+    "score": 11,
     "major": 0,
     "minor": 3,
     "tiny": 4,
@@ -248,11 +248,11 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 1,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 16,
-    "major": 1,
-    "minor": 2,
+    "score": 7.5,
+    "major": 0,
+    "minor": 0,
     "tiny": 7,
-    "stars": "⭐⭐"
+    "stars": "⭐"
   },
   "DurandA": {
     "githubId": 3709037,
@@ -293,9 +293,9 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 0,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 19,
-    "major": 1,
-    "minor": 4,
+    "score": 11,
+    "major": 0,
+    "minor": 2,
     "tiny": 7,
     "stars": "⭐⭐"
   },
@@ -358,11 +358,11 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 0,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 11,
+    "score": 9,
     "major": 0,
-    "minor": 4,
+    "minor": 3,
     "tiny": 3,
-    "stars": "⭐⭐"
+    "stars": "⭐"
   },
   "LuisaW07": {
     "githubId": 298959919,
@@ -477,7 +477,7 @@
     "score": 65,
     "major": 6,
     "minor": 14,
-    "tiny": 28,
+    "tiny": 25,
     "stars": "⭐⭐⭐"
   },
   "Pr1yansu": {
@@ -613,10 +613,10 @@
         ]
       }
     ],
-    "score": 77,
+    "score": 62,
     "major": 9,
     "minor": 8,
-    "tiny": 10,
+    "tiny": 9,
     "stars": "⭐⭐⭐"
   },
   "WilliamxLeismer": {
@@ -718,11 +718,11 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 0,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 14,
+    "score": 9,
     "major": 0,
-    "minor": 3,
-    "tiny": 8,
-    "stars": "⭐⭐"
+    "minor": 1,
+    "tiny": 7,
+    "stars": "⭐"
   },
   "atani": {
     "githubId": 76104,
@@ -891,11 +891,11 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 0,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 13,
-    "major": 1,
-    "minor": 4,
-    "tiny": 1,
-    "stars": "⭐⭐"
+    "score": 6,
+    "major": 0,
+    "minor": 0,
+    "tiny": 6,
+    "stars": "⭐"
   },
   "huynhnhatquandongnai-source": {
     "githubId": 344439705,
@@ -1029,10 +1029,10 @@
         ]
       }
     ],
-    "score": 131,
+    "score": 129,
     "major": 22,
     "minor": 15,
-    "tiny": 24,
+    "tiny": 10,
     "stars": "👑👑"
   },
   "jloa-dev": {
@@ -1082,10 +1082,10 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 1,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 8,
+    "score": 5.5,
     "major": 0,
-    "minor": 3,
-    "tiny": 1,
+    "minor": 1,
+    "tiny": 3,
     "stars": "⭐"
   },
   "mukesh-dev-git": {
@@ -1296,10 +1296,10 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 1,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 32,
+    "score": 30,
     "major": 2,
     "minor": 8,
-    "tiny": 7,
+    "tiny": 5,
     "stars": "⭐⭐"
   },
   "ryder777777": {
@@ -1393,10 +1393,10 @@
         ]
       }
     ],
-    "score": 167,
-    "major": 26,
+    "score": 178,
+    "major": 29,
     "minor": 25,
-    "tiny": 18,
+    "tiny": 11,
     "stars": "👑👑👑"
   },
   "smartcalsystems-sketch": {
@@ -1500,21 +1500,14 @@
     "reviewsReceived": 21,
     "rejectionsReceived": 3,
     "approvalsReceived": 13,
-    "staffReviewedPrs": 3,
+    "staffReviewedPrs": 2,
     "staffRejectionsReceived": 0,
-    "staffApprovalsReceived": 3,
+    "staffApprovalsReceived": 2,
     "staffReviewedPrLinks": [
       {
         "number": 598,
         "url": "https://github.com/tscircuit/easyeda-converter/pull/598",
         "title": "fix: stop emitting a duplicate pcb_cutout for every HOLE record",
-        "staffApprovals": 1,
-        "staffRejections": 0
-      },
-      {
-        "number": 153,
-        "url": "https://github.com/tscircuit/circuit-json-to-step/pull/153",
-        "title": "repro: circular holes are only half cut in STEP exports",
         "staffApprovals": 1,
         "staffRejections": 0
       },
@@ -1535,11 +1528,11 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 0,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 17,
-    "major": 1,
-    "minor": 6,
-    "tiny": 1,
-    "stars": "⭐⭐"
+    "score": 10.5,
+    "major": 0,
+    "minor": 3,
+    "tiny": 5,
+    "stars": "⭐"
   },
   "tscircuitbot": {
     "githubId": 174540199,
@@ -1560,11 +1553,11 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 0,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 18,
+    "score": 0,
     "major": 0,
     "minor": 0,
-    "tiny": 625,
-    "stars": "⭐⭐"
+    "tiny": 0,
+    "stars": ""
   },
   "venkateshyadagiri468": {
     "githubId": 124787443,
