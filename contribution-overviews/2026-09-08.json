@@ -358,10 +358,10 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 0,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 14.5,
-    "major": 0,
+    "score": 20.5,
+    "major": 2,
     "minor": 2,
-    "tiny": 11,
+    "tiny": 9,
     "stars": "⭐⭐"
   },
   "Hello2021Year": {
@@ -912,11 +912,11 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 0,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 2,
-    "major": 0,
+    "score": 5,
+    "major": 1,
     "minor": 0,
-    "tiny": 2,
-    "stars": ""
+    "tiny": 1,
+    "stars": "⭐"
   },
   "alexci04": {
     "githubId": 56924728,
@@ -944,9 +944,9 @@
     "reviewsReceived": 15,
     "rejectionsReceived": 6,
     "approvalsReceived": 7,
-    "staffReviewedPrs": 3,
-    "staffRejectionsReceived": 4,
-    "staffApprovalsReceived": 1,
+    "staffReviewedPrs": 2,
+    "staffRejectionsReceived": 3,
+    "staffApprovalsReceived": 0,
     "staffReviewedPrLinks": [
       {
         "number": 741,
@@ -954,13 +954,6 @@
         "title": "test: reproduce fabrication note visibility and layer leaks",
         "staffApprovals": 0,
         "staffRejections": 2
-      },
-      {
-        "number": 287,
-        "url": "https://github.com/tscircuit/checks/pull/287",
-        "title": "fix: skip missing courtyard warnings for manually placed vias",
-        "staffApprovals": 1,
-        "staffRejections": 1
       },
       {
         "number": 285,
@@ -979,10 +972,10 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 1,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 8,
+    "score": 7,
     "major": 0,
-    "minor": 1,
-    "tiny": 5,
+    "minor": 0,
+    "tiny": 6,
     "stars": "⭐"
   },
   "antonioscafaro": {
@@ -1212,10 +1205,10 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 0,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 14,
+    "score": 15,
     "major": 0,
     "minor": 2,
-    "tiny": 10,
+    "tiny": 11,
     "stars": "⭐⭐"
   },
   "ikoomm": {
@@ -1553,10 +1546,10 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 13,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 31,
+    "score": 30.5,
     "major": 0,
-    "minor": 3,
-    "tiny": 15,
+    "minor": 2,
+    "tiny": 16,
     "stars": "⭐⭐"
   },
   "nardeenal": {

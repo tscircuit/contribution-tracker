@@ -427,9 +427,9 @@
     "reviewsReceived": 30,
     "rejectionsReceived": 3,
     "approvalsReceived": 11,
-    "staffReviewedPrs": 2,
+    "staffReviewedPrs": 1,
     "staffRejectionsReceived": 1,
-    "staffApprovalsReceived": 1,
+    "staffApprovalsReceived": 0,
     "staffReviewedPrLinks": [
       {
         "number": 241,
@@ -437,13 +437,6 @@
         "title": "fix: preserve clearance when aligning rail rows",
         "staffApprovals": 0,
         "staffRejections": 1
-      },
-      {
-        "number": 245,
-        "url": "https://github.com/tscircuit/matchpack/pull/245",
-        "title": "Prevent chip-anchored grounded load pair overlaps",
-        "staffApprovals": 1,
-        "staffRejections": 0
       }
     ],
     "approvalsGiven": 0,
@@ -455,10 +448,10 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 0,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 8.5,
+    "score": 7.5,
     "major": 0,
-    "minor": 1,
-    "tiny": 7,
+    "minor": 0,
+    "tiny": 8,
     "stars": "⭐"
   },
   "Humaniacul": {
@@ -528,11 +521,11 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 0,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 12,
-    "major": 1,
-    "minor": 1,
-    "tiny": 7,
-    "stars": "⭐⭐"
+    "score": 8,
+    "major": 0,
+    "minor": 0,
+    "tiny": 9,
+    "stars": "⭐"
   },
   "Moltiz": {
     "githubId": 17556456,
@@ -748,11 +741,11 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 0,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 3,
-    "major": 0,
+    "score": 5.5,
+    "major": 1,
     "minor": 0,
-    "tiny": 4,
-    "stars": ""
+    "tiny": 3,
+    "stars": "⭐"
   },
   "ScribleSean": {
     "githubId": 56331494,
@@ -1000,7 +993,7 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 0,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 8.5,
+    "score": 8,
     "major": 0,
     "minor": 0,
     "tiny": 9,
@@ -1672,10 +1665,10 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 9,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 38.5,
+    "score": 37,
     "major": 2,
-    "minor": 4,
-    "tiny": 19,
+    "minor": 3,
+    "tiny": 20,
     "stars": "⭐⭐"
   },
   "mvennarini": {

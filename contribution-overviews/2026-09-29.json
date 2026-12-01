@@ -284,11 +284,11 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 0,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 11,
+    "score": 9.5,
     "major": 0,
-    "minor": 1,
-    "tiny": 9,
-    "stars": "⭐⭐"
+    "minor": 0,
+    "tiny": 10,
+    "stars": "⭐"
   },
   "Ialyahya96": {
     "githubId": 69951688,
@@ -357,11 +357,11 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 0,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 11,
+    "score": 8,
     "major": 0,
-    "minor": 4,
-    "tiny": 3,
-    "stars": "⭐⭐"
+    "minor": 1,
+    "tiny": 6,
+    "stars": "⭐"
   },
   "MustafaMulla29": {
     "githubId": 97171641,
@@ -801,7 +801,7 @@
     "score": 5.5,
     "major": 0,
     "minor": 0,
-    "tiny": 6,
+    "tiny": 7,
     "stars": "⭐"
   },
   "damnbrocrazy-svg": {
@@ -830,9 +830,9 @@
     "reviewsReceived": 15,
     "rejectionsReceived": 4,
     "approvalsReceived": 9,
-    "staffReviewedPrs": 4,
+    "staffReviewedPrs": 3,
     "staffRejectionsReceived": 3,
-    "staffApprovalsReceived": 2,
+    "staffApprovalsReceived": 1,
     "staffReviewedPrLinks": [
       {
         "number": 907,
@@ -847,13 +847,6 @@
         "title": "fix: prevent routing through wide footprint copper",
         "staffApprovals": 0,
         "staffRejections": 2
-      },
-      {
-        "number": 4389,
-        "url": "https://github.com/tscircuit/core/pull/4389",
-        "title": "fix: emit configuration errors for disabled legacy autorouters",
-        "staffApprovals": 1,
-        "staffRejections": 0
       },
       {
         "number": 2790,
@@ -872,10 +865,10 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 0,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 6,
+    "score": 5,
     "major": 0,
-    "minor": 1,
-    "tiny": 4,
+    "minor": 0,
+    "tiny": 5,
     "stars": "⭐"
   },
   "imrishabh18": {
@@ -1027,39 +1020,10 @@
     "reviewsReceived": 7,
     "rejectionsReceived": 0,
     "approvalsReceived": 7,
-    "staffReviewedPrs": 4,
+    "staffReviewedPrs": 0,
     "staffRejectionsReceived": 0,
-    "staffApprovalsReceived": 4,
-    "staffReviewedPrLinks": [
-      {
-        "number": 209,
-        "url": "https://github.com/tscircuit/circuit-json-util/pull/209",
-        "title": "move rectangular and circular cutouts with PCB geometry",
-        "staffApprovals": 1,
-        "staffRejections": 0
-      },
-      {
-        "number": 4312,
-        "url": "https://github.com/tscircuit/core/pull/4312",
-        "title": "report missing anchor ports for manual pcb paths",
-        "staffApprovals": 1,
-        "staffRejections": 0
-      },
-      {
-        "number": 4281,
-        "url": "https://github.com/tscircuit/core/pull/4281",
-        "title": "fix ignored net connection declarations",
-        "staffApprovals": 1,
-        "staffRejections": 0
-      },
-      {
-        "number": 4246,
-        "url": "https://github.com/tscircuit/core/pull/4246",
-        "title": "Connect duplicated USB-C shell pads",
-        "staffApprovals": 1,
-        "staffRejections": 0
-      }
-    ],
+    "staffApprovalsReceived": 0,
+    "staffReviewedPrLinks": [],
     "approvalsGiven": 4,
     "rejectionsGiven": 0,
     "prsOpened": 38,
@@ -1069,10 +1033,10 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 4,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 29,
-    "major": 1,
-    "minor": 4,
-    "tiny": 15,
+    "score": 19.5,
+    "major": 0,
+    "minor": 1,
+    "tiny": 19,
     "stars": "⭐⭐"
   },
   "ntoledo319": {

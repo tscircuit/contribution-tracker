@@ -248,10 +248,10 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 1,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 7.5,
+    "score": 8.5,
     "major": 0,
     "minor": 0,
-    "tiny": 7,
+    "tiny": 8,
     "stars": "⭐"
   },
   "DurandA": {
@@ -293,11 +293,11 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 0,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 11,
+    "score": 10.5,
     "major": 0,
-    "minor": 2,
-    "tiny": 7,
-    "stars": "⭐⭐"
+    "minor": 0,
+    "tiny": 11,
+    "stars": "⭐"
   },
   "JohnNuwan": {
     "githubId": 15447738,
@@ -358,10 +358,10 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 0,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 9,
+    "score": 8,
     "major": 0,
-    "minor": 3,
-    "tiny": 3,
+    "minor": 1,
+    "tiny": 6,
     "stars": "⭐"
   },
   "LuisaW07": {
@@ -718,7 +718,7 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 0,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 9,
+    "score": 8.5,
     "major": 0,
     "minor": 1,
     "tiny": 7,

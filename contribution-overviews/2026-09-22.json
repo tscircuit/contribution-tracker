@@ -167,7 +167,7 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 1,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 8,
+    "score": 7.5,
     "major": 0,
     "minor": 1,
     "tiny": 5,
@@ -252,10 +252,10 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 0,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 7.5,
+    "score": 8,
     "major": 0,
-    "minor": 1,
-    "tiny": 6,
+    "minor": 2,
+    "tiny": 5,
     "stars": "⭐"
   },
   "JoeJoeflyn": {
@@ -284,18 +284,10 @@
     "reviewsReceived": 10,
     "rejectionsReceived": 0,
     "approvalsReceived": 10,
-    "staffReviewedPrs": 1,
+    "staffReviewedPrs": 0,
     "staffRejectionsReceived": 0,
-    "staffApprovalsReceived": 1,
-    "staffReviewedPrLinks": [
-      {
-        "number": 100,
-        "url": "https://github.com/tscircuit/copper-pour-solver/pull/100",
-        "title": "fix rectangular hole copper-pour clearance",
-        "staffApprovals": 1,
-        "staffRejections": 0
-      }
-    ],
+    "staffApprovalsReceived": 0,
+    "staffReviewedPrLinks": [],
     "approvalsGiven": 0,
     "rejectionsGiven": 0,
     "prsOpened": 11,
@@ -305,11 +297,11 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 0,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 11,
+    "score": 9,
     "major": 0,
-    "minor": 3,
-    "tiny": 6,
-    "stars": "⭐⭐"
+    "minor": 1,
+    "tiny": 8,
+    "stars": "⭐"
   },
   "Lathikaa-S": {
     "githubId": 202630750,
@@ -607,11 +599,11 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 0,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 11.5,
+    "score": 10,
     "major": 0,
-    "minor": 4,
-    "tiny": 4,
-    "stars": "⭐⭐"
+    "minor": 2,
+    "tiny": 6,
+    "stars": "⭐"
   },
   "ayoubharrab95-bit": {
     "githubId": 246388531,
@@ -921,10 +913,10 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 1,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 31,
-    "major": 0,
-    "minor": 9,
-    "tiny": 15,
+    "score": 27.5,
+    "major": 1,
+    "minor": 5,
+    "tiny": 18,
     "stars": "⭐⭐"
   },
   "ntoledo319": {
