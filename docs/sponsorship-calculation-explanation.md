@@ -79,7 +79,6 @@ The sponsorship amount is calculated based on these metrics (checked in order):
 
 **Final Amount** = min(Base Amount + Maintainer Bonus, monthly cap). The default monthly cap is **$200**.
 
-- `mohan-bee`: **$300** monthly cap.
 
 ## Historical reproducibility
 
