@@ -78,7 +78,7 @@ expense link to the summary and records `sendResult` in JSON.
 The existing API test workflow is now named **Open Collective Sponsorship Test**.
 It has two manual operations:
 
-- `check_api` (default): the existing read-only authentication test.
+- `check_api` (default): authenticate and preview all September sponsorships, without creating anything. The job summary lists each linked contributor's CSV amount, confirmed September payment, remaining amount, status, and existing expense links. Download `sponsorship-preview-2026-09` for the JSON report and summary.
 - `create_invoice`: enter a contributor's GitHub username in **recipient** to
   create one invoice for that contributor's September 2026 sponsorship. The input
   must match a sponsorship CSV row and registered profile. There is no default
@@ -152,28 +152,18 @@ retry without credentials; rate limits and other access failures stop the lookup
 Creation mutations are never retried automatically. Error bodies, tokens, query
 strings, and private response bodies are not printed.
 
-### Audited September payment preview
+### September payment preview
 
-The manual **Open Collective Sponsorships** action now produces a read-only
-September 2026 preview using `sponsorships/2026-09-audited.json`. These are the
-approved spreadsheet amounts, totaling $435 before payment reconciliation.
-The original sponsorship CSV and the separate sending workflow are unchanged.
-Do not use the sending workflow to pay these revised values yet.
+Both **Open Collective Sponsorships** and the test workflow's **check_api** operation use the same read-only preview script. Amounts come from `sponsorships/2026-09.csv`, the same source used by `create_invoice`, rather than a separate historical review file. Matching reports are checked against the current CSV and profile hashes before previewing.
 
-The preview uses the existing `OPENCOLLECTIVE_TOKEN` repository secret with
-collective-admin access to scan all received expenses, including drafts. It
-checks the contribution-month reference and verified recipient rather than the
-expense creation/payment month. A September payment at least as large as the
-new audited amount is fully paid even when it used the previous larger amount.
-Those contributors are omitted from the outstanding table. The JSON artifact
-keeps every audited recipient and their matching expense evidence.
+The preview uses the existing `OPENCOLLECTIVE_TOKEN` secret with collective-admin visibility to inspect received expenses, including drafts. It checks the September contribution reference and verified recipient, regardless of creation or payment date. A confirmed September payment at least as large as the CSV amount settles the sponsorship. Unrelated test payments do not settle September.
 
-Pending/existing expenses, partial payments and unverified periods are shown
-for review, rather than silently allowing another invoice. Unrelated test
-payments do not settle September. A failed or incomplete authenticated lookup
-fails the preview; it must not report a contributor as unpaid on missing data.
+The table includes paid contributors as well as outstanding contributors. It shows the sponsorship amount, confirmed September paid amount, remaining amount, payment status, and existing September expense links. Missing profiles are listed separately and omitted from payout totals.
 
-This action never creates expenses, sends invitations, changes the expense
-ledger, or makes payments. Download its existing September artifact for
-`summary.md` and `audited-preview.json`. Missing profiles and staff are excluded
-from the audited recipient list.
+- **Ready to invoice:** unpaid sponsorships with no conflicting expense evidence.
+- **Requires review:** existing/pending invoices, partial payments, or expenses with unverified contribution periods. These are not included in the ready total.
+- **Paid:** fully settled September sponsorships, with zero remaining amount.
+
+A failed or incomplete authenticated lookup stops the preview; it never treats unavailable payment history as proof of nonpayment. A preview does not authorize another invoice when an existing period expense blocks sending.
+
+Find the table in the run's **Summary**, or download its artifact for `summary.md`, `matches.json` and `preview.json`. Leave **recipient** empty for `check_api`; it previews everyone with a matched profile. Choose the separate **create_invoice** option and enter a GitHub username only when you intend to create that person's real expense and request an invitation. Neither operation automatically approves or pays an expense.

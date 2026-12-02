@@ -1,11 +1,11 @@
 name: Open Collective Sponsorship Test
-run-name: Open Collective Sponsorship Test · ${{ inputs.operation }} · ${{ inputs.recipient || 'API only' }}
+run-name: Open Collective Sponsorship Test · ${{ inputs.operation }} · ${{ inputs.recipient || 'preview' }}
 
 on:
   workflow_dispatch:
     inputs:
       operation:
-        description: "Check the API, or create one September invoice (external write)"
+        description: "Preview September sponsorships (read only), or create one invoice (external write)"
         required: true
         default: check_api
         type: choice
@@ -26,17 +26,36 @@ concurrency:
 
 jobs:
   authenticate:
+    name: Preview sponsorships (read only)
     if: inputs.operation == 'check_api'
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.1
       - name: Test authentication (read only)
         env:
           OPENCOLLECTIVE_TOKEN: ${{ secrets.OPENCOLLECTIVE_TOKEN }}
         run: python3 scripts/test-opencollective-api.py
+      - name: Match September sponsorships (read only)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: GITHUB_STEP_SUMMARY= bun scripts/match-sponsorship-profiles.ts
+      - name: Preview all September sponsorships (no sending)
+        env:
+          OPENCOLLECTIVE_TOKEN: ${{ secrets.OPENCOLLECTIVE_TOKEN }}
+        run: bun scripts/preview-sponsorships.ts
+      - name: Upload sponsorship preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: sponsorship-preview-2026-09
+          path: sponsorship-matches/2026-09/
+          if-no-files-found: error
+          retention-days: 30
 
   create-invoice:
     if: inputs.operation == 'create_invoice' && github.ref == 'refs/heads/main'
