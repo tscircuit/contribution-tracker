@@ -9,12 +9,12 @@ for (const [weeklyStars, expected] of [
   [[1, 1, 2, 2], 102.5],
   [[2, 2, 3, 3], 167.5],
 ] as const) {
-  test(`December median pricing for ${weeklyStars.join(",")}`, () => {
+  test(`September median pricing for ${weeklyStars.join(",")}`, () => {
     expect(
       getSponsorshipAmount({
         weeklyStars: [...weeklyStars],
         highScore: 80,
-        contributionMonth: "2026-12",
+        contributionMonth: "2026-09",
       }),
     ).toBe(expected)
   })
@@ -25,14 +25,14 @@ test("earlier contribution months retain previous rates regardless of payment da
     getSponsorshipAmount({
       weeklyStars: [1, 1, 1, 1],
       highScore: 10,
-      contributionMonth: "2026-11",
+      contributionMonth: "2026-08",
     }),
   ).toBe(75)
   expect(
     getSponsorshipAmount({
       weeklyStars: [1, 1, 2, 2],
       highScore: 30,
-      contributionMonth: "2026-10",
+      contributionMonth: "2026-08",
     }),
   ).toBe(120)
   expect(
@@ -51,15 +51,15 @@ test("existing maximum-star and high-score fallback rules remain unchanged", () 
       getSponsorshipAmount({
         weeklyStars: [...weeklyStars],
         highScore,
-        contributionMonth: "2026-12",
+        contributionMonth: "2026-09",
       }),
     ).toBe(expected)
 })
 
 test("the normal monthly calculator selects rates by contribution week end, not run date", () => {
   for (const [month, expected] of [
-    [11, 75],
-    [12, 70],
+    [8, 75],
+    [9, 70],
   ] as const) {
     const weeks = [1, 8, 15, 22].map((day) => ({
       contributorStatsByLogin: { example: { score: 5 } },
@@ -97,7 +97,7 @@ test("an individual maximum scales with the median instead of guaranteeing a fix
         weeklyStars: [...weeklyStars],
         highScore: 0,
         username: "mohan-bee",
-        contributionMonth: "2026-12",
+        contributionMonth: "2026-09",
       }),
     ).toBe(expected)
   }
@@ -106,7 +106,7 @@ test("an individual maximum scales with the median instead of guaranteeing a fix
       weeklyStars: [2, 2, 2, 2],
       highScore: 40,
       username: "mohan-bee",
-      contributionMonth: "2026-10",
+      contributionMonth: "2026-08",
     }),
   ).toBe(300)
 })

@@ -103,7 +103,7 @@ For medians below one star, retain the existing fallback checks in order:
 
 If none of these conditions applies, the sponsorship amount is $0.
 
-These rates apply to contribution months from **2026-12 onward**. Earlier contribution months retain their previous rates, even if exported or paid later.
+These rates apply to contribution months from **2026-09 onward**. Earlier contribution months retain their previous rates, even if exported or paid later.
 
 Examples: `[1, 1, 1, 1]` earns $70; `[1, 2, 2, 3]` earns $135; `[2, 3, 3, 3, 3]` earns $200.
 

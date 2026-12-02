@@ -25,7 +25,7 @@ export const MAINTAINER_SPONSORSHIP_SCORE_MULTIPLIER = {
 }
 
 export const STANDARD_MONTHLY_SPONSORSHIP_AMOUNT = 200
-export const SPONSORSHIP_RATES_EFFECTIVE_MONTH = "2026-12"
+export const SPONSORSHIP_RATES_EFFECTIVE_MONTH = "2026-09"
 
 // Keep earlier reporting periods reproducible when rates change.
 const LEGACY_MIN_STAR_TIERS = [{ threshold: 3, amount: 700 }]

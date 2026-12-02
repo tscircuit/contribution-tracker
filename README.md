@@ -14,7 +14,7 @@ You can find AI-generated monthly changelogs in the [changelogs directory](./cha
 
 ## Contribution scoring and sponsorships
 
-Contributions earn **one to three sponsorship stars per week**. The median rating across **four to five Wednesday–Tuesday reporting weeks** determines the monthly sponsorship: **one star earns $70, two stars $135, and three stars the full $200**. These rates apply from December 2026; earlier contribution months retain their previous rates.
+Contributions earn **one to three sponsorship stars per week**. The median rating across **four to five Wednesday–Tuesday reporting weeks** determines the monthly sponsorship: **one star earns $70, two stars $135, and three stars the full $200**. These rates apply from September 2026; earlier contribution months retain their previous rates.
 
 - Credit is based on useful project impact and relevant regression evidence. Standalone bug reproductions can earn at most two stars; genuine docs/test/CI-only repairs can earn at most one.
 - Dependency/version adoption, payout bookkeeping, demonstrated no-ops and trivial maintenance receive no points.
