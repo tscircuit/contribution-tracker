@@ -82,3 +82,31 @@ test("invalid contribution month cannot select a rate schedule", () => {
     }),
   ).toThrow("Invalid sponsorship contribution month")
 })
+
+test("an individual maximum scales with the median instead of guaranteeing a fixed payout", () => {
+  for (const [weeklyStars, expected] of [
+    [[0, 0, 0, 0], 0],
+    [[1, 1, 1, 1], 100],
+    [[1, 1, 2, 2], 150],
+    [[2, 2, 2, 2], 200],
+    [[2, 2, 3, 3], 250],
+    [[3, 3, 3, 3], 300],
+  ] as const) {
+    expect(
+      getSponsorshipAmount({
+        weeklyStars: [...weeklyStars],
+        highScore: 0,
+        username: "mohan-bee",
+        contributionMonth: "2026-12",
+      }),
+    ).toBe(expected)
+  }
+  expect(
+    getSponsorshipAmount({
+      weeklyStars: [2, 2, 2, 2],
+      highScore: 40,
+      username: "mohan-bee",
+      contributionMonth: "2026-10",
+    }),
+  ).toBe(300)
+})

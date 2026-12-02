@@ -102,18 +102,29 @@ export function getSponsorshipAmount({
     !/^\d{4}-(0[1-9]|1[0-2])$/.test(contributionMonth)
   )
     throw new Error("Invalid sponsorship contribution month")
+  const normalizedUsername = username?.toLowerCase() ?? ""
   const hasIndividualRatePolicy = Object.hasOwn(
     MONTHLY_SPONSORSHIP_CAP_EXCEPTIONS,
-    username?.toLowerCase() ?? "",
+    normalizedUsername,
   )
+  const fullSponsorshipAmount = hasIndividualRatePolicy
+    ? MONTHLY_SPONSORSHIP_CAP_EXCEPTIONS[normalizedUsername]
+    : STANDARD_MONTHLY_SPONSORSHIP_AMOUNT
   const useLegacyRates =
-    hasIndividualRatePolicy ||
-    (contributionMonth !== undefined &&
-      contributionMonth < SPONSORSHIP_RATES_EFFECTIVE_MONTH)
-  const minStarTiers = useLegacyRates ? LEGACY_MIN_STAR_TIERS : MIN_STAR_TIERS
+    contributionMonth !== undefined &&
+    contributionMonth < SPONSORSHIP_RATES_EFFECTIVE_MONTH
+  const minStarTiers = useLegacyRates
+    ? LEGACY_MIN_STAR_TIERS
+    : [{ threshold: 3, amount: fullSponsorshipAmount }]
   const medianStarTiers = useLegacyRates
     ? LEGACY_MEDIAN_STAR_TIERS
-    : MEDIAN_STAR_TIERS
+    : hasIndividualRatePolicy
+      ? MEDIAN_STAR_TIERS.map(({ threshold }) => ({
+          threshold,
+          amount:
+            Math.round((fullSponsorshipAmount * 100 * threshold) / 3) / 100,
+        }))
+      : MEDIAN_STAR_TIERS
   // Calculate the median of stars
   const sortedStars = [...weeklyStars].sort((a, b) => a - b)
   const medianStars =
@@ -176,12 +187,10 @@ export function getSponsorshipAmount({
     }
   }
 
-  const normalizedUsername = username?.toLowerCase() ?? ""
-  const cap = Object.hasOwn(
-    MONTHLY_SPONSORSHIP_CAP_EXCEPTIONS,
-    normalizedUsername,
+  // New rates are earned by median stars, without an automatic role top-up.
+  // Preserve the old calculation when replaying an earlier contribution month.
+  return Math.min(
+    baseAmount + (useLegacyRates ? maintainerBase : 0),
+    fullSponsorshipAmount,
   )
-    ? MONTHLY_SPONSORSHIP_CAP_EXCEPTIONS[normalizedUsername]
-    : MONTHLY_SPONSORSHIP_CAP
-  return Math.min(baseAmount + maintainerBase, cap)
 }
