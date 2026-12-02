@@ -2,9 +2,9 @@
 
 This document explains how contribution points, scores, and sponsorship tiers are calculated. It exists outside the weekly overview so the contribution summary stays focused on work completed.
 
-## Monthly cap
+## Weekly stars and sponsorship
 
-The standard monthly sponsorship cap is **$200 per contributor**. Payouts depend on contribution scores; the cap is a maximum, not a guaranteed payment.
+Contributions earn a weekly sponsorship rating from one to three stars. The median weekly rating across the month's four to five reporting weeks determines the amount earned toward the **$200 full sponsorship amount**. Weeks below the one-star threshold count as zero when calculating the median.
 
 
 ## PR stars and contribution points
@@ -79,39 +79,37 @@ Diff filtering only organizes and shortens model input. Filenames, extensions an
 
 ### Monthly Sponsorship Calculation
 
-The sponsorship system calculates monthly payments based on your **weekly star counts** over the complete weeks in that month (typically 4-5 reporting weeks). `getFullWeeksForMonth` selects complete weeks whose recorded end date falls in the month; this is not a strict calendar-month grouping of individual PR merge dates.
+Monthly sponsorships use four to five weekly reporting periods, Wednesday through Tuesday. Keep the existing reporting-period selection and weekly scoring; the change is how the median star rating translates into a sponsorship amount.
 
-**Step 1: Collect Weekly Stars**
-- All complete weeks in the month are analyzed
-- For sponsorship only, each week's raw score is converted to a numeric star count (⭐ = 1 star, ⭐⭐⭐ = 3 stars) using the standard score thresholds shown above; when score is unavailable, the saved star string is used
-- Example: `[2, 2, 2, 1, 0]` means 2 stars in week 1, 2 stars in week 2, etc.
+1. Collect the weekly sponsorship ratings for the month, including zero-star weeks.
+2. Sort the ratings and take their median. For four weeks, average the two middle ratings; for five weeks, use the middle rating.
+3. Use the median to select the monthly amount: **one star = $70, two stars = $135, three stars = $200**. Half-star medians use the amount halfway between the neighboring rates.
 
-**Step 2: Calculate Metrics**
-- **Median stars**: The median value of all weekly star counts
-- **Min stars**: The minimum weekly star count
-- **Max stars**: The maximum weekly star count
-- **High score**: The maximum raw weekly score (0-162+ range from the scoring table) from any week in the month
+| Median weekly stars | Monthly amount |
+|---|---:|
+| 1 | **$70.00** |
+| 1.5 | **$102.50** |
+| 2 | **$135.00** |
+| 2.5 | **$167.50** |
+| 3 | **$200.00** |
 
-**Step 3: Determine Standard Payout**
-Standard payouts follow these conditions in order. The amounts below already include the monthly cap:
+For medians below one star, retain the existing fallback checks in order:
 
-| Condition | Standard Monthly Amount |
-|-----------|-------------|
-| `minStarCount >= 3` | **$200** |
-| `medianStars >= 3` | **$200** |
-| `medianStars >= 2.5` | **$200** |
-| `medianStars >= 2` | **$200** |
-| `medianStars >= 1.5` | **$120** |
-| `medianStars >= 1` | **$75** |
-| `maxStarCount >= 2` | **$45** |
-| `maxStarCount >= 1` | **$30** |
-| `highScore >= 3` (and all stars = 0) | **$10** |
+| Condition | Monthly amount |
+|---|---:|
+| At least one week has 2 or more stars | **$45.00** |
+| At least one week has 1 or more stars | **$30.00** |
+| No weekly stars, but a weekly score of at least 3 | **$10.00** |
 
-**Standard payout** = the first matching tier amount, capped at **$200**.
+If none of these conditions applies, the sponsorship amount is $0.
+
+These rates apply to contribution months from **2026-12 onward**. Earlier contribution months retain their previous rates, even if exported or paid later.
+
+Examples: `[1, 1, 1, 1]` earns $70; `[1, 2, 2, 3]` earns $135; `[2, 3, 3, 3, 3]` earns $200.
 
 
 ## Historical reproducibility
 
-Reviewed assessments are stored in the existing `pr-analysis` weekly JSON files, with their evidence, source commit SHA and model where available. Weekly scores and Markdown in `contribution-overviews` are rebuilt from those assessments with the normal scoring and rendering functions. Monthly amounts use `getFullWeeksForMonth` and `calculateSponsorship`; no proportional formula or separate exporter is used. The reviewed CSV scope includes contributors with registered Open Collective profiles. The standard exporter can also list contributors without profiles.
+Reviewed assessments are stored in the existing `pr-analysis` weekly JSON files, with their evidence, source commit SHA and model where available. Weekly scores and Markdown in `contribution-overviews` are rebuilt from those assessments with the normal scoring and rendering functions. Monthly amounts use `getFullWeeksForMonth` and `calculateSponsorship`; no separate exporter is used. The reviewed CSV scope includes contributors with registered Open Collective profiles. The standard exporter can also list contributors without profiles.
 
 The September and October 2026 assessments were freshly evaluated with the current rules after removing filename-based scoring overrides, using gpt-4o-mini without image payloads or cached model responses. Regression tests recompute their ratings, weekly scores and monthly amounts from committed records and compare them with the CSVs. Gross sponsorship amounts must still be reconciled against previous payments before sending expenses.

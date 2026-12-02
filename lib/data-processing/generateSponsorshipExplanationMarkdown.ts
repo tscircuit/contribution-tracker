@@ -1,9 +1,9 @@
 import {
-  HIGH_SCORE_TIERS,
-  MAX_STAR_TIERS,
   MEDIAN_STAR_TIERS,
-  MIN_STAR_TIERS,
-  MONTHLY_SPONSORSHIP_CAP,
+  MAX_STAR_TIERS,
+  HIGH_SCORE_TIERS,
+  STANDARD_MONTHLY_SPONSORSHIP_AMOUNT,
+  SPONSORSHIP_RATES_EFFECTIVE_MONTH,
 } from "../scoring/getSponsorshipAmount"
 
 export const generateSponsorshipExplanationMarkdown = () => {
@@ -11,7 +11,7 @@ export const generateSponsorshipExplanationMarkdown = () => {
   markdown +=
     "This document explains how contribution points, scores, and sponsorship tiers are calculated. It exists outside the weekly overview so the contribution summary stays focused on work completed.\n\n"
 
-  markdown += `## Monthly cap\n\nThe standard monthly sponsorship cap is **$${MONTHLY_SPONSORSHIP_CAP} per contributor**. Payouts depend on contribution scores; the cap is a maximum, not a guaranteed payment.\n\n`
+  markdown += `## Weekly stars and sponsorship\n\nContributions earn a weekly sponsorship rating from one to three stars. The median weekly rating across the month's four to five reporting weeks determines the amount earned toward the **$${STANDARD_MONTHLY_SPONSORSHIP_AMOUNT} full sponsorship amount**. Weeks below the one-star threshold count as zero when calculating the median.\n\n`
   markdown += "\n## PR stars and contribution points\n\n"
   markdown +=
     "PR stars measure an individual contribution. Weekly sponsorship stars summarize a contributor's weekly score; they are a separate calculation.\n\n"
@@ -80,46 +80,30 @@ export const generateSponsorshipExplanationMarkdown = () => {
 
   markdown += "### Monthly Sponsorship Calculation\n\n"
   markdown +=
-    "The sponsorship system calculates monthly payments based on your **weekly star counts** over the complete weeks in that month (typically 4-5 reporting weeks). `getFullWeeksForMonth` selects complete weeks whose recorded end date falls in the month; this is not a strict calendar-month grouping of individual PR merge dates.\n\n"
-
-  markdown += "**Step 1: Collect Weekly Stars**\n"
-  markdown += "- All complete weeks in the month are analyzed\n"
+    "Monthly sponsorships use four to five weekly reporting periods, Wednesday through Tuesday. Keep the existing reporting-period selection and weekly scoring; the change is how the median star rating translates into a sponsorship amount.\n\n"
   markdown +=
-    "- For sponsorship only, each week's raw score is converted to a numeric star count (⭐ = 1 star, ⭐⭐⭐ = 3 stars) using the standard score thresholds shown above; when score is unavailable, the saved star string is used\n"
+    "1. Collect the weekly sponsorship ratings for the month, including zero-star weeks.\n"
   markdown +=
-    "- Example: `[2, 2, 2, 1, 0]` means 2 stars in week 1, 2 stars in week 2, etc.\n\n"
-
-  markdown += "**Step 2: Calculate Metrics**\n"
-  markdown += "- **Median stars**: The median value of all weekly star counts\n"
-  markdown += "- **Min stars**: The minimum weekly star count\n"
-  markdown += "- **Max stars**: The maximum weekly star count\n"
+    "2. Sort the ratings and take their median. For four weeks, average the two middle ratings; for five weeks, use the middle rating.\n"
+  markdown += `3. Use the median to select the monthly amount: **one star = $70, two stars = $135, three stars = $${STANDARD_MONTHLY_SPONSORSHIP_AMOUNT}**. Half-star medians use the amount halfway between the neighboring rates.\n\n`
+  markdown += "| Median weekly stars | Monthly amount |\n|---|---:|\n"
+  for (const tier of [...MEDIAN_STAR_TIERS].reverse()) {
+    markdown += `| ${tier.threshold} | **$${tier.amount.toFixed(2)}** |\n`
+  }
   markdown +=
-    "- **High score**: The maximum raw weekly score (0-162+ range from the scoring table) from any week in the month\n\n"
-
-  markdown += "**Step 3: Determine Standard Payout**\n"
+    "\nFor medians below one star, retain the existing fallback checks in order:\n\n| Condition | Monthly amount |\n|---|---:|\n"
+  for (const tier of MAX_STAR_TIERS)
+    markdown += `| At least one week has ${tier.threshold} or more stars | **$${tier.amount.toFixed(2)}** |\n`
+  for (const tier of HIGH_SCORE_TIERS)
+    markdown += `| No weekly stars, but a weekly score of at least ${tier.threshold} | **$${tier.amount.toFixed(2)}** |\n`
   markdown +=
-    "Standard payouts follow these conditions in order. The amounts below already include the monthly cap:\n\n"
-
-  markdown += "| Condition | Standard Monthly Amount |\n"
-  markdown += "|-----------|-------------|\n"
-  MIN_STAR_TIERS.forEach((tier) => {
-    markdown += `| \`minStarCount >= ${tier.threshold}\` | **$${Math.min(tier.amount, MONTHLY_SPONSORSHIP_CAP)}** |\n`
-  })
-  MEDIAN_STAR_TIERS.forEach((tier) => {
-    markdown += `| \`medianStars >= ${tier.threshold}\` | **$${Math.min(tier.amount, MONTHLY_SPONSORSHIP_CAP)}** |\n`
-  })
-  MAX_STAR_TIERS.forEach((tier) => {
-    markdown += `| \`maxStarCount >= ${tier.threshold}\` | **$${Math.min(tier.amount, MONTHLY_SPONSORSHIP_CAP)}** |\n`
-  })
-  HIGH_SCORE_TIERS.forEach((tier) => {
-    markdown += `| \`highScore >= ${tier.threshold}\` (and all stars = 0) | **$${Math.min(tier.amount, MONTHLY_SPONSORSHIP_CAP)}** |\n`
-  })
-  markdown += "\n"
-
-  markdown += `**Standard payout** = the first matching tier amount, capped at **$${MONTHLY_SPONSORSHIP_CAP}**.\n\n`
+    "\nIf none of these conditions applies, the sponsorship amount is $0.\n\n"
+  markdown += `These rates apply to contribution months from **${SPONSORSHIP_RATES_EFFECTIVE_MONTH} onward**. Earlier contribution months retain their previous rates, even if exported or paid later.\n\n`
+  markdown +=
+    "Examples: `[1, 1, 1, 1]` earns $70; `[1, 2, 2, 3]` earns $135; `[2, 3, 3, 3, 3]` earns $200.\n\n"
   markdown += "\n## Historical reproducibility\n\n"
   markdown +=
-    "Reviewed assessments are stored in the existing `pr-analysis` weekly JSON files, with their evidence, source commit SHA and model where available. Weekly scores and Markdown in `contribution-overviews` are rebuilt from those assessments with the normal scoring and rendering functions. Monthly amounts use `getFullWeeksForMonth` and `calculateSponsorship`; no proportional formula or separate exporter is used. The reviewed CSV scope includes contributors with registered Open Collective profiles. The standard exporter can also list contributors without profiles.\n\n"
+    "Reviewed assessments are stored in the existing `pr-analysis` weekly JSON files, with their evidence, source commit SHA and model where available. Weekly scores and Markdown in `contribution-overviews` are rebuilt from those assessments with the normal scoring and rendering functions. Monthly amounts use `getFullWeeksForMonth` and `calculateSponsorship`; no separate exporter is used. The reviewed CSV scope includes contributors with registered Open Collective profiles. The standard exporter can also list contributors without profiles.\n\n"
   markdown +=
     "The September and October 2026 assessments were freshly evaluated with the current rules after removing filename-based scoring overrides, using gpt-4o-mini without image payloads or cached model responses. Regression tests recompute their ratings, weekly scores and monthly amounts from committed records and compare them with the CSVs. Gross sponsorship amounts must still be reconciled against previous payments before sending expenses.\n"
 

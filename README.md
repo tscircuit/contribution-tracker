@@ -14,13 +14,13 @@ You can find AI-generated monthly changelogs in the [changelogs directory](./cha
 
 ## Contribution scoring and sponsorships
 
-The standard monthly sponsorship cap is **$200 per contributor**. Contribution scores determine the payout; the cap is not a guaranteed payment.
+Contributions earn **one to three sponsorship stars per week**. The median rating across **four to five Wednesday–Tuesday reporting weeks** determines the monthly sponsorship: **one star earns $70, two stars $135, and three stars the full $200**. These rates apply from December 2026; earlier contribution months retain their previous rates.
 
 - Credit is based on useful project impact and relevant regression evidence. Standalone bug reproductions can earn at most two stars; genuine docs/test/CI-only repairs can earn at most one.
 - Dependency/version adoption, payout bookkeeping, demonstrated no-ops and trivial maintenance receive no points.
 - Missing required tests or relevant automated visual snapshots reduces the PR rating by one star level. Nonvisual fixes do not require screenshots. Core changes and regression tests do not receive extra impact multipliers.
 
-Read the [contribution scoring and sponsorship guide](./docs/sponsorship-calculation-explanation.md) for examples, the points table, evidence requirements, review credit, monthly tiers and caps. Individual assessments are recorded in [pr-analysis](./pr-analysis/), and weekly totals appear in [contribution-overviews](./contribution-overviews/) and on [the tracker](https://contributions.tscircuit.com).
+Read the [contribution scoring and sponsorship guide](./docs/sponsorship-calculation-explanation.md) for examples, the points table, evidence requirements, review credit, the monthly calculation. Individual assessments are recorded in [pr-analysis](./pr-analysis/), and weekly totals appear in [contribution-overviews](./contribution-overviews/) and on [the tracker](https://contributions.tscircuit.com).
 
 ## Current Week
 

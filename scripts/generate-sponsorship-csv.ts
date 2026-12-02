@@ -171,6 +171,10 @@ export function calculateSponsorship(
   amount: number
   remarks: string
 }[] {
+  const contributionMonth = contributorStatsByWeek
+    .map(({ weekEndDate }) => weekEndDate.toISOString().slice(0, 7))
+    .sort()
+    .at(-1)
   const sponsorshipByContributorIdentity: Map<
     string,
     {
@@ -277,6 +281,7 @@ export function calculateSponsorship(
         weeklyStars,
         highScore,
         username,
+        contributionMonth,
       })
 
       // Create remarks with dates for each week's score, sorted from oldest to newest

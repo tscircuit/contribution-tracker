@@ -24,15 +24,29 @@ export const MAINTAINER_SPONSORSHIP_SCORE_MULTIPLIER = {
   maintainer6: 0,
 }
 
-// Tiers checked in order - first match wins
-export const MIN_STAR_TIERS = [{ threshold: 3, amount: 700 }]
+export const STANDARD_MONTHLY_SPONSORSHIP_AMOUNT = 200
+export const SPONSORSHIP_RATES_EFFECTIVE_MONTH = "2026-12"
 
-export const MEDIAN_STAR_TIERS = [
+// Keep earlier reporting periods reproducible when rates change.
+const LEGACY_MIN_STAR_TIERS = [{ threshold: 3, amount: 700 }]
+const LEGACY_MEDIAN_STAR_TIERS = [
   { threshold: 3, amount: 550 },
   { threshold: 2.5, amount: 400 },
   { threshold: 2, amount: 250 },
   { threshold: 1.5, amount: 120 },
   { threshold: 1, amount: 75 },
+]
+
+// Tiers checked in order - first match wins.
+export const MIN_STAR_TIERS = [
+  { threshold: 3, amount: STANDARD_MONTHLY_SPONSORSHIP_AMOUNT },
+]
+export const MEDIAN_STAR_TIERS = [
+  { threshold: 3, amount: STANDARD_MONTHLY_SPONSORSHIP_AMOUNT },
+  { threshold: 2.5, amount: 167.5 },
+  { threshold: 2, amount: 135 },
+  { threshold: 1.5, amount: 102.5 },
+  { threshold: 1, amount: 70 },
 ]
 
 export const MAX_STAR_TIERS = [
@@ -76,7 +90,30 @@ export function getSponsorshipAmount({
   weeklyStars,
   highScore,
   username,
-}: { weeklyStars: number[]; highScore: number; username?: string }): number {
+  contributionMonth,
+}: {
+  weeklyStars: number[]
+  highScore: number
+  username?: string
+  contributionMonth?: string
+}): number {
+  if (
+    contributionMonth !== undefined &&
+    !/^\d{4}-(0[1-9]|1[0-2])$/.test(contributionMonth)
+  )
+    throw new Error("Invalid sponsorship contribution month")
+  const hasIndividualRatePolicy = Object.hasOwn(
+    MONTHLY_SPONSORSHIP_CAP_EXCEPTIONS,
+    username?.toLowerCase() ?? "",
+  )
+  const useLegacyRates =
+    hasIndividualRatePolicy ||
+    (contributionMonth !== undefined &&
+      contributionMonth < SPONSORSHIP_RATES_EFFECTIVE_MONTH)
+  const minStarTiers = useLegacyRates ? LEGACY_MIN_STAR_TIERS : MIN_STAR_TIERS
+  const medianStarTiers = useLegacyRates
+    ? LEGACY_MEDIAN_STAR_TIERS
+    : MEDIAN_STAR_TIERS
   // Calculate the median of stars
   const sortedStars = [...weeklyStars].sort((a, b) => a - b)
   const medianStars =
@@ -102,7 +139,7 @@ export function getSponsorshipAmount({
   let baseAmount = 0
 
   // Check min star tiers first
-  for (const tier of MIN_STAR_TIERS) {
+  for (const tier of minStarTiers) {
     if (minStarCount >= tier.threshold) {
       baseAmount = tier.amount
       break
@@ -111,7 +148,7 @@ export function getSponsorshipAmount({
 
   // Check median star tiers
   if (baseAmount === 0) {
-    for (const tier of MEDIAN_STAR_TIERS) {
+    for (const tier of medianStarTiers) {
       if (medianStars >= tier.threshold) {
         baseAmount = tier.amount
         break
