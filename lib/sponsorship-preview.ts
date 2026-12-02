@@ -44,6 +44,7 @@ export async function buildSponsorshipPreview(
       sourceSha256: string
       profilesSha256: string
       rows: MatchedContributor[]
+      missingProfiles: string[]
     }
     sourceSha256: string
     profilesSha256: string
@@ -58,6 +59,26 @@ export async function buildSponsorshipPreview(
     throw new Error(
       "Sponsorship sources changed; regenerate the matching report",
     )
+  if (
+    !Array.isArray(matching.missingProfiles) ||
+    matching.missingProfiles.some((username) => typeof username !== "string")
+  )
+    throw new Error(
+      "Matching report must identify missing profiles; regenerate it",
+    )
+  const declaredMissing = new Set(
+    matching.missingProfiles.map((username) => username.toLowerCase()),
+  )
+  if (
+    declaredMissing.size !== matching.missingProfiles.length ||
+    matching.missingProfiles.some(
+      (username) =>
+        !sponsorships.some(
+          (row) => row.username.toLowerCase() === username.toLowerCase(),
+        ),
+    )
+  )
+    throw new Error("Invalid missing-profile list in matching report")
   const access = await context.query(
     "query PreviewAccess($slug:String!){me{id} account(slug:$slug){slug ... on Collective{isAdmin}}}",
     { slug: PAYER_SLUG },
@@ -78,6 +99,12 @@ export async function buildSponsorshipPreview(
       (row) =>
         row.username.toLowerCase() === sponsorship.username.toLowerCase(),
     )
+    if (declaredMissing.has(sponsorship.username.toLowerCase())) {
+      if (matches.length)
+        throw new Error("Contributor is both matched and missing a profile")
+      missingProfiles.push(sponsorship.username)
+      continue
+    }
     if (
       matches.length !== 1 ||
       matches[0].amountCents !== sponsorship.amountCents
@@ -86,10 +113,6 @@ export async function buildSponsorshipPreview(
         "Sponsorship matching report differs from the current CSV",
       )
     const matched = matches[0]
-    if (matched.status === "missing-profile" && !matched.profileUrl) {
-      missingProfiles.push(sponsorship.username)
-      continue
-    }
     if (
       !matched.openCollectiveId ||
       !matched.profileUrl ||

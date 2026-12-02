@@ -299,6 +299,7 @@ test("matched report excludes missing profiles and does not total their sponsors
   expect(totals.sourceTotalCents).toBe(201000)
   expect(totals.paymentReviewTotalCents).toBe(1000)
   expect(totals.missingCount).toBe(1)
+  expect(totals.missingProfiles).toEqual(["missing-person"])
   const summary = renderSponsorshipSummary({
     month: "2026-09",
     rows,

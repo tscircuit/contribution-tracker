@@ -5,9 +5,13 @@ import {
   renderSponsorshipPreview,
 } from "../lib/sponsorship-preview"
 import { parseSponsorshipCsv } from "../lib/sponsorship-profile-matching"
+import {
+  summarizeMatchedSponsorships,
+  contributorExpenseStatus,
+} from "../lib/sponsorship-expense-report"
 import type { SendExpense } from "../lib/sponsorship-expense-send"
 
-function previewInput() {
+function previewInput(missingUsernames: string[] = []) {
   const sponsorships = parseSponsorshipCsv(
     fs.readFileSync("sponsorships/2026-09.csv", "utf8"),
   )
@@ -19,13 +23,29 @@ function previewInput() {
       month: "2026-09",
       sourceSha256: "csv-sha",
       profilesSha256: "profiles-sha",
-      rows: sponsorships.map((row, index) => ({
-        ...row,
-        githubId: index + 1,
-        openCollectiveId: `account-${row.username}`,
-        profileUrl: `https://opencollective.com/${row.username.toLowerCase()}`,
-        status: "matched-needs-owner-review",
-      })),
+      ...summarizeMatchedSponsorships(
+        sponsorships.map((row, index) => {
+          const missing = missingUsernames.includes(row.username)
+          const contributor = {
+            ...row,
+            githubId: index + 1,
+            openCollectiveId: missing ? undefined : `account-${row.username}`,
+            profileUrl: missing
+              ? null
+              : `https://opencollective.com/${row.username.toLowerCase()}`,
+            status: missing ? "missing-profile" : "matched-needs-owner-review",
+          }
+          return {
+            ...contributor,
+            ...contributorExpenseStatus({
+              contributor,
+              expenses: [],
+              month: "2026-09",
+              lookupAvailable: true,
+            }),
+          }
+        }),
+      ),
     },
   }
 }
@@ -44,7 +64,7 @@ function previewContext(
       const slug = String(variables.slug)
       const input = previewInput()
       const matched = input.matching.rows.find((row) =>
-        row.profileUrl.endsWith(`/${slug}`),
+        row.profileUrl?.endsWith(`/${slug}`),
       )!
       return { account: { id: matched.openCollectiveId, slug, legacyId: 1 } }
     },
@@ -152,9 +172,12 @@ test("stale CSV/profile matching and altered amounts cannot produce a preview", 
 })
 
 test("missing profiles are listed but omitted from payout totals", async () => {
-  const input = previewInput()
-  input.matching.rows[0].profileUrl = ""
-  input.matching.rows[0].status = "missing-profile"
+  const missingUsername = previewInput().sponsorships[0].username
+  const input = previewInput([missingUsername])
+  expect(input.matching.missingCount).toBe(1)
+  expect(
+    input.matching.rows.some((row) => row.username === missingUsername),
+  ).toBe(false)
   const report = await buildSponsorshipPreview(input, previewContext())
   expect(report.missingProfiles).toEqual([input.sponsorships[0].username])
   expect(report.readyCents).toBe(68500 - input.sponsorships[0].amountCents)
@@ -188,4 +211,38 @@ test("a paid zero-dollar expense still blocks another invoice", async () => {
   )
   expect(report.readyCents).toBe(65500)
   expect(report.reviewCents).toBe(3000)
+})
+
+test("the producer's all-missing report yields an empty preview with zero totals", async () => {
+  const names = previewInput().sponsorships.map((row) => row.username)
+  const input = previewInput(names)
+  expect(input.matching.rows).toEqual([])
+  expect(input.matching.missingProfiles).toEqual(names)
+  const report = await buildSponsorshipPreview(input, previewContext())
+  expect(report.rows).toEqual([])
+  expect(report.missingProfiles).toEqual(names)
+  expect(report.sponsorshipCents).toBe(0)
+  expect(report.readyCents).toBe(0)
+  expect(report.reviewCents).toBe(0)
+})
+
+test("an absent matched row is not silently treated as a missing profile", async () => {
+  const input = previewInput()
+  input.matching.rows.shift()
+  await expect(
+    buildSponsorshipPreview(input, previewContext()),
+  ).rejects.toThrow("differs from the current CSV")
+})
+
+test("conflicting and duplicate missing-profile declarations stop the preview", async () => {
+  const input = previewInput()
+  input.matching.missingProfiles.push(input.matching.rows[0].username)
+  await expect(
+    buildSponsorshipPreview(input, previewContext()),
+  ).rejects.toThrow("both matched and missing")
+  const missing = previewInput([input.sponsorships[0].username])
+  missing.matching.missingProfiles.push(missing.matching.missingProfiles[0])
+  await expect(
+    buildSponsorshipPreview(missing, previewContext()),
+  ).rejects.toThrow("Invalid missing-profile list")
 })
