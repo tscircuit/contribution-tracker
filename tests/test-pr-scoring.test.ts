@@ -1,7 +1,18 @@
+import { normalizeContributionAttributes } from "../lib/ai-stuff/analyze-pr"
+import { filterDiff } from "../lib/data-processing/filter-diff"
+import { generateAnalyzePRPrompt } from "../lib/ai-stuff/prompts"
 import { describe, expect, it } from "bun:test"
 import { getContributorScore } from "lib/scoring/getContributorScore"
 import { MAINTAINERS } from "lib/scoring/maintainers"
 import type { AnalyzedPR, ContributorStats } from "lib/types"
+
+import {
+  PR_ATTRIBUTES,
+  pr_attribute_schema,
+  type PrAttributeSchema,
+} from "../lib/ai-stuff/pr-attributes"
+import { getContributionStarRatingFromAttributes } from "../lib/ai-stuff/getConstributionStarRatingFromAttributes"
+import { getSponsorshipAmount } from "../lib/scoring/getSponsorshipAmount"
 
 const createPRs = (
   starRating: AnalyzedPR["starRating"],
@@ -275,4 +286,419 @@ describe("maintainer scoring", () => {
       expect(nonMaintainerResult.score).toBe(1)
     },
   )
+})
+
+// These are the normal PR evaluation rules, including for newly analyzed PRs.
+function contributionAttributes(
+  overrides: Partial<PrAttributeSchema> = {},
+): PrAttributeSchema {
+  return {
+    ...Object.fromEntries(
+      Object.keys(PR_ATTRIBUTES).map((key) => [
+        key,
+        key === "changes_runtime_implementation",
+      ]),
+    ),
+    ...overrides,
+  } as PrAttributeSchema
+}
+
+describe("standard contribution evaluation", () => {
+  it("gives dependency, bookkeeping and demonstrated duplicate/no-op work zero actual points", () => {
+    for (const flag of [
+      "only_dependency_update",
+      "payment_bookkeeping",
+      "clear_noop_or_duplicate",
+      "non_substantive_maintenance",
+    ]) {
+      const attributes = contributionAttributes({ [flag]: true })
+      const starRating = getContributionStarRatingFromAttributes({
+        attributes,
+        repo: "tscircuit/core",
+        manualStarRating: 5,
+      })
+      expect(starRating).toBe(0)
+      expect(
+        getContributorScore({
+          contributorPRs: [
+            { ...attributes, starRating, impact: "Tiny" } as AnalyzedPR,
+          ],
+          contributorStats: undefined,
+        }).score,
+      ).toBe(0)
+    }
+    expect(
+      getContributorScore({
+        contributorPRs: [{ starRating: 0, impact: "Tiny" } as AnalyzedPR],
+        contributorStats: undefined,
+      }).score,
+    ).toBe(0.5)
+  })
+  it("rates docs/test/CI-only fixes at one star and caps standalone reproductions at two", () => {
+    expect(
+      getContributionStarRatingFromAttributes({
+        attributes: contributionAttributes({
+          changes_runtime_implementation: false,
+          only_docs_tests_or_ci: true,
+        }),
+        repo: "tscircuit/core",
+        manualStarRating: 5,
+      }),
+    ).toBe(1)
+    expect(
+      getContributionStarRatingFromAttributes({
+        attributes: contributionAttributes({
+          changes_runtime_implementation: false,
+          only_reproduces_a_bug: true,
+          high_quality_reproduction: true,
+          has_relevant_regression_test: true,
+        }),
+        repo: "tscircuit/core",
+        manualStarRating: 5,
+      }),
+    ).toBe(2)
+  })
+  it("reduces demonstrated missing regression evidence by one star level", () => {
+    expect(
+      getContributionStarRatingFromAttributes({
+        attributes: contributionAttributes({
+          missing_regression_evidence: true,
+        }),
+        repo: "tscircuit/core",
+        manualStarRating: 3,
+      }),
+    ).toBe(2)
+    expect(
+      getContributionStarRatingFromAttributes({
+        attributes: contributionAttributes({
+          missing_regression_evidence: true,
+        }),
+        repo: "tscircuit/core",
+        manualStarRating: 1,
+      }),
+    ).toBe(0)
+    expect(
+      getContributionStarRatingFromAttributes({
+        attributes: contributionAttributes(),
+        repo: "tscircuit/core",
+        manualStarRating: 3,
+      }),
+    ).toBe(3)
+  })
+  it("caps monthly sponsorships at $200, with the $300 exception, without increasing lower amounts", () => {
+    expect(
+      getSponsorshipAmount({
+        weeklyStars: [3, 3, 3, 3],
+        highScore: 80,
+        username: "example",
+      }),
+    ).toBe(200)
+    expect(
+      getSponsorshipAmount({
+        weeklyStars: [3, 3, 3, 3],
+        highScore: 80,
+        username: "MOHAN-BEE",
+      }),
+    ).toBe(300)
+    expect(
+      getSponsorshipAmount({
+        weeklyStars: [1, 0, 0, 0],
+        highScore: 4,
+        username: "example",
+      }),
+    ).toBe(30)
+  })
+})
+
+const rateContribution = (
+  attributes: Partial<PrAttributeSchema>,
+  manualRating?: AnalyzedPR["starRating"],
+) =>
+  getContributionStarRatingFromAttributes({
+    attributes: contributionAttributes(attributes),
+    repo: "tscircuit/core",
+    manualStarRating: manualRating,
+  })
+
+describe("impact and demonstrated regression quality", () => {
+  const strongFix = {
+    changes_runtime_implementation: true,
+    major_library_algorithm_contribution: true,
+    substantial_impact: true,
+    regression_test_required: true,
+    has_relevant_regression_test: true,
+  }
+  it("requires substantial impact and meaningful coverage for automatic major credit", () => {
+    expect(rateContribution(strongFix)).toBe(3)
+    expect(
+      rateContribution({
+        ...strongFix,
+        has_relevant_regression_test: false,
+        has_relevant_visual_snapshot: true,
+        visual_snapshot_required: true,
+      }),
+    ).toBe(3)
+    expect(rateContribution({ ...strongFix, substantial_impact: false })).toBe(
+      2,
+    )
+    expect(
+      rateContribution({ ...strongFix, has_relevant_regression_test: false }),
+    ).toBe(2)
+  })
+  it("requires relevant snapshots for visual fixes without requiring screenshots for nonvisual fixes", () => {
+    expect(
+      rateContribution({ ...strongFix, visual_snapshot_required: false }),
+    ).toBe(3)
+    expect(
+      rateContribution({
+        ...strongFix,
+        visual_snapshot_required: true,
+        has_relevant_visual_snapshot: true,
+      }),
+    ).toBe(3)
+    expect(
+      rateContribution({
+        ...strongFix,
+        visual_snapshot_required: true,
+        has_relevant_visual_snapshot: false,
+      }),
+    ).toBe(2)
+    expect(
+      rateContribution({
+        ...strongFix,
+        has_relevant_regression_test: false,
+        visual_snapshot_required: true,
+        has_relevant_visual_snapshot: false,
+      }),
+    ).toBe(2)
+  })
+  it("distinguishes an ordinary repro, a diagnostic tested repro, and a weak visual repro", () => {
+    const repro = {
+      changes_runtime_implementation: false,
+      only_reproduces_a_bug: true,
+      regression_test_required: true,
+      has_relevant_regression_test: true,
+    }
+    expect(rateContribution(repro)).toBe(1)
+    expect(
+      rateContribution({ ...repro, high_quality_reproduction: true }),
+    ).toBe(1)
+    expect(
+      rateContribution({ ...repro, high_quality_reproduction: true }, 2),
+    ).toBe(2)
+    expect(
+      rateContribution(
+        {
+          ...repro,
+          high_quality_reproduction: true,
+          visual_snapshot_required: true,
+          has_relevant_visual_snapshot: false,
+        },
+        2,
+      ),
+    ).toBe(1)
+    expect(
+      rateContribution({
+        ...repro,
+        high_quality_reproduction: true,
+        has_relevant_regression_test: false,
+      }),
+    ).toBe(0)
+    expect(
+      rateContribution({ ...repro, non_substantive_maintenance: true }),
+    ).toBe(0)
+  })
+  it("keeps snapshot paths in evaluation input without flooding it with SVG payloads or lockfiles", () => {
+    const diff =
+      "diff --git a/tests/__snapshots__/layout.snap.svg b/tests/__snapshots__/layout.snap.svg\n+<svg>huge payload</svg>\ndiff --git a/bun.lock b/bun.lock\n+lock data\ndiff --git a/tests/layout.test.ts b/tests/layout.test.ts\n+expect(render()).toMatchSvgSnapshot()"
+    const filtered = filterDiff(diff)
+    expect(filtered).toContain("tests/__snapshots__/layout.snap.svg")
+    expect(filtered).toContain("toMatchSvgSnapshot")
+    expect(filtered).not.toContain("huge payload")
+    expect(filtered).not.toContain("lock data")
+  })
+  it("puts evaluation criteria before a large diff so truncation preserves the rules", () => {
+    const prompt = generateAnalyzePRPrompt(
+      {
+        number: 1,
+        title: "Example",
+        body: "",
+        user: { login: "example" },
+        html_url: "https://github.com/org/repo/pull/1",
+        diff: "x".repeat(80000),
+      },
+      "org/repo",
+    )
+    expect(prompt.indexOf("RULES")).toBeLessThan(prompt.indexOf("DIFF ("))
+    expect(prompt.slice(0, 30000)).toContain("has_relevant_regression_test:")
+    expect(prompt.slice(0, 30000)).toContain("PR org/repo#1")
+  })
+})
+
+it("never gives implementation-major credit to test-only work", () => {
+  const attributes = contributionAttributes({
+    changes_runtime_implementation: false,
+    major_library_algorithm_contribution: true,
+    substantial_impact: true,
+    has_relevant_regression_test: true,
+  })
+  expect(
+    getContributionStarRatingFromAttributes({
+      attributes,
+      repo: "tscircuit/core",
+    }),
+  ).toBe(1)
+})
+
+it("requires the current evidence fields before cached classifications can be reused", () => {
+  const current = contributionAttributes()
+  expect(pr_attribute_schema.safeParse(current).success).toBe(true)
+  const legacy: Partial<PrAttributeSchema> = { ...current }
+  delete legacy.changes_runtime_implementation
+  expect(pr_attribute_schema.safeParse(legacy).success).toBe(false)
+})
+
+it("keeps regression assertions before large fixture dumps", () => {
+  const diff = `diff --git a/tests/fixtures/board.json b/tests/fixtures/board.json\n+${"x".repeat(80000)}\ndiff --git a/tests/bug.test.ts b/tests/bug.test.ts\n+expect(solve()).toThrow("specific bug")`
+  const filtered = filterDiff(diff)
+  expect(filtered.length).toBeLessThan(6000)
+  expect(filtered.indexOf("toThrow")).toBeLessThan(filtered.indexOf("fixture"))
+})
+
+describe("impact versus regression coverage", () => {
+  const attributes = Object.fromEntries(
+    Object.keys(PR_ATTRIBUTES).map((name) => [name, false]),
+  ) as PrAttributeSchema
+
+  it("does not double a routine fix for including its regression test", () => {
+    const fix = {
+      ...attributes,
+      changes_runtime_implementation: true,
+      fixes_subtle_important_bug: true,
+      substantial_impact: true,
+      has_relevant_regression_test: true,
+    }
+    expect(
+      getContributionStarRatingFromAttributes({
+        attributes: fix,
+        repo: "tscircuit/checks",
+      }),
+    ).toBe(2)
+    expect(
+      getContributionStarRatingFromAttributes({
+        attributes: { ...fix, reproduces_and_fixes_a_bug: true },
+        repo: "tscircuit/checks",
+      }),
+    ).toBe(2)
+  })
+
+  it("does not award a repository or core-change bonus", () => {
+    const fix = {
+      ...attributes,
+      core_change: true,
+      changes_runtime_implementation: true,
+      substantial_impact: true,
+      has_relevant_regression_test: true,
+    }
+    expect(
+      getContributionStarRatingFromAttributes({
+        attributes: fix,
+        repo: "tscircuit/core",
+      }),
+    ).toBe(1)
+    expect(
+      getContributionStarRatingFromAttributes({
+        attributes: fix,
+        repo: "tscircuit/checks",
+      }),
+    ).toBe(1)
+  })
+
+  it("retains major credit for substantial tested algorithm work", () => {
+    expect(
+      getContributionStarRatingFromAttributes({
+        attributes: {
+          ...attributes,
+          changes_runtime_implementation: true,
+          substantial_impact: true,
+          major_library_algorithm_contribution: true,
+          has_relevant_regression_test: true,
+        },
+        repo: "tscircuit/checks",
+      }),
+    ).toBe(3)
+  })
+})
+
+describe("evidence classifications without filename overrides", () => {
+  it("resolves a dependency-only contradiction from the runtime assessment", () => {
+    const result = normalizeContributionAttributes<PrAttributeSchema>(
+      contributionAttributes({
+        changes_runtime_implementation: true,
+        only_dependency_update: true,
+      }),
+    )
+    expect(result.only_dependency_update).toBe(false)
+    expect(
+      getContributionStarRatingFromAttributes({
+        attributes: result,
+        repo: "tscircuit/solver",
+      }),
+    ).toBe(1)
+  })
+
+  it("preserves genuine dependency-only classifications at zero credit", () => {
+    const result = normalizeContributionAttributes(
+      contributionAttributes({
+        changes_runtime_implementation: false,
+        only_dependency_update: true,
+      }),
+    )
+    expect(
+      getContributorScore({
+        contributorPRs: [
+          { ...result, starRating: 0, impact: "Tiny" } as AnalyzedPR,
+        ],
+        contributorStats: undefined,
+      }).score,
+    ).toBe(0)
+  })
+
+  it("does not infer regression or snapshot quality from a naming convention", () => {
+    const result = normalizeContributionAttributes(
+      contributionAttributes({
+        has_relevant_regression_test: true,
+        has_relevant_visual_snapshot: false,
+        changes_runtime_implementation: false,
+        only_reproduces_a_bug: true,
+      }),
+    )
+    expect(result.has_relevant_visual_snapshot).toBe(false)
+    expect(result.changes_runtime_implementation).toBe(false)
+    expect(result.only_reproduces_a_bug).toBe(true)
+  })
+})
+
+it("uses the default cap for inherited object-property usernames", () => {
+  for (const username of [
+    "constructor",
+    "toString",
+    "__proto__",
+    "CONSTRUCTOR",
+  ]) {
+    const amount = getSponsorshipAmount({
+      weeklyStars: [3, 3, 3, 3],
+      highScore: 100,
+      username,
+    })
+    expect(Number.isFinite(amount)).toBe(true)
+    expect(amount).toBe(200)
+  }
+  expect(
+    getSponsorshipAmount({
+      weeklyStars: [3, 3, 3, 3],
+      highScore: 100,
+      username: "MOHAN-BEE",
+    }),
+  ).toBe(300)
 })

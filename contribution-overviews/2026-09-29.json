@@ -67,10 +67,10 @@
         ]
       }
     ],
-    "score": 28,
+    "score": 11,
     "major": 2,
     "minor": 1,
-    "tiny": 3,
+    "tiny": 0,
     "stars": "⭐⭐"
   },
   "Ahmed5754": {
@@ -134,10 +134,10 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 8,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 78,
+    "score": 71,
     "major": 7,
     "minor": 15,
-    "tiny": 17,
+    "tiny": 14,
     "stars": "⭐⭐⭐"
   },
   "Angelel02": {
@@ -219,7 +219,7 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 0,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 2,
+    "score": 1.5,
     "major": 0,
     "minor": 0,
     "tiny": 2,
@@ -284,11 +284,11 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 0,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 14,
+    "score": 9.5,
     "major": 0,
-    "minor": 4,
-    "tiny": 6,
-    "stars": "⭐⭐"
+    "minor": 0,
+    "tiny": 10,
+    "stars": "⭐"
   },
   "Ialyahya96": {
     "githubId": 69951688,
@@ -357,11 +357,11 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 0,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 14,
-    "major": 1,
-    "minor": 4,
-    "tiny": 2,
-    "stars": "⭐⭐"
+    "score": 8,
+    "major": 0,
+    "minor": 1,
+    "tiny": 6,
+    "stars": "⭐"
   },
   "MustafaMulla29": {
     "githubId": 97171641,
@@ -481,11 +481,11 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 2,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 51,
+    "score": 47,
     "major": 8,
     "minor": 3,
-    "tiny": 12,
-    "stars": "⭐⭐⭐"
+    "tiny": 8,
+    "stars": "⭐⭐"
   },
   "NOyu015": {
     "githubId": 304779845,
@@ -692,11 +692,11 @@
         ]
       }
     ],
-    "score": 134.5,
+    "score": 120.5,
     "major": 16,
     "minor": 21,
-    "tiny": 27,
-    "stars": "👑👑"
+    "tiny": 23,
+    "stars": "👑"
   },
   "Surebob": {
     "githubId": 89620787,
@@ -777,9 +777,9 @@
     "reviewsReceived": 11,
     "rejectionsReceived": 2,
     "approvalsReceived": 7,
-    "staffReviewedPrs": 2,
+    "staffReviewedPrs": 1,
     "staffRejectionsReceived": 1,
-    "staffApprovalsReceived": 2,
+    "staffApprovalsReceived": 1,
     "staffReviewedPrLinks": [
       {
         "number": 884,
@@ -787,13 +787,6 @@
         "title": "Allow pcbRotation on silkscreen rectangles",
         "staffApprovals": 1,
         "staffRejections": 1
-      },
-      {
-        "number": 4274,
-        "url": "https://github.com/tscircuit/core/pull/4274",
-        "title": "Reproduce arbitrary silkscreen rectangle rotation",
-        "staffApprovals": 1,
-        "staffRejections": 0
       }
     ],
     "approvalsGiven": 0,
@@ -805,11 +798,11 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 0,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 13,
+    "score": 5.5,
     "major": 0,
-    "minor": 6,
-    "tiny": 1,
-    "stars": "⭐⭐"
+    "minor": 0,
+    "tiny": 7,
+    "stars": "⭐"
   },
   "damnbrocrazy-svg": {
     "githubId": 244384392,
@@ -837,9 +830,9 @@
     "reviewsReceived": 15,
     "rejectionsReceived": 4,
     "approvalsReceived": 9,
-    "staffReviewedPrs": 4,
+    "staffReviewedPrs": 3,
     "staffRejectionsReceived": 3,
-    "staffApprovalsReceived": 2,
+    "staffApprovalsReceived": 1,
     "staffReviewedPrLinks": [
       {
         "number": 907,
@@ -854,13 +847,6 @@
         "title": "fix: prevent routing through wide footprint copper",
         "staffApprovals": 0,
         "staffRejections": 2
-      },
-      {
-        "number": 4389,
-        "url": "https://github.com/tscircuit/core/pull/4389",
-        "title": "fix: emit configuration errors for disabled legacy autorouters",
-        "staffApprovals": 1,
-        "staffRejections": 0
       },
       {
         "number": 2790,
@@ -879,11 +865,11 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 0,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 12.5,
-    "major": 2,
-    "minor": 1,
-    "tiny": 3,
-    "stars": "⭐⭐"
+    "score": 5,
+    "major": 0,
+    "minor": 0,
+    "tiny": 5,
+    "stars": "⭐"
   },
   "imrishabh18": {
     "githubId": 38923768,
@@ -962,10 +948,10 @@
         ]
       }
     ],
-    "score": 65,
-    "major": 11,
+    "score": 59,
+    "major": 10,
     "minor": 6,
-    "tiny": 8,
+    "tiny": 6,
     "stars": "⭐⭐⭐"
   },
   "jztdjfcsdj": {
@@ -1034,46 +1020,10 @@
     "reviewsReceived": 7,
     "rejectionsReceived": 0,
     "approvalsReceived": 7,
-    "staffReviewedPrs": 5,
+    "staffReviewedPrs": 0,
     "staffRejectionsReceived": 0,
-    "staffApprovalsReceived": 5,
-    "staffReviewedPrLinks": [
-      {
-        "number": 209,
-        "url": "https://github.com/tscircuit/circuit-json-util/pull/209",
-        "title": "move rectangular and circular cutouts with PCB geometry",
-        "staffApprovals": 1,
-        "staffRejections": 0
-      },
-      {
-        "number": 4312,
-        "url": "https://github.com/tscircuit/core/pull/4312",
-        "title": "report missing anchor ports for manual pcb paths",
-        "staffApprovals": 1,
-        "staffRejections": 0
-      },
-      {
-        "number": 4281,
-        "url": "https://github.com/tscircuit/core/pull/4281",
-        "title": "fix ignored net connection declarations",
-        "staffApprovals": 1,
-        "staffRejections": 0
-      },
-      {
-        "number": 4246,
-        "url": "https://github.com/tscircuit/core/pull/4246",
-        "title": "Connect duplicated USB-C shell pads",
-        "staffApprovals": 1,
-        "staffRejections": 0
-      },
-      {
-        "number": 1272,
-        "url": "https://github.com/tscircuit/schematic-trace-solver/pull/1272",
-        "title": "keep terminal pin bridges compact when joining opposing loads",
-        "staffApprovals": 1,
-        "staffRejections": 0
-      }
-    ],
+    "staffApprovalsReceived": 0,
+    "staffReviewedPrLinks": [],
     "approvalsGiven": 4,
     "rejectionsGiven": 0,
     "prsOpened": 38,
@@ -1083,11 +1033,11 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 4,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 51,
-    "major": 4,
-    "minor": 10,
-    "tiny": 11,
-    "stars": "⭐⭐⭐"
+    "score": 19.5,
+    "major": 0,
+    "minor": 1,
+    "tiny": 19,
+    "stars": "⭐⭐"
   },
   "ntoledo319": {
     "githubId": 177805862,
@@ -1136,10 +1086,10 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 2,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 19,
+    "score": 17,
     "major": 0,
     "minor": 7,
-    "tiny": 4,
+    "tiny": 2,
     "stars": "⭐⭐"
   },
   "seveibar": {
@@ -1205,10 +1155,10 @@
         ]
       }
     ],
-    "score": 711.5,
-    "major": 130,
-    "minor": 89,
-    "tiny": 128,
+    "score": 705,
+    "major": 129,
+    "minor": 88,
+    "tiny": 89,
     "stars": "👑👑👑"
   },
   "speedpokemon7-boop": {
@@ -1278,10 +1228,10 @@
         ]
       }
     ],
-    "score": 35,
+    "score": 29,
     "major": 0,
     "minor": 11,
-    "tiny": 12,
+    "tiny": 6,
     "stars": "⭐⭐"
   },
   "theluckystrike": {
@@ -1348,11 +1298,11 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 0,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 21,
+    "score": 2,
     "major": 0,
     "minor": 0,
-    "tiny": 830,
-    "stars": "⭐⭐"
+    "tiny": 2,
+    "stars": ""
   },
   "woahwhattheheck": {
     "githubId": 293286387,

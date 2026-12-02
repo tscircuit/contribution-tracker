@@ -47,10 +47,10 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 1,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 22,
+    "score": 21,
     "major": 1,
     "minor": 5,
-    "tiny": 7,
+    "tiny": 6,
     "stars": "⭐⭐"
   },
   "2503piglu": {
@@ -128,11 +128,11 @@
         ]
       }
     ],
-    "score": 16,
+    "score": 5,
     "major": 1,
     "minor": 0,
-    "tiny": 1,
-    "stars": "⭐⭐"
+    "tiny": 0,
+    "stars": "⭐"
   },
   "Air1N": {
     "githubId": 12143899,
@@ -173,10 +173,10 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 3,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 16,
+    "score": 13,
     "major": 0,
     "minor": 6,
-    "tiny": 1,
+    "tiny": 0,
     "stars": "⭐⭐"
   },
   "Angelel02": {
@@ -226,11 +226,11 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 0,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 12,
+    "score": 9.5,
     "major": 0,
     "minor": 1,
-    "tiny": 10,
-    "stars": "⭐⭐"
+    "tiny": 9,
+    "stars": "⭐"
   },
   "DurandA": {
     "githubId": 3709037,
@@ -278,9 +278,9 @@
     "reviewsReceived": 19,
     "rejectionsReceived": 4,
     "approvalsReceived": 12,
-    "staffReviewedPrs": 2,
+    "staffReviewedPrs": 1,
     "staffRejectionsReceived": 1,
-    "staffApprovalsReceived": 1,
+    "staffApprovalsReceived": 0,
     "staffReviewedPrLinks": [
       {
         "number": 596,
@@ -288,13 +288,6 @@
         "title": "fix: stop inferring pin attributes from pin labels",
         "staffApprovals": 0,
         "staffRejections": 1
-      },
-      {
-        "number": 580,
-        "url": "https://github.com/tscircuit/easyeda-converter/pull/580",
-        "title": "repro: regulator output inferred as required power",
-        "staffApprovals": 1,
-        "staffRejections": 0
       }
     ],
     "approvalsGiven": 0,
@@ -306,11 +299,11 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 0,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 12,
-    "major": 1,
-    "minor": 3,
-    "tiny": 2,
-    "stars": "⭐⭐"
+    "score": 4,
+    "major": 0,
+    "minor": 0,
+    "tiny": 4,
+    "stars": "⭐"
   },
   "KAGUYA0423": {
     "githubId": 341954040,
@@ -470,7 +463,7 @@
     "score": 55,
     "major": 5,
     "minor": 11,
-    "tiny": 13,
+    "tiny": 12,
     "stars": "⭐⭐⭐"
   },
   "PINYOPATTANAWASANPORN": {
@@ -608,11 +601,11 @@
         ]
       }
     ],
-    "score": 87,
+    "score": 73,
     "major": 7,
     "minor": 16,
-    "tiny": 20,
-    "stars": "👑"
+    "tiny": 17,
+    "stars": "⭐⭐⭐"
   },
   "TassioSales": {
     "githubId": 74218122,
@@ -862,10 +855,10 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 0,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 9,
+    "score": 6,
     "major": 0,
-    "minor": 2,
-    "tiny": 5,
+    "minor": 0,
+    "tiny": 7,
     "stars": "⭐"
   },
   "imrishabh18": {
@@ -927,7 +920,7 @@
     "score": 71,
     "major": 8,
     "minor": 13,
-    "tiny": 22,
+    "tiny": 15,
     "stars": "⭐⭐⭐"
   },
   "jloa-dev": {
@@ -976,35 +969,14 @@
     "reviewsReceived": 10,
     "rejectionsReceived": 0,
     "approvalsReceived": 7,
-    "staffReviewedPrs": 4,
+    "staffReviewedPrs": 1,
     "staffRejectionsReceived": 0,
-    "staffApprovalsReceived": 4,
+    "staffApprovalsReceived": 1,
     "staffReviewedPrLinks": [
-      {
-        "number": 4446,
-        "url": "https://github.com/tscircuit/core/pull/4446",
-        "title": "preserve bus target length for routing and DRC",
-        "staffApprovals": 1,
-        "staffRejections": 0
-      },
       {
         "number": 2927,
         "url": "https://github.com/tscircuit/tscircuit-autorouter/pull/2927",
         "title": "Reduce trace detours around non-plated holes",
-        "staffApprovals": 1,
-        "staffRejections": 0
-      },
-      {
-        "number": 2924,
-        "url": "https://github.com/tscircuit/tscircuit-autorouter/pull/2924",
-        "title": "Simplify detours in repaired preloaded traces",
-        "staffApprovals": 1,
-        "staffRejections": 0
-      },
-      {
-        "number": 32,
-        "url": "https://github.com/tscircuit/circuit-json-webgpu/pull/32",
-        "title": "render traces through pad layer transitions",
         "staffApprovals": 1,
         "staffRejections": 0
       }
@@ -1018,11 +990,11 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 5,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 52,
-    "major": 5,
-    "minor": 8,
-    "tiny": 11,
-    "stars": "⭐⭐⭐"
+    "score": 20.5,
+    "major": 0,
+    "minor": 1,
+    "tiny": 18,
+    "stars": "⭐⭐"
   },
   "rjdotdev": {
     "githubId": 191971597,
@@ -1167,10 +1139,10 @@
         ]
       }
     ],
-    "score": 725.5,
-    "major": 137,
-    "minor": 82,
-    "tiny": 106,
+    "score": 743.5,
+    "major": 139,
+    "minor": 87,
+    "tiny": 88,
     "stars": "👑👑👑"
   },
   "shkwan411": {
@@ -1328,10 +1300,10 @@
         ]
       }
     ],
-    "score": 39,
+    "score": 34,
     "major": 1,
     "minor": 11,
-    "tiny": 12,
+    "tiny": 7,
     "stars": "⭐⭐"
   },
   "techmannih2": {
@@ -1413,11 +1385,11 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 0,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 15,
+    "score": 1,
     "major": 0,
     "minor": 0,
-    "tiny": 798,
-    "stars": "⭐⭐"
+    "tiny": 1,
+    "stars": ""
   },
   "valmir5522": {
     "githubId": 329320595,

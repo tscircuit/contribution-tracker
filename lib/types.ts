@@ -96,6 +96,10 @@ export interface AnalyzedPR extends PullRequest, PrAttributeSchema {
   /** @deprecated */
   isAlignedWithMilestone: boolean
   starRating: StarRating
+  evaluation_evidence?: string
+  evaluation_model?: string
+  evaluation_head_sha?: string
+  manualStarRating?: StarRating
 }
 
 export interface Milestone {
