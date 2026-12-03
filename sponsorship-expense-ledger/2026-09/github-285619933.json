@@ -1,6 +1,8 @@
 {
   "reference": "tscircuit-contributors:github:285619933:sponsorship:2026-09",
   "fingerprint": "cb2df6df81204c4c621834c93f31a8eca1ab77631c6cabe903aedfadc68619cd",
-  "state": "reserved",
-  "invitationRequested": false
+  "state": "confirmed",
+  "expenseId": "ex_TU0z1YFLPLbHSZGjmJauD",
+  "expenseLegacyId": 358307,
+  "invitationRequested": true
 }
