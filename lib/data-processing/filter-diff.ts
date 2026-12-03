@@ -1,38 +1,47 @@
 export function filterDiff(diff: string): string {
-  if (!diff || typeof diff !== "string") {
-    return "No diff available"
-  }
-
-  const lines = diff.split("\n")
-  const filteredLines: string[] = []
-  let skipFile = false
-  let hasValidContent = false
-
-  for (const line of lines) {
-    if (line.startsWith("diff --git")) {
-      const fileName = line.split(" ")[3]?.replace("b/", "") || ""
-      skipFile =
-        fileName.endsWith(".svg") ||
-        fileName.endsWith(".lock") ||
-        fileName.includes("package-lock.json") ||
-        fileName.includes("yarn.lock") ||
-        fileName.includes("pnpm-lock.yaml")
-
-      if (!skipFile) {
-        hasValidContent = true
-      }
+  if (!diff || typeof diff !== "string") return "No diff available"
+  const sections = diff
+    .split(/(?=^diff --git )/m)
+    .filter((section) => section.startsWith("diff --git "))
+  const artifacts: string[] = []
+  const tests: string[] = []
+  const implementation: string[] = []
+  const fixtures: string[] = []
+  for (const section of sections) {
+    const filename =
+      section.split("\n", 1)[0].split(" ")[3]?.replace(/^b\//, "") ?? ""
+    if (
+      /\.lock$|(^|\/)(package-lock\.json|yarn\.lock|pnpm-lock\.yaml)$/.test(
+        filename,
+      )
+    )
+      continue
+    if (/\.(svg|png|jpe?g|webp)$/.test(filename)) {
+      artifacts.push(
+        `[Visual artifact changed: ${filename}; content omitted. A path alone is not proof of regression coverage.]`,
+      )
+    } else if (
+      /\.(test|spec|pw)\.[jt]sx?$/.test(filename) ||
+      /(^|\/)(tests?|playwright|bun-tests)\/.*\.[jt]sx?$/.test(filename)
+    ) {
+      tests.push(section)
+    } else if (
+      section.length > 4000 &&
+      /(^|\/)(fixtures?|assets|repros?)\/|\.json$/.test(filename)
+    ) {
+      fixtures.push(
+        section.slice(0, 4000) +
+          `\n[Large fixture ${filename} excerpt shortened; refer to its test assertions for the regression.]\n`,
+      )
+    } else {
+      implementation.push(section)
     }
-
-    if (!skipFile) {
-      filteredLines.push(line)
-    }
   }
-
-  const result = filteredLines.join("\n").trim()
-
-  if (!result || !hasValidContent) {
-    return "Changes only in non-code files (SVG, lock files, etc.)"
-  }
-
-  return result
+  // Make the test assertions and snapshot paths visible before large data dumps
+  // can exhaust the evaluator's normal prompt limit.
+  return (
+    [...artifacts, ...tests, ...implementation, ...fixtures]
+      .join("\n")
+      .trim() || "Changes only in lock files or no diff available"
+  )
 }

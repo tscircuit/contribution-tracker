@@ -177,7 +177,7 @@
         ]
       }
     ],
-    "score": 46,
+    "score": 38,
     "major": 2,
     "minor": 9,
     "tiny": 11,
@@ -202,10 +202,10 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 0,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 17,
+    "score": 14,
     "major": 1,
     "minor": 5,
-    "tiny": 3,
+    "tiny": 0,
     "stars": "⭐⭐"
   },
   "Bigdaddyobamo": {
@@ -287,10 +287,10 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 1,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 14,
+    "score": 11,
     "major": 0,
-    "minor": 5,
-    "tiny": 3,
+    "minor": 2,
+    "tiny": 6,
     "stars": "⭐⭐"
   },
   "GokulPandi-M": {
@@ -312,11 +312,11 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 0,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 16,
-    "major": 2,
-    "minor": 2,
-    "tiny": 4,
-    "stars": "⭐⭐"
+    "score": 6.5,
+    "major": 0,
+    "minor": 0,
+    "tiny": 7,
+    "stars": "⭐"
   },
   "KrishnaX12": {
     "githubId": 186785561,
@@ -337,11 +337,11 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 0,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 12,
-    "major": 2,
-    "minor": 1,
-    "tiny": 2,
-    "stars": "⭐⭐"
+    "score": 7,
+    "major": 0,
+    "minor": 2,
+    "tiny": 3,
+    "stars": "⭐"
   },
   "Lingu17": {
     "githubId": 172164305,
@@ -427,7 +427,7 @@
     "score": 35,
     "major": 2,
     "minor": 7,
-    "tiny": 27,
+    "tiny": 21,
     "stars": "⭐⭐"
   },
   "ShiboSoftwareDev": {
@@ -498,11 +498,11 @@
         ]
       }
     ],
-    "score": 83,
-    "major": 16,
+    "score": 61,
+    "major": 14,
     "minor": 0,
     "tiny": 4,
-    "stars": "👑"
+    "stars": "⭐⭐⭐"
   },
   "Shmanya": {
     "githubId": 159417719,
@@ -623,10 +623,10 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 0,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 19,
-    "major": 1,
-    "minor": 6,
-    "tiny": 3,
+    "score": 11,
+    "major": 0,
+    "minor": 2,
+    "tiny": 7,
     "stars": "⭐⭐"
   },
   "bacourosp": {
@@ -708,10 +708,10 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 0,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 1,
+    "score": 0,
     "major": 0,
     "minor": 0,
-    "tiny": 1,
+    "tiny": 0,
     "stars": ""
   },
   "duongynhi000005-oss": {
@@ -793,11 +793,11 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 0,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 12,
-    "major": 1,
-    "minor": 2,
-    "tiny": 4,
-    "stars": "⭐⭐"
+    "score": 7,
+    "major": 0,
+    "minor": 0,
+    "tiny": 7,
+    "stars": "⭐"
   },
   "huangji6693-max": {
     "githubId": 268611596,
@@ -854,10 +854,10 @@
         ]
       }
     ],
-    "score": 65,
+    "score": 61,
     "major": 9,
     "minor": 9,
-    "tiny": 10,
+    "tiny": 6,
     "stars": "⭐⭐⭐"
   },
   "mohan-bee": {
@@ -879,11 +879,11 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 10,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 56,
-    "major": 4,
-    "minor": 10,
-    "tiny": 10,
-    "stars": "⭐⭐⭐"
+    "score": 34,
+    "major": 1,
+    "minor": 3,
+    "tiny": 17,
+    "stars": "⭐⭐"
   },
   "petermm": {
     "githubId": 1033636,
@@ -924,10 +924,10 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 5,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 39,
+    "score": 34,
     "major": 0,
     "minor": 14,
-    "tiny": 10,
+    "tiny": 5,
     "stars": "⭐⭐"
   },
   "ryder777777": {
@@ -1012,7 +1012,7 @@
     "score": 223,
     "major": 43,
     "minor": 19,
-    "tiny": 20,
+    "tiny": 14,
     "stars": "👑👑👑"
   },
   "shubhook": {
@@ -1094,10 +1094,10 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 3,
     "distinctPrsReviewedAsCodeOwner": 2,
-    "score": 27,
-    "major": 5,
+    "score": 22,
+    "major": 4,
     "minor": 2,
-    "tiny": 2,
+    "tiny": 1,
     "stars": "⭐⭐"
   },
   "trixie010": {
@@ -1119,11 +1119,11 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 0,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 6,
-    "major": 1,
+    "score": 3,
+    "major": 0,
     "minor": 1,
-    "tiny": 0,
-    "stars": "⭐"
+    "tiny": 1,
+    "stars": ""
   },
   "tscircuitbot": {
     "githubId": 174540199,
@@ -1144,11 +1144,11 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 0,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 12,
+    "score": 1,
     "major": 0,
     "minor": 0,
-    "tiny": 410,
-    "stars": "⭐⭐"
+    "tiny": 1,
+    "stars": ""
   },
   "vulinh1704": {
     "githubId": 100839472,

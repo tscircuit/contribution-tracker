@@ -12,11 +12,21 @@ You can find AI-generated monthly changelogs in the [changelogs directory](./cha
 
 > Want to run locally? See the [Development Section](#development)
 
+## Contribution scoring and sponsorships
+
+Contributions earn **one to three sponsorship stars per week**. The median rating across **four to five Wednesday–Tuesday reporting weeks** determines the monthly sponsorship: **one star earns $70, two stars $135, and three stars the full $200**. These rates apply from September 2026; earlier contribution months retain their previous rates.
+
+- Credit is based on useful project impact and relevant regression evidence. Standalone bug reproductions can earn at most two stars; genuine docs/test/CI-only repairs can earn at most one.
+- Dependency/version adoption, payout bookkeeping, demonstrated no-ops and trivial maintenance receive no points.
+- Missing required tests or relevant automated visual snapshots reduces the PR rating by one star level. Nonvisual fixes do not require screenshots. Core changes and regression tests do not receive extra impact multipliers.
+
+Read the [contribution scoring and sponsorship guide](./docs/sponsorship-calculation-explanation.md) for examples, the points table, evidence requirements, review credit, the monthly calculation. Individual assessments are recorded in [pr-analysis](./pr-analysis/), and weekly totals appear in [contribution-overviews](./contribution-overviews/) and on [the tracker](https://contributions.tscircuit.com).
+
 ## Current Week
 
 <!-- START_CURRENT_WEEK -->
 
-# Contribution Overview 2026-11-24
+# Contribution Overview 2026-12-01
 
 The current week is shown below. There are 3 major sections:
 
@@ -29,71 +39,51 @@ The current week is shown below. There are 3 major sections:
 
 ```mermaid
 pie
-    "tscircuit/tscircuit" : 4
-    "tscircuit/circuit-json" : 2
-    "tscircuit/tscircuit.com" : 8
-    "tscircuit/eval" : 6
-    "tscircuit/runframe" : 8
-    "tscircuit/svg.tscircuit.com" : 2
-    "tscircuit/tscircuit-autorouter" : 6
-    "tscircuit/core" : 10
-    "tscircuit/compute-differential-pair-phase-skew" : 4
-    "tscircuit/circuit-to-canvas" : 5
-    "tscircuit/circuit-json-webgpu" : 4
-    "tscircuit/tscircuit-pullrequest-deterministic-checks" : 4
-    "tscircuit/circuit-to-svg" : 6
-    "tscircuit/high-density-repair03" : 1
-    "tscircuit/EEcircuit-engine" : 2
-    "tscircuit/ngspice-spice-engine" : 5
-    "tscircuit/tscircuit-desktop" : 3
-    "tscircuit/circuit-json-to-connectivity-map" : 2
-    "tscircuit/bus-lanes-solver" : 2
-    "tscircuit/devices.tscircuit.com" : 1
-    "tscircuit/jscad-electronics" : 1
-    "tscircuit/circuit-json-to-altium" : 4
+    "tscircuit/tscircuit" : 13
+    "tscircuit/core" : 6
+    "tscircuit/tscircuit.com" : 9
+    "tscircuit/eval" : 8
+    "tscircuit/runframe" : 11
+    "tscircuit/cli" : 12
+    "tscircuit/svg.tscircuit.com" : 5
+    "tscircuit/circuit-to-canvas" : 4
+    "tscircuit/dogbone-solver" : 3
+    "tscircuit/signal-integrity-pipeline" : 5
+    "tscircuit/props" : 2
+    "tscircuit/tscircuit-desktop" : 2
+    "tscircuit/3d-viewer-placement-editor" : 1
+    "tscircuit/kicad-to-circuit-json" : 7
+    "tscircuit/checks" : 2
+    "tscircuit/contribution-tracker" : 3
+    "tscircuit/circuit-to-svg" : 3
+    "tscircuit/circuit-json-to-gerber" : 3
+    "tscircuit/circuit-json-to-spice" : 1
 ```
 
 ## Contributor Overview
 
 | Contributor | 🐳 Major | 🐙 Minor | 🐌 Tiny | Score | ⭐ |
 |-------------|---------|---------|---------|-------|-----|
-| [0hmX](#0hmX) | 4 | 6 | 20 | 41 | ⭐⭐ |
-| [ShiboSoftwareDev](#ShiboSoftwareDev) | 5 | 5 | 9 | 40 | ⭐⭐ |
-| [AnasSarkiz](#AnasSarkiz) | 3 | 1 | 1 | 16 | ⭐⭐ |
-| [tscircuitbot](#tscircuitbot) | 0 | 0 | 28 | 12 | ⭐⭐ |
-| [seveibar](#seveibar) | 0 | 1 | 1 | 4 | ⭐ |
-| [rushabhcodes](#rushabhcodes) | 0 | 0 | 4 | 4 | ⭐ |
-| [imrishabh18](#imrishabh18) | 0 | 0 | 1 | 2 |  |
-| [VB-Blue](#VB-Blue) | 0 | 0 | 1 | 1 |  |
+| [0hmX](#0hmX) | 1 | 2 | 7 | 15 | ⭐⭐ |
+| [Abse2001](#Abse2001) | 0 | 2 | 5 | 9 | ⭐ |
+| [MustafaMulla29](#MustafaMulla29) | 0 | 0 | 6 | 6.5 | ⭐ |
+| [ShiboSoftwareDev](#ShiboSoftwareDev) | 0 | 1 | 3 | 6 | ⭐ |
+| [rushabhcodes](#rushabhcodes) | 0 | 0 | 4 | 5 | ⭐ |
+| [imrishabh18](#imrishabh18) | 1 | 0 | 0 | 4 | ⭐ |
+| [AnasSarkiz](#AnasSarkiz) | 0 | 0 | 3 | 3.5 |  |
+| [GokulPandi-M](#GokulPandi-M) | 0 | 0 | 1 | 0.5 |  |
+| [tscircuitbot](#tscircuitbot) | 0 | 0 | 0 | 0 |  |
 
 ## Staff Pass Ratio (SPR)
 
 | Contributor | Reviewed PRs | Rejections | Approvals | SPR |
 |-------------|--------------|------------|-----------|-----|
-| [0hmX](#0hmX) | 2 | 0 | 2 | 100.0% |
-| [ShiboSoftwareDev](#ShiboSoftwareDev) | 2 | 0 | 2 | 100.0% |
-| [imrishabh18](#imrishabh18) | 1 | 0 | 1 | 100.0% |
+| [0hmX](#0hmX) | 1 | 0 | 1 | 100.0% |
 
 <details>
-<summary>0hmX SPR PRs (2)</summary>
+<summary>0hmX SPR PRs (1)</summary>
 
-- [#1051](https://github.com/tscircuit/circuit-json/pull/1051) Add pcb_differential_pair_phase_skew element
-- [#5886](https://github.com/tscircuit/core/pull/5886) Wait for placement and footprints before rendering teardrops
-
-</details>
-
-<details>
-<summary>ShiboSoftwareDev SPR PRs (2)</summary>
-
-- [#5867](https://github.com/tscircuit/core/pull/5867) fix: warn when voltage overrides peakToPeakVoltage
-- [#70](https://github.com/tscircuit/circuit-json-to-connectivity-map/pull/70) Preserve intended source nets when attaching PCB references
-
-</details>
-
-<details>
-<summary>imrishabh18 SPR PRs (1)</summary>
-
-- [#4184](https://github.com/tscircuit/tscircuit-autorouter/pull/4184) Keep explicit-width trace pairs when routing a shared net
+- [#5963](https://github.com/tscircuit/cli/pull/5963) feat: print hardest connections when an autorouter run becomes long-running
 
 </details>
 
@@ -109,26 +99,28 @@ pie
 
 | Contributor | Reviews Received | Approvals Received | Rejections Received | Approvals | Rejections Given | PRs Opened | PRs Merged | Issues Created |
 |---|---|---|---|---|---|---|---|---|
-| [0hmX](#0hmX) | 22 | 7 | 0 | 6 | 0 | 40 | 31 | 0 |
-| [Abse2001](#Abse2001) | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 |
-| [AJ0070](#AJ0070) | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 |
-| [AnasSarkiz](#AnasSarkiz) | 4 | 4 | 0 | 2 | 0 | 8 | 5 | 0 |
-| [ashtygn](#ashtygn) | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 |
-| [bhatipoglu](#bhatipoglu) | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
-| [draarivpatel-ui](#draarivpatel-ui) | 147 | 0 | 0 | 0 | 0 | 147 | 0 | 0 |
-| [houzhongyu](#houzhongyu) | 1 | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
-| [iisswwhh](#iisswwhh) | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 0 |
-| [imrishabh18](#imrishabh18) | 2 | 2 | 0 | 6 | 0 | 5 | 1 | 0 |
-| [mikihirokami-maker](#mikihirokami-maker) | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
-| [nanemones](#nanemones) | 0 | 0 | 0 | 0 | 0 | 7 | 0 | 0 |
-| [rushabhcodes](#rushabhcodes) | 7 | 3 | 0 | 0 | 0 | 15 | 4 | 0 |
-| [seveibar](#seveibar) | 1 | 0 | 0 | 7 | 0 | 5 | 2 | 0 |
-| [ShiboSoftwareDev](#ShiboSoftwareDev) | 12 | 11 | 0 | 4 | 0 | 38 | 20 | 0 |
-| [tranhoangtu-it](#tranhoangtu-it) | 2 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
-| [tscircuitbot](#tscircuitbot) | 0 | 0 | 0 | 0 | 0 | 38 | 28 | 0 |
-| [VB-Blue](#VB-Blue) | 1 | 1 | 0 | 0 | 0 | 1 | 1 | 0 |
-| [yaoyanweb](#yaoyanweb) | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
-| [zk16k123-svg](#zk16k123-svg) | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 |
+| [0hmX](#0hmX) | 6 | 4 | 0 | 0 | 0 | 19 | 13 | 0 |
+| [287523023qq-hue](#287523023qq-hue) | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 |
+| [Abse2001](#Abse2001) | 5 | 5 | 0 | 4 | 0 | 15 | 13 | 0 |
+| [AJ0070](#AJ0070) | 0 | 0 | 0 | 0 | 0 | 12 | 0 | 0 |
+| [AnasSarkiz](#AnasSarkiz) | 3 | 3 | 0 | 1 | 0 | 7 | 3 | 0 |
+| [aspiring0](#aspiring0) | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
+| [Bfat-6z](#Bfat-6z) | 0 | 0 | 0 | 0 | 0 | 7 | 0 | 0 |
+| [duzhen2233-collab](#duzhen2233-collab) | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
+| [frds3445](#frds3445) | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 |
+| [GokulPandi-M](#GokulPandi-M) | 1 | 1 | 0 | 0 | 0 | 3 | 1 | 0 |
+| [imrishabh18](#imrishabh18) | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 0 |
+| [kamranali1010](#kamranali1010) | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 |
+| [MoAccelerator](#MoAccelerator) | 0 | 0 | 0 | 0 | 0 | 16 | 0 | 0 |
+| [mohan-bee](#mohan-bee) | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| [MustafaMulla29](#MustafaMulla29) | 4 | 3 | 0 | 2 | 0 | 8 | 7 | 0 |
+| [rushabhcodes](#rushabhcodes) | 3 | 2 | 0 | 2 | 0 | 19 | 4 | 0 |
+| [seveibar](#seveibar) | 0 | 0 | 0 | 3 | 0 | 1 | 0 | 0 |
+| [ShiboSoftwareDev](#ShiboSoftwareDev) | 1 | 1 | 0 | 6 | 0 | 26 | 5 | 0 |
+| [siribi007-del](#siribi007-del) | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 |
+| [tranhoangtu-it](#tranhoangtu-it) | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
+| [tscircuitbot](#tscircuitbot) | 0 | 0 | 0 | 0 | 0 | 60 | 53 | 0 |
+| [yufulove](#yufulove) | 0 | 0 | 0 | 0 | 0 | 14 | 0 | 0 |
 
 ## Changes by Repository
 
@@ -136,29 +128,40 @@ pie
 
 
 <details>
-<summary>🐌 Tiny Contributions (4)</summary>
+<summary>🐌 Tiny Contributions (13)</summary>
 
 | PR # | Impact | Contributor | Description |
 |------|--------|-------------|-------------|
-| [#6636](https://github.com/tscircuit/tscircuit/pull/6636) | 🐌 Tiny | tscircuitbot | Automated package update |
-| [#6635](https://github.com/tscircuit/tscircuit/pull/6635) | 🐌 Tiny | tscircuitbot | Updates the versions of tscircuitcore and tscircuiteval packages, and synchronizes the ngspice-spice-engine version. |
-| [#6632](https://github.com/tscircuit/tscircuit/pull/6632) | 🐌 Tiny | tscircuitbot | Automated package update |
-| [#6631](https://github.com/tscircuit/tscircuit/pull/6631) | 🐌 Tiny | tscircuitbot | Bumps tscircuitcore from 0.0.2473 to 0.0.2475 and updates tscircuitrunframe from 0.0.3333 to 0.0.3334, ensuring all package versions are verified and CI gates are met. |
+| [#6677](https://github.com/tscircuit/tscircuit/pull/6677) | 🐌 Tiny | tscircuitbot | Automated package update with no new implementation or runtime changes. |
+| [#6676](https://github.com/tscircuit/tscircuit/pull/6676) | 🐌 Tiny | tscircuitbot | Automated version bump in package.json. |
+| [#6675](https://github.com/tscircuit/tscircuit/pull/6675) | 🐌 Tiny | tscircuitbot | Automated package update with no new implementation or runtime changes. |
+| [#6674](https://github.com/tscircuit/tscircuit/pull/6674) | 🐌 Tiny | tscircuitbot | Automated version bump in package.json. |
+| [#6673](https://github.com/tscircuit/tscircuit/pull/6673) | 🐌 Tiny | tscircuitbot | Automated package update with no implementation changes or new features introduced. |
+| [#6672](https://github.com/tscircuit/tscircuit/pull/6672) | 🐌 Tiny | tscircuitbot | Automated version bump with no implementation changes or new features introduced. The PR does not demonstrate any runtime impact or relevant tests. |
+| [#6671](https://github.com/tscircuit/tscircuit/pull/6671) | 🐌 Tiny | tscircuitbot | Automated package update for tscircuitcli version 0.1.2494. |
+| [#6670](https://github.com/tscircuit/tscircuit/pull/6670) | 🐌 Tiny | tscircuitbot | This PR is a version bump for the package, which does not introduce any new functionality or changes to the runtime behavior of the codebase. It solely updates the version number in the package.json file without any implementation changes. |
+| [#6669](https://github.com/tscircuit/tscircuit/pull/6669) | 🐌 Tiny | tscircuitbot | Automated package update with no new implementation or runtime changes. |
+| [#6667](https://github.com/tscircuit/tscircuit/pull/6667) | 🐌 Tiny | tscircuitbot | Automated version bump in package.json. |
+| [#6666](https://github.com/tscircuit/tscircuit/pull/6666) | 🐌 Tiny | tscircuitbot | Automated package update with no new implementation or runtime changes. |
+| [#6665](https://github.com/tscircuit/tscircuit/pull/6665) | 🐌 Tiny | tscircuitbot | Automated version bump in package.json. |
+| [#6664](https://github.com/tscircuit/tscircuit/pull/6664) | 🐌 Tiny | tscircuitbot | Automated package update with no new implementation or runtime changes. |
 
 </details>
 
-### [tscircuit/circuit-json](https://github.com/tscircuit/circuit-json)
+### [tscircuit/core](https://github.com/tscircuit/core)
 
-| PR # | Impact | Rating | Contributor | Description |
-|------|--------|--------|-------------|-------------|
-| [#1051](https://github.com/tscircuit/circuit-json/pull/1051) | 🐳 Major | ⭐⭐⭐ | 0hmX | Adds pcb_differential_pair_phase_skew element to store phase skew along routed differential pairs for accurate rendering in KiCad. |
 
 <details>
-<summary>🐌 Tiny Contributions (1)</summary>
+<summary>🐌 Tiny Contributions (6)</summary>
 
 | PR # | Impact | Contributor | Description |
 |------|--------|-------------|-------------|
-| [#1053](https://github.com/tscircuit/circuit-json/pull/1053) | 🐌 Tiny | tscircuitbot | Automated package update |
+| [#6029](https://github.com/tscircuit/core/pull/6029) | 🐌 Tiny | tscircuitbot | Automated package update with no new implementation or runtime changes. |
+| [#5969](https://github.com/tscircuit/core/pull/5969) | 🐌 Tiny | 0hmX | This PR saves existing copper crossings as through-pad points, enhancing the autorouting functionality. It modifies the PCB snapshot to reflect saved paths and successful exports, improving the routing process. The relevant assertion is the updated PCB snapshot, demonstrating the change in behavior. |
+| [#5968](https://github.com/tscircuit/core/pull/5968) | 🐌 Tiny | 0hmX | This PR reproduces a routing failure involving two manually placed vias, demonstrating the issue with a focused test case. The test captures the failure to save the route and includes relevant assertions. The snapshot evidence shows the routing issue clearly, fulfilling the reproduction criteria without requiring a fix. |
+| [#6032](https://github.com/tscircuit/core/pull/6032) | 🐌 Tiny | AnasSarkiz | This PR addresses a specific issue with the NEMA8 PCB snapshot by showing an unconnected TVS ground pad. The test fails on main due to a change in the PCB snapshot, which is now correctly asserting the lack of a GND trace. The relevant assertion is the snapshot comparison, which demonstrates the change. |
+| [#6028](https://github.com/tscircuit/core/pull/6028) | 🐌 Tiny | MustafaMulla29 | This PR updates the kicad-to-circuit-json and kicadts dependencies to newer versions. However, it does not introduce any new functionality or changes to the runtime behavior of the core code. The tests only cover board and footprint conversions, which remain unchanged. No relevant regression tests or snapshots are demonstrated. |
+| [#6002](https://github.com/tscircuit/core/pull/6002) | 🐌 Tiny | ShiboSoftwareDev | This PR updates the bus-lanes solver dependency to version 0.0.70, which includes improvements for length-only pairs. The change does not introduce new functionality or runtime behavior in the core implementation, as it solely updates an external dependency. |
 
 </details>
 
@@ -166,18 +169,19 @@ pie
 
 
 <details>
-<summary>🐌 Tiny Contributions (8)</summary>
+<summary>🐌 Tiny Contributions (9)</summary>
 
 | PR # | Impact | Contributor | Description |
 |------|--------|-------------|-------------|
-| [#6116](https://github.com/tscircuit/tscircuit.com/pull/6116) | 🐌 Tiny | tscircuitbot | Updates the tscircuitrunframe package from version 0.0.3336 to 0.0.3337 |
-| [#6115](https://github.com/tscircuit/tscircuit.com/pull/6115) | 🐌 Tiny | tscircuitbot | Updates the tscircuiteval package from version 0.0.1853 to 0.0.1854 |
-| [#6114](https://github.com/tscircuit/tscircuit.com/pull/6114) | 🐌 Tiny | tscircuitbot | Updates the tscircuitrunframe package from version 0.0.3335 to 0.0.3336 |
-| [#6113](https://github.com/tscircuit/tscircuit.com/pull/6113) | 🐌 Tiny | tscircuitbot | Updates the tscircuitrunframe package version from 0.0.3334 to 0.0.3335 in package.json |
-| [#6112](https://github.com/tscircuit/tscircuit.com/pull/6112) | 🐌 Tiny | tscircuitbot | Updates the tscircuiteval package from version 0.0.1852 to 0.0.1853 |
-| [#6111](https://github.com/tscircuit/tscircuit.com/pull/6111) | 🐌 Tiny | tscircuitbot | Updates the tscircuitrunframe package version from 0.0.3333 to 0.0.3334 in package.json |
-| [#6110](https://github.com/tscircuit/tscircuit.com/pull/6110) | 🐌 Tiny | tscircuitbot | Automated package update |
-| [#6109](https://github.com/tscircuit/tscircuit.com/pull/6109) | 🐌 Tiny | imrishabh18 | Applies the package tab palette to the System page picker bar, native dropdown, and surrounding viewer panel for consistent theming. |
+| [#6175](https://github.com/tscircuit/tscircuit.com/pull/6175) | 🐌 Tiny | tscircuitbot | Automated package update for tscircuitrunframe. |
+| [#6174](https://github.com/tscircuit/tscircuit.com/pull/6174) | 🐌 Tiny | tscircuitbot | Automated package update with no new implementation or runtime changes. |
+| [#6173](https://github.com/tscircuit/tscircuit.com/pull/6173) | 🐌 Tiny | tscircuitbot | Automated package update for tscircuitrunframe. |
+| [#6172](https://github.com/tscircuit/tscircuit.com/pull/6172) | 🐌 Tiny | tscircuitbot | Automated package update with no new implementation or runtime changes. |
+| [#6170](https://github.com/tscircuit/tscircuit.com/pull/6170) | 🐌 Tiny | tscircuitbot | Automated package update for tscircuitrunframe version 0.0.3365. |
+| [#6169](https://github.com/tscircuit/tscircuit.com/pull/6169) | 🐌 Tiny | tscircuitbot | Automated package update with no new implementation or runtime changes. |
+| [#6168](https://github.com/tscircuit/tscircuit.com/pull/6168) | 🐌 Tiny | tscircuitbot | Automated package update with no new implementation or runtime changes. |
+| [#6167](https://github.com/tscircuit/tscircuit.com/pull/6167) | 🐌 Tiny | tscircuitbot | Automated package update with no new implementation or runtime changes. |
+| [#6166](https://github.com/tscircuit/tscircuit.com/pull/6166) | 🐌 Tiny | tscircuitbot | Automated package update with no new implementation or runtime changes. |
 
 </details>
 
@@ -185,16 +189,18 @@ pie
 
 
 <details>
-<summary>🐌 Tiny Contributions (6)</summary>
+<summary>🐌 Tiny Contributions (8)</summary>
 
 | PR # | Impact | Contributor | Description |
 |------|--------|-------------|-------------|
-| [#6132](https://github.com/tscircuit/eval/pull/6132) | 🐌 Tiny | tscircuitbot | Automated package update |
-| [#6131](https://github.com/tscircuit/eval/pull/6131) | 🐌 Tiny | tscircuitbot | Automated package update |
-| [#6129](https://github.com/tscircuit/eval/pull/6129) | 🐌 Tiny | tscircuitbot | Automated package update |
-| [#6128](https://github.com/tscircuit/eval/pull/6128) | 🐌 Tiny | tscircuitbot | Automated package update |
-| [#6122](https://github.com/tscircuit/eval/pull/6122) | 🐌 Tiny | tscircuitbot | Automated package update |
-| [#6121](https://github.com/tscircuit/eval/pull/6121) | 🐌 Tiny | ShiboSoftwareDev | Pins the tscircuitngspice-spice-engine dependency to version 0.0.28 for local simulation imports and integration tests, ensuring compatibility with recent fixes for transient resampling and TI VALUE XOR handling. |
+| [#6202](https://github.com/tscircuit/eval/pull/6202) | 🐌 Tiny | tscircuitbot | Automated version bump with no implementation changes or new features introduced. The PR only updates the package version in package.json, which does not contribute to the projects functionality or runtime behavior. |
+| [#6201](https://github.com/tscircuit/eval/pull/6201) | 🐌 Tiny | tscircuitbot | Automated package update with no new implementation or runtime changes. The PR only updates dependencies without introducing any new features or fixes. |
+| [#6199](https://github.com/tscircuit/eval/pull/6199) | 🐌 Tiny | tscircuitbot | Automated version bump in package.json. |
+| [#6198](https://github.com/tscircuit/eval/pull/6198) | 🐌 Tiny | tscircuitbot | Automated package update with no new implementation or runtime changes. |
+| [#6195](https://github.com/tscircuit/eval/pull/6195) | 🐌 Tiny | tscircuitbot | Automated version bump with no implementation changes or new features introduced. The PR only updates the package version in package.json. |
+| [#6194](https://github.com/tscircuit/eval/pull/6194) | 🐌 Tiny | tscircuitbot | Automated package update with no new implementation or runtime changes. The PR only updates dependencies without introducing any new features or fixes. |
+| [#6192](https://github.com/tscircuit/eval/pull/6192) | 🐌 Tiny | tscircuitbot | Automated version bump in package.json. |
+| [#6191](https://github.com/tscircuit/eval/pull/6191) | 🐌 Tiny | tscircuitbot | Automated package update with no new implementation or runtime changes. |
 
 </details>
 
@@ -202,18 +208,46 @@ pie
 
 
 <details>
-<summary>🐌 Tiny Contributions (8)</summary>
+<summary>🐌 Tiny Contributions (11)</summary>
 
 | PR # | Impact | Contributor | Description |
 |------|--------|-------------|-------------|
-| [#6525](https://github.com/tscircuit/runframe/pull/6525) | 🐌 Tiny | tscircuitbot | Automated package update |
-| [#6524](https://github.com/tscircuit/runframe/pull/6524) | 🐌 Tiny | tscircuitbot | Updates the tscircuiteval package from version 0.0.1853 to 0.0.1854 in the package.json file. |
-| [#6523](https://github.com/tscircuit/runframe/pull/6523) | 🐌 Tiny | tscircuitbot | Automated package update |
-| [#6522](https://github.com/tscircuit/runframe/pull/6522) | 🐌 Tiny | tscircuitbot | Automated package update |
-| [#6521](https://github.com/tscircuit/runframe/pull/6521) | 🐌 Tiny | tscircuitbot | Updates the tscircuiteval package from version 0.0.1852 to 0.0.1853 |
-| [#6520](https://github.com/tscircuit/runframe/pull/6520) | 🐌 Tiny | tscircuitbot | Automated package update |
-| [#6519](https://github.com/tscircuit/runframe/pull/6519) | 🐌 Tiny | tscircuitbot | Updates the tscircuiteval package from version 0.0.1851 to 0.0.1852 |
-| [#6515](https://github.com/tscircuit/runframe/pull/6515) | 🐌 Tiny | VB-Blue | Fixes the export functionality to place Gerber and Excellon drill files directly at the root of the Fabrication Files ZIP archive instead of in a subdirectory, ensuring proper file structure for users. |
+| [#6594](https://github.com/tscircuit/runframe/pull/6594) | 🐌 Tiny | tscircuitbot | Automated package update for circuit-json-to-gerber dependency. |
+| [#6593](https://github.com/tscircuit/runframe/pull/6593) | 🐌 Tiny | tscircuitbot | Automated version bump with no implementation changes or new features introduced. |
+| [#6592](https://github.com/tscircuit/runframe/pull/6592) | 🐌 Tiny | tscircuitbot | Automated package update with no implementation changes or new features introduced. |
+| [#6591](https://github.com/tscircuit/runframe/pull/6591) | 🐌 Tiny | tscircuitbot | Automated version bump with no implementation changes or new features introduced. |
+| [#6590](https://github.com/tscircuit/runframe/pull/6590) | 🐌 Tiny | tscircuitbot | Automated package update with no new implementation or runtime changes. |
+| [#6588](https://github.com/tscircuit/runframe/pull/6588) | 🐌 Tiny | tscircuitbot | Automated version bump with no implementation changes or new features introduced. No runtime behavior altered, and no relevant tests or snapshots provided to demonstrate impact. |
+| [#6587](https://github.com/tscircuit/runframe/pull/6587) | 🐌 Tiny | tscircuitbot | Automated package update for circuit-json-to-gerber. |
+| [#6586](https://github.com/tscircuit/runframe/pull/6586) | 🐌 Tiny | tscircuitbot | Automated version bump with no implementation changes or new features introduced. No runtime behavior is altered, and no relevant tests or snapshots are provided to demonstrate impact. |
+| [#6585](https://github.com/tscircuit/runframe/pull/6585) | 🐌 Tiny | tscircuitbot | Automated package update with no new implementation or runtime changes. |
+| [#6584](https://github.com/tscircuit/runframe/pull/6584) | 🐌 Tiny | tscircuitbot | Automated version bump with no implementation changes or new features introduced. |
+| [#6583](https://github.com/tscircuit/runframe/pull/6583) | 🐌 Tiny | tscircuitbot | Automated package update with no new implementation or runtime changes. |
+
+</details>
+
+### [tscircuit/cli](https://github.com/tscircuit/cli)
+
+| PR # | Impact | Rating | Contributor | Description |
+|------|--------|--------|-------------|-------------|
+| [#5963](https://github.com/tscircuit/cli/pull/5963) | 🐙 Minor | ⭐⭐ | 0hmX | This PR enhances autorouter diagnostics by printing the hardest connections during long-running autorouter runs, improving visibility into performance issues. It includes tests that validate the new logging behavior for both long-running and quick runs. |
+| [#5920](https://github.com/tscircuit/cli/pull/5920) | 🐙 Minor | ⭐⭐ | Abse2001 | This PR introduces an offline estimation feature for CircuitHubs assembled-board prices, allowing users to obtain quotes without needing an account or internet access. It provides detailed pricing for various board configurations and quantities, enhancing user experience significantly. |
+
+<details>
+<summary>🐌 Tiny Contributions (10)</summary>
+
+| PR # | Impact | Contributor | Description |
+|------|--------|-------------|-------------|
+| [#5972](https://github.com/tscircuit/cli/pull/5972) | 🐌 Tiny | tscircuitbot | Automated version bump with no implementation changes or new features introduced. |
+| [#5969](https://github.com/tscircuit/cli/pull/5969) | 🐌 Tiny | tscircuitbot | Automated version bump for the package without any implementation changes or new features. |
+| [#5968](https://github.com/tscircuit/cli/pull/5968) | 🐌 Tiny | tscircuitbot | Automated version bump with no implementation changes or new features introduced. |
+| [#5964](https://github.com/tscircuit/cli/pull/5964) | 🐌 Tiny | tscircuitbot | Automated version bump with no implementation changes or new features introduced. |
+| [#5947](https://github.com/tscircuit/cli/pull/5947) | 🐌 Tiny | 0hmX | This PR migrates the simulate command to the routed signal integrity pipeline, enhancing the simulation process by integrating new functionalities and improving error handling. It introduces significant changes to the runtime behavior of the simulation process. |
+| [#5952](https://github.com/tscircuit/cli/pull/5952) | 🐌 Tiny | 0hmX | This PR updates dependencies for tscircuit and circuit-json, ensuring compatibility and fixing issues with TSX rendering and analog simulation. However, it does not introduce any new functionality or significant changes to runtime behavior. |
+| [#5965](https://github.com/tscircuit/cli/pull/5965) | 🐌 Tiny | 0hmX | This PR removes outdated signal-integrity tests that are no longer applicable due to changes in the core pipeline. The tests were failing due to the removal of the pcb_spice engine. No new functionality or fixes are introduced, only obsolete tests are deleted. |
+| [#5975](https://github.com/tscircuit/cli/pull/5975) | 🐌 Tiny | Abse2001 | This PR updates the help text for the tsci quote estimate command to accurately reflect both JLCPCB and CircuitHub estimates. It includes new tests that verify the correctness of the help output and ensures that the command descriptions are clear and comprehensive. |
+| [#5957](https://github.com/tscircuit/cli/pull/5957) | 🐌 Tiny | rushabhcodes | This PR enhances the export functionality to write native Altium documents, improving the output paths and handling of various file types. It includes comprehensive tests that validate the new behavior, ensuring correct binary signatures and error handling for unsupported formats. |
+| [#5956](https://github.com/tscircuit/cli/pull/5956) | 🐌 Tiny | rushabhcodes | This PR reproduces a bug related to Altium ZIP output, providing a comprehensive test that captures the failure in the output container format. The snapshot records the actual output and its structure, demonstrating relevant coverage. The reproduction does not include a fix but sets the stage for future resolution. |
 
 </details>
 
@@ -221,247 +255,19 @@ pie
 
 
 <details>
-<summary>🐌 Tiny Contributions (2)</summary>
+<summary>🐌 Tiny Contributions (5)</summary>
 
 | PR # | Impact | Contributor | Description |
 |------|--------|-------------|-------------|
-| [#3027](https://github.com/tscircuit/svg.tscircuit.com/pull/3027) | 🐌 Tiny | tscircuitbot | Updates the tscircuit package version from 0.0.3291 to 0.0.3292 in package.json |
-| [#3025](https://github.com/tscircuit/svg.tscircuit.com/pull/3025) | 🐌 Tiny | tscircuitbot | Updates the tscircuit package version from 0.0.3290 to 0.0.3291 in package.json |
-
-</details>
-
-### [tscircuit/tscircuit-autorouter](https://github.com/tscircuit/tscircuit-autorouter)
-
-| PR # | Impact | Rating | Contributor | Description |
-|------|--------|--------|-------------|-------------|
-| [#4173](https://github.com/tscircuit/tscircuit-autorouter/pull/4173) | 🐳 Major | ⭐⭐⭐ | AnasSarkiz | Fixes the A13 contact repair by allowing the via to move clear of both RAM pads, reducing DRC errors and improving clearance. |
-| [#4172](https://github.com/tscircuit/tscircuit-autorouter/pull/4172) | 🐳 Major | ⭐⭐⭐ | AnasSarkiz | Fixes via-to-pad clearance violations caused by joint repair on the A13 circuit, ensuring compliance with clearance requirements. |
-| [#4171](https://github.com/tscircuit/tscircuit-autorouter/pull/4171) | 🐳 Major | ⭐⭐⭐ | ShiboSoftwareDev | Selects the prepared BGA routing at the start of the existing high-density solver to improve routing efficiency and connection rates for BGA packages. |
-| [#4177](https://github.com/tscircuit/tscircuit-autorouter/pull/4177) | 🐳 Major | ⭐⭐⭐ | ShiboSoftwareDev | Fixes autorouting failure for i.MX6 DDR signals by adjusting high-density routing iterations and improving connection success rates. |
-
-<details>
-<summary>🐌 Tiny Contributions (2)</summary>
-
-| PR # | Impact | Contributor | Description |
-|------|--------|-------------|-------------|
-| [#4182](https://github.com/tscircuit/tscircuit-autorouter/pull/4182) | 🐌 Tiny | tscircuitbot | Automated package update |
-| [#4181](https://github.com/tscircuit/tscircuit-autorouter/pull/4181) | 🐌 Tiny | tscircuitbot | Automated package update |
-
-</details>
-
-### [tscircuit/core](https://github.com/tscircuit/core)
-
-| PR # | Impact | Rating | Contributor | Description |
-|------|--------|--------|-------------|-------------|
-| [#5879](https://github.com/tscircuit/core/pull/5879) | 🐳 Major | ⭐⭐⭐ | 0hmX | Stores phase skew records for differential pairs after routing and trace teardrops are complete, ensuring accurate rendering of phase skew in PCB designs. |
-| [#5886](https://github.com/tscircuit/core/pull/5886) | 🐳 Major | ⭐⭐⭐ | 0hmX | Waits for placement checks and both footprint-loading phases before rendering teardrops, ensuring traces receive their requested teardrops after deferred routing completes. |
-| [#5868](https://github.com/tscircuit/core/pull/5868) | 🐙 Minor | ⭐⭐ | AnasSarkiz | Fixes the default center of standalone boards without an explicit pcbX, pcbY, or boardAnchorPosition, correcting the emitted center and offsets for L-shaped outlines. |
-| [#5867](https://github.com/tscircuit/core/pull/5867) | 🐙 Minor | ⭐⭐ | ShiboSoftwareDev | Emit a warning when both voltage and peakToPeakVoltage are set, indicating that voltage takes precedence and peakToPeakVoltage is ignored. |
-
-<details>
-<summary>🐌 Tiny Contributions (6)</summary>
-
-| PR # | Impact | Contributor | Description |
-|------|--------|-------------|-------------|
-| [#5876](https://github.com/tscircuit/core/pull/5876) | 🐌 Tiny | 0hmX | Adds the phase skew library as compute-differential-pair-phase-skew, the repos new name, pinned to the librarys main at 440d441, which includes the Circuit JSON output and the package rename. Add it to noExternal so published core bundles the library. |
-| [#5881](https://github.com/tscircuit/core/pull/5881) | 🐌 Tiny | 0hmX | Removes the circuit-json entry from overrides in package.json, allowing dependencies to manage their own circuit-json versions without forcing a single version across all dependencies. |
-| [#5875](https://github.com/tscircuit/core/pull/5875) | 🐌 Tiny | 0hmX | Updates the circuit-json dependency to version 0.0.562 to enable core to write the released PCB phase skew element and bumps the dev pin. |
-| [#5884](https://github.com/tscircuit/core/pull/5884) | 🐌 Tiny | 0hmX | Adds a two-pad TSX reproduction that includes a known-failing regression test and PCB snapshot for autorouted traces with teardrops after placement checks. |
-| [#5869](https://github.com/tscircuit/core/pull/5869) | 🐌 Tiny | AnasSarkiz | Reproduces a bug where the board outline emits incorrect center coordinates, asserting known-bad behavior for testing purposes. |
-| [#5891](https://github.com/tscircuit/core/pull/5891) | 🐌 Tiny | ShiboSoftwareDev | Update tscircuitngspice-spice-engine from 0.0.26 to published 0.0.28, which includes the fixes for transient resampling and TI VALUE XOR handling. This keeps cores simulation tests and the shared dependency pin on the corrected adapter. |
-
-</details>
-
-### [tscircuit/compute-differential-pair-phase-skew](https://github.com/tscircuit/compute-differential-pair-phase-skew)
-
-| PR # | Impact | Rating | Contributor | Description |
-|------|--------|--------|-------------|-------------|
-| [#14](https://github.com/tscircuit/compute-differential-pair-phase-skew/pull/14) | 🐳 Major | ⭐⭐⭐ | 0hmX | Emit a pcb_differential_pair_phase_skew element for each measurable pair so viewers can draw the results directly. Stacked on 12. |
-
-<details>
-<summary>🐌 Tiny Contributions (3)</summary>
-
-| PR # | Impact | Contributor | Description |
-|------|--------|-------------|-------------|
-| [#9](https://github.com/tscircuit/compute-differential-pair-phase-skew/pull/9) | 🐌 Tiny | 0hmX | Renames the package to compute-differential-pair-phase-skew to match the repo, updating the package.json name, repository URL, README, and tarball name in the release workflow. |
-| [#12](https://github.com/tscircuit/compute-differential-pair-phase-skew/pull/12) | 🐌 Tiny | 0hmX | Raises the peer minimum version of circuit-json to 0.0.562, which includes the PCB phase skew element. |
-| [#11](https://github.com/tscircuit/compute-differential-pair-phase-skew/pull/11) | 🐌 Tiny | 0hmX | Updates the circuit-json development dependency to version 0.0.562 to prepare for upcoming phase skew changes using the released PCB element schema. |
+| [#3047](https://github.com/tscircuit/svg.tscircuit.com/pull/3047) | 🐌 Tiny | tscircuitbot | Automated package update with no new implementation or functionality changes. |
+| [#3046](https://github.com/tscircuit/svg.tscircuit.com/pull/3046) | 🐌 Tiny | tscircuitbot | Automated package update with no new implementation or runtime changes. |
+| [#3044](https://github.com/tscircuit/svg.tscircuit.com/pull/3044) | 🐌 Tiny | tscircuitbot | Automated package update with no new implementation or functionality introduced. |
+| [#3043](https://github.com/tscircuit/svg.tscircuit.com/pull/3043) | 🐌 Tiny | tscircuitbot | Automated package update with no new implementation or runtime changes. |
+| [#3042](https://github.com/tscircuit/svg.tscircuit.com/pull/3042) | 🐌 Tiny | tscircuitbot | Automated package update with no new implementation or runtime changes. |
 
 </details>
 
 ### [tscircuit/circuit-to-canvas](https://github.com/tscircuit/circuit-to-canvas)
-
-| PR # | Impact | Rating | Contributor | Description |
-|------|--------|--------|-------------|-------------|
-| [#347](https://github.com/tscircuit/circuit-to-canvas/pull/347) | 🐙 Minor | ⭐⭐ | 0hmX | Adds functionality to draw differential pair phase skew on Canvas copper, allowing users to visualize phase skew in traces with color gradients based on skew measurements. |
-| [#346](https://github.com/tscircuit/circuit-to-canvas/pull/346) | 🐙 Minor | ⭐⭐ | 0hmX | Adds functionality to emit differential pair phase skew measurements from the core during fixture board rendering. |
-| [#345](https://github.com/tscircuit/circuit-to-canvas/pull/345) | 🐙 Minor | ⭐⭐ | 0hmX | Adds the tscircuit package as a dependency to enable runtime modules for Canvas fixtures in the Core. |
-
-<details>
-<summary>🐌 Tiny Contributions (2)</summary>
-
-| PR # | Impact | Contributor | Description |
-|------|--------|-------------|-------------|
-| [#344](https://github.com/tscircuit/circuit-to-canvas/pull/344) | 🐌 Tiny | 0hmX | Updates the dependency version of format-si-unit to 0.0.12 for the TSX fixture runtime, enabling the import of formatMm. |
-| [#343](https://github.com/tscircuit/circuit-to-canvas/pull/343) | 🐌 Tiny | 0hmX | Updates the circuit-json dependency to version 0.0.562 to support PCB phase-skew elements in Canvas rendering. |
-
-</details>
-
-### [tscircuit/circuit-json-webgpu](https://github.com/tscircuit/circuit-json-webgpu)
-
-| PR # | Impact | Rating | Contributor | Description |
-|------|--------|--------|-------------|-------------|
-| [#134](https://github.com/tscircuit/circuit-json-webgpu/pull/134) | 🐙 Minor | ⭐⭐ | 0hmX | Adds functionality to visualize differential pair phase skew in WebGPU, allowing users to see trace performance variations through color gradients. |
-
-<details>
-<summary>🐌 Tiny Contributions (3)</summary>
-
-| PR # | Impact | Contributor | Description |
-|------|--------|-------------|-------------|
-| [#139](https://github.com/tscircuit/circuit-json-webgpu/pull/139) | 🐌 Tiny | 0hmX | Updates the tscircuitcore dependency to version 0.0.2478 to enable TSX fixtures to emit phase-skew records. |
-| [#133](https://github.com/tscircuit/circuit-json-webgpu/pull/133) | 🐌 Tiny | 0hmX | Bump the tscircuit devDependency from 0.0.3031 to 0.0.3293, addressing compatibility issues with core 0.0.2217. |
-| [#132](https://github.com/tscircuit/circuit-json-webgpu/pull/132) | 🐌 Tiny | 0hmX | Updates the circuit-json dependency to version 0.0.562 to enable typing of phase skew records emitted by core. |
-
-</details>
-
-### [tscircuit/tscircuit-pullrequest-deterministic-checks](https://github.com/tscircuit/tscircuit-pullrequest-deterministic-checks)
-
-| PR # | Impact | Rating | Contributor | Description |
-|------|--------|--------|-------------|-------------|
-| [#9](https://github.com/tscircuit/tscircuit-pullrequest-deterministic-checks/pull/9) | 🐙 Minor | ⭐⭐ | 0hmX | Adds an advisory warning for TypeScript function annotations that explicitly accept or return undefined, encouraging better handling of absence at the caller level. |
-| [#8](https://github.com/tscircuit/tscircuit-pullrequest-deterministic-checks/pull/8) | 🐙 Minor | ⭐⭐ | 0hmX | Adds a blocking deterministic check to prevent new PrimitiveComponent subclasses in subcircuit inflators within the tscircuitcore target, ensuring reuse or centralization of deferred restoration work. |
-
-<details>
-<summary>🐌 Tiny Contributions (2)</summary>
-
-| PR # | Impact | Contributor | Description |
-|------|--------|-------------|-------------|
-| [#7](https://github.com/tscircuit/tscircuit-pullrequest-deterministic-checks/pull/7) | 🐌 Tiny | 0hmX | Adds a warning-only schemamissing-measurement-unit rule for added TypeScript number and direct Zod number() fields in Circuit JSON, checking for numeric property names without units. |
-| [#6](https://github.com/tscircuit/tscircuit-pullrequest-deterministic-checks/pull/6) | 🐌 Tiny | 0hmX | Adds schemaredeclared-shared-shape, a non-blocking check scoped to tscircuitcircuit-json that warns when a new or edited top-level TypeScript type or Zod object matches the shape of an unchanged export from srccommon |
-
-</details>
-
-### [tscircuit/circuit-to-svg](https://github.com/tscircuit/circuit-to-svg)
-
-
-<details>
-<summary>🐌 Tiny Contributions (6)</summary>
-
-| PR # | Impact | Contributor | Description |
-|------|--------|-------------|-------------|
-| [#975](https://github.com/tscircuit/circuit-to-svg/pull/975) | 🐌 Tiny | 0hmX | Adds functionality to visualize differential pair phase skew in PCB SVGs by coloring skew segments based on their phase relationship, enhancing the representation of signal integrity in PCB designs. |
-| [#974](https://github.com/tscircuit/circuit-to-svg/pull/974) | 🐌 Tiny | 0hmX | Adds core 0.0.2478 as a development dependency to enable the TSX fixtures to produce stored phase skew segments. |
-| [#973](https://github.com/tscircuit/circuit-to-svg/pull/973) | 🐌 Tiny | 0hmX | Updates the fixture toolchain to tscircuit 0.0.3293, allowing for proper rendering of routed vias with specified dimensions and revised clearance messages. |
-| [#972](https://github.com/tscircuit/circuit-to-svg/pull/972) | 🐌 Tiny | 0hmX | Update the development dependency to 0.0.562 so the renderer can use the published phase skew element types. |
-| [#969](https://github.com/tscircuit/circuit-to-svg/pull/969) | 🐌 Tiny | 0hmX | Removes the differential pair phase skew overlay (showDifferentialPairPhaseSkew, phaseSkewColors) along with its dependency on circuit-json-to-differential-pair-phase-skew. |
-| [#970](https://github.com/tscircuit/circuit-to-svg/pull/970) | 🐌 Tiny | 0hmX | Removes the tscircuit-phase-skew-fixtures dev dependency, which was only used for phase skew tests that are being deleted in a separate PR. |
-
-</details>
-
-### [tscircuit/high-density-repair03](https://github.com/tscircuit/high-density-repair03)
-
-| PR # | Impact | Rating | Contributor | Description |
-|------|--------|--------|-------------|-------------|
-| [#227](https://github.com/tscircuit/high-density-repair03/pull/227) | 🐳 Major | ⭐⭐⭐ | AnasSarkiz | Modifies the via movement logic in the TraceContactRepairSolver to continue moving vias even after a same-count move, ensuring that vias can clear pads effectively during autorouting. |
-
-### [tscircuit/EEcircuit-engine](https://github.com/tscircuit/EEcircuit-engine)
-
-| PR # | Impact | Rating | Contributor | Description |
-|------|--------|--------|-------------|-------------|
-| [#14](https://github.com/tscircuit/EEcircuit-engine/pull/14) | 🐳 Major | ⭐⭐⭐ | ShiboSoftwareDev | Reduces asynchronous overhead in SPICE simulations by modifying input handling to improve performance without changing the public Simulation API or numerical solver. |
-
-<details>
-<summary>🐌 Tiny Contributions (1)</summary>
-
-| PR # | Impact | Contributor | Description |
-|------|--------|-------------|-------------|
-| [#13](https://github.com/tscircuit/EEcircuit-engine/pull/13) | 🐌 Tiny | ShiboSoftwareDev | Reproduces the TPS54320 buck converter startup waveform and isolates input pauses during command execution in simulation tests. |
-
-</details>
-
-### [tscircuit/ngspice-spice-engine](https://github.com/tscircuit/ngspice-spice-engine)
-
-| PR # | Impact | Rating | Contributor | Description |
-|------|--------|--------|-------------|-------------|
-| [#52](https://github.com/tscircuit/ngspice-spice-engine/pull/52) | 🐳 Major | ⭐⭐⭐ | ShiboSoftwareDev | Fixes the resampling cost in dense transient interpolation by implementing a binary search for timestamp interpolation, reducing the number of source timestamp reads significantly. |
-| [#54](https://github.com/tscircuit/ngspice-spice-engine/pull/54) | 🐙 Minor | ⭐⭐ | ShiboSoftwareDev | Fixes incorrect output behavior in ngspice for boolean expressions using VALUE syntax, aligning with TIs XOR rule for the TPS8208485 models. |
-| [#53](https://github.com/tscircuit/ngspice-spice-engine/pull/53) | 🐙 Minor | ⭐⭐ | ShiboSoftwareDev | Fixes incorrect handling of XOR logic in PSpice VALUE expressions by reproducing the issue with a comprehensive test and providing a truth table simulation. |
-
-<details>
-<summary>🐌 Tiny Contributions (2)</summary>
-
-| PR # | Impact | Contributor | Description |
-|------|--------|-------------|-------------|
-| [#57](https://github.com/tscircuit/ngspice-spice-engine/pull/57) | 🐌 Tiny | ShiboSoftwareDev | Pins the EEcircuit engine runtime URL to version 1.7.9, incorporating performance fixes from the command-loop and solver callback. |
-| [#51](https://github.com/tscircuit/ngspice-spice-engine/pull/51) | 🐌 Tiny | ShiboSoftwareDev | Adds a deterministic RC-response reproduction that records roughly two million timestamp reads for 2,001 output samples and captures the waveform and read count in a visual snapshot, asserting existing inefficient behavior without changing production code. |
-
-</details>
-
-### [tscircuit/tscircuit-desktop](https://github.com/tscircuit/tscircuit-desktop)
-
-| PR # | Impact | Rating | Contributor | Description |
-|------|--------|--------|-------------|-------------|
-| [#35](https://github.com/tscircuit/tscircuit-desktop/pull/35) | 🐳 Major | ⭐⭐⭐ | ShiboSoftwareDev | Fixes the issue where saved Circuit JSON files opened as text instead of displaying the schematic and simulation view in the circuit viewer. |
-
-<details>
-<summary>🐌 Tiny Contributions (2)</summary>
-
-| PR # | Impact | Contributor | Description |
-|------|--------|-------------|-------------|
-| [#34](https://github.com/tscircuit/tscircuit-desktop/pull/34) | 🐌 Tiny | ShiboSoftwareDev | Reproduces the issue where completed simulation results cannot be opened after a report edit invalidates the source reuse. |
-| [#36](https://github.com/tscircuit/tscircuit-desktop/pull/36) | 🐌 Tiny | ShiboSoftwareDev | Moves Desktop-owned tests into a dedicated directory, separating them from production source code, while updating imports and CI commands accordingly. |
-
-</details>
-
-### [tscircuit/circuit-json-to-connectivity-map](https://github.com/tscircuit/circuit-json-to-connectivity-map)
-
-| PR # | Impact | Rating | Contributor | Description |
-|------|--------|--------|-------------|-------------|
-| [#70](https://github.com/tscircuit/circuit-json-to-connectivity-map/pull/70) | 🐙 Minor | ⭐⭐ | ShiboSoftwareDev | Fixes the issue where VM and GND nets were incorrectly merged through PCB endpoints, ensuring they remain separate for accurate physical copper checks. |
-
-<details>
-<summary>🐌 Tiny Contributions (1)</summary>
-
-| PR # | Impact | Contributor | Description |
-|------|--------|-------------|-------------|
-| [#69](https://github.com/tscircuit/circuit-json-to-connectivity-map/pull/69) | 🐌 Tiny | ShiboSoftwareDev | Reproduces a bug where VM and GND nets are incorrectly merged in the connectivity map, using a simplified two-component circuit sample to demonstrate the issue. |
-
-</details>
-
-### [tscircuit/bus-lanes-solver](https://github.com/tscircuit/bus-lanes-solver)
-
-| PR # | Impact | Rating | Contributor | Description |
-|------|--------|--------|-------------|-------------|
-| [#249](https://github.com/tscircuit/bus-lanes-solver/pull/249) | 🐙 Minor | ⭐⭐ | ShiboSoftwareDev | The router could connect H616 but could not satisfy its length-matching rules. This fix uses the lengths of clocks routed earlier when tuning the other signals, and handles rules that compare signals with their groups average length. If the tuning cannot fit on one crowded trace, it tries another route or spreads the added length across traces. Clock termination branches stay connected, and the original board constraints and routing budget are preserved. |
-
-<details>
-<summary>🐌 Tiny Contributions (1)</summary>
-
-| PR # | Impact | Contributor | Description |
-|------|--------|-------------|-------------|
-| [#248](https://github.com/tscircuit/bus-lanes-solver/pull/248) | 🐌 Tiny | ShiboSoftwareDev | Reproduces the real H616 control phase emitted by Core, ensuring that 28 requested control signals match clock paths already routed with 22 data signals, while maintaining unchanged geometry, timing limits, and supplied copper. |
-
-</details>
-
-### [tscircuit/devices.tscircuit.com](https://github.com/tscircuit/devices.tscircuit.com)
-
-| PR # | Impact | Rating | Contributor | Description |
-|------|--------|--------|-------------|-------------|
-| [#4](https://github.com/tscircuit/devices.tscircuit.com/pull/4) | 🐙 Minor | ⭐⭐ | seveibar | Updates the limit-switch mounting drawing to use released CAD geometry, correcting the model height and ensuring consistent rendering across sheets. |
-
-### [tscircuit/jscad-electronics](https://github.com/tscircuit/jscad-electronics)
-
-
-<details>
-<summary>🐌 Tiny Contributions (1)</summary>
-
-| PR # | Impact | Contributor | Description |
-|------|--------|-------------|-------------|
-| [#519](https://github.com/tscircuit/jscad-electronics/pull/519) | 🐌 Tiny | seveibar | Implements five vendor-neutral mechanical dimensions for USB-C connectors, enhancing the rendering of the shell, cavity, and tongue based on specified measurements. |
-
-</details>
-
-### [tscircuit/circuit-json-to-altium](https://github.com/tscircuit/circuit-json-to-altium)
 
 
 <details>
@@ -469,10 +275,171 @@ pie
 
 | PR # | Impact | Contributor | Description |
 |------|--------|-------------|-------------|
-| [#213](https://github.com/tscircuit/circuit-json-to-altium/pull/213) | 🐌 Tiny | rushabhcodes | Allocates unique filenames for schematic documents to prevent overwriting and collisions when generating files from distinct source paths. |
-| [#212](https://github.com/tscircuit/circuit-json-to-altium/pull/212) | 🐌 Tiny | rushabhcodes | Fixes filename collisions that cause the NEMA17 schematic to be overwritten and ensures all schematic files are preserved during extraction. |
-| [#215](https://github.com/tscircuit/circuit-json-to-altium/pull/215) | 🐌 Tiny | rushabhcodes | Reserves declared and allocated PCB net names to ensure uniqueness, preventing naming collisions during net generation. |
-| [#214](https://github.com/tscircuit/circuit-json-to-altium/pull/214) | 🐌 Tiny | rushabhcodes | Fixes duplicate naming of distinct nets on the NEMA17 board during export, ensuring unique net names in the output. |
+| [#385](https://github.com/tscircuit/circuit-to-canvas/pull/385) | 🐌 Tiny | tscircuitbot | Automated version bump with no implementation changes or new features introduced. |
+| [#383](https://github.com/tscircuit/circuit-to-canvas/pull/383) | 🐌 Tiny | Abse2001 | This PR reproduces a bug where the solder paste ignores the corner radius when drawn on the canvas. The test includes a focused assertion using toMatchPngSnapshot, demonstrating the issue with a visual snapshot of the output. The snapshot shows sharp paste instead of rounded, confirming the reproduction of the bug. |
+| [#384](https://github.com/tscircuit/circuit-to-canvas/pull/384) | 🐌 Tiny | Abse2001 | This PR enhances the rendering of solder paste by incorporating a corner_radius parameter, allowing for rounded paste shapes that align with rounded pads. This change improves visual fidelity in PCB designs. |
+| [#382](https://github.com/tscircuit/circuit-to-canvas/pull/382) | 🐌 Tiny | Abse2001 | This PR updates the circuit-json dependency to version 0.0.565, which introduces a new feature for solder paste rendering. However, there are no code changes or new implementations in this repository. The update does not provide any runtime benefits or fixes. |
+
+</details>
+
+### [tscircuit/dogbone-solver](https://github.com/tscircuit/dogbone-solver)
+
+
+<details>
+<summary>🐌 Tiny Contributions (3)</summary>
+
+| PR # | Impact | Contributor | Description |
+|------|--------|-------------|-------------|
+| [#33](https://github.com/tscircuit/dogbone-solver/pull/33) | 🐌 Tiny | tscircuitbot | Automated version bump for the package without any implementation changes or new features. |
+| [#31](https://github.com/tscircuit/dogbone-solver/pull/31) | 🐌 Tiny | ShiboSoftwareDev | This PR introduces a new feature allowing pads without a legal via site to remain unassigned, enhancing the routing process. It includes tests that validate the new behavior, demonstrating relevant coverage through assertions on the output and unassigned connection names. |
+| [#30](https://github.com/tscircuit/dogbone-solver/pull/30) | 🐌 Tiny | ShiboSoftwareDev | This PR reproduces a bug where a single pad without a via site prevents the solver from generating dogbones for any pads. It includes a focused test that asserts the expected failure behavior and captures the relevant SVG snapshot. |
+
+</details>
+
+### [tscircuit/signal-integrity-pipeline](https://github.com/tscircuit/signal-integrity-pipeline)
+
+| PR # | Impact | Rating | Contributor | Description |
+|------|--------|--------|-------------|-------------|
+| [#179](https://github.com/tscircuit/signal-integrity-pipeline/pull/179) | 🐳 Major | ⭐⭐⭐ | 0hmX | This PR optimizes edge reference calculations by skipping unnecessary pours, resulting in significant performance improvements for various board configurations. The tests confirm that the output remains byte-identical, demonstrating the correctness of the changes. |
+| [#180](https://github.com/tscircuit/signal-integrity-pipeline/pull/180) | 🐙 Minor | ⭐⭐ | 0hmX | This PR enhances error reporting for overlapping conductors in cross-section geometry by specifying which conductors overlap and their dimensions. The change improves debugging for extraction failures, providing clearer output for users. |
+
+<details>
+<summary>🐌 Tiny Contributions (3)</summary>
+
+| PR # | Impact | Contributor | Description |
+|------|--------|-------------|-------------|
+| [#182](https://github.com/tscircuit/signal-integrity-pipeline/pull/182) | 🐌 Tiny | 0hmX | This PR fixes the computation of pad areas for various pad shapes in the routing transitions, ensuring accurate area calculations for pill and rotated_pill shapes. The test now passes, confirming the implementation works as intended. |
+| [#181](https://github.com/tscircuit/signal-integrity-pipeline/pull/181) | 🐌 Tiny | 0hmX | This PR reproduces a bug related to the handling of rotated pill pads in the routing transitions, demonstrating the failure with a comprehensive test. The test checks the capacitance estimation for rotated pill pads, which previously resulted in an unsupported error. The reproduction is thorough and includes relevant assertions. |
+| [#178](https://github.com/tscircuit/signal-integrity-pipeline/pull/178) | 🐌 Tiny | 0hmX | This PR reproduces a performance issue with edge-reference extraction in copper geometry, demonstrating a significant slowdown in extraction time. The test asserts that extraction completes under 5 seconds with 229 sections, and includes a visual snapshot for verification. |
+
+</details>
+
+### [tscircuit/props](https://github.com/tscircuit/props)
+
+
+<details>
+<summary>🐌 Tiny Contributions (2)</summary>
+
+| PR # | Impact | Contributor | Description |
+|------|--------|-------------|-------------|
+| [#1080](https://github.com/tscircuit/props/pull/1080) | 🐌 Tiny | 0hmX | This PR introduces support for through_pad points in saved trace paths, enhancing the routing capabilities of the circuit design. It includes a focused test that verifies the normalization of through-pad geometry and checks layer continuity, demonstrating relevant coverage. |
+| [#1081](https://github.com/tscircuit/props/pull/1081) | 🐌 Tiny | 0hmX | This PR updates the circuit-json dependency to resolve installation issues caused by version mismatches. However, it does not introduce any new functionality or changes to the runtime behavior of the codebase. The changes are purely dependency updates without any substantive impact on the project. |
+
+</details>
+
+### [tscircuit/tscircuit-desktop](https://github.com/tscircuit/tscircuit-desktop)
+
+| PR # | Impact | Rating | Contributor | Description |
+|------|--------|--------|-------------|-------------|
+| [#43](https://github.com/tscircuit/tscircuit-desktop/pull/43) | 🐳 Major | ⭐⭐⭐ | imrishabh18 | This PR adds a Placement tab to the circuit preview, enhancing user interaction with PCB designs. It integrates the placement editor, allowing users to edit and preserve changes across tabs. The implementation includes relevant tests for the new functionality, ensuring that the addition does not break existing features. |
+
+<details>
+<summary>🐌 Tiny Contributions (1)</summary>
+
+| PR # | Impact | Contributor | Description |
+|------|--------|-------------|-------------|
+| [#47](https://github.com/tscircuit/tscircuit-desktop/pull/47) | 🐌 Tiny | AnasSarkiz | This PR integrates the official Placement editor package into the tscircuit desktop application, enhancing its functionality by loading the editor on demand and removing outdated setup processes. It includes 28 script tests and passes a production build, demonstrating successful integration. |
+
+</details>
+
+### [tscircuit/3d-viewer-placement-editor](https://github.com/tscircuit/3d-viewer-placement-editor)
+
+
+<details>
+<summary>🐌 Tiny Contributions (1)</summary>
+
+| PR # | Impact | Contributor | Description |
+|------|--------|-------------|-------------|
+| [#7](https://github.com/tscircuit/3d-viewer-placement-editor/pull/7) | 🐌 Tiny | AnasSarkiz | This PR adds a GitHub Actions workflow for publishing the Placement editor to GitHub Packages, enabling downstream projects to install it. It includes installation, type-checking, testing, and building steps, but does not change runtime behavior or introduce new functionality. |
+
+</details>
+
+### [tscircuit/kicad-to-circuit-json](https://github.com/tscircuit/kicad-to-circuit-json)
+
+
+<details>
+<summary>🐌 Tiny Contributions (7)</summary>
+
+| PR # | Impact | Contributor | Description |
+|------|--------|-------------|-------------|
+| [#354](https://github.com/tscircuit/kicad-to-circuit-json/pull/354) | 🐌 Tiny | MustafaMulla29 | This PR fixes the font size of imported KiCad schematic text to match the size drawn by KiCad, improving text visibility and consistency. It includes tests that confirm the correct font size is applied, ensuring that all schematic texts are rendered accurately. |
+| [#350](https://github.com/tscircuit/kicad-to-circuit-json/pull/350) | 🐌 Tiny | MustafaMulla29 | This PR reproduces a bug where KiCad schematic text is imported smaller than intended. It includes a snapshot test comparing the imported text sizes against KiCads rendering, demonstrating the issue. The test fails on 11 of 12 texts, indicating a significant discrepancy in font sizes. The snapshot provides visual evidence of the problem. |
+| [#356](https://github.com/tscircuit/kicad-to-circuit-json/pull/356) | 🐌 Tiny | MustafaMulla29 | This PR adds functionality to import silkscreen rectangles and polygons from KiCad into Circuit JSON, enhancing the representation of boards like the Arduino Uno. It includes tests that verify the correct number of shapes are imported and displayed, demonstrating a significant improvement in the import process. |
+| [#349](https://github.com/tscircuit/kicad-to-circuit-json/pull/349) | 🐌 Tiny | MustafaMulla29 | This PR reproduces a bug where KiCad board silkscreen rectangles and polygons are not imported. It includes a comprehensive test that compares the imported shapes against the expected shapes from KiCad, demonstrating the existing failure. The test uses test.failing to keep the PR green, indicating the issue is known but not yet fixed. |
+| [#352](https://github.com/tscircuit/kicad-to-circuit-json/pull/352) | 🐌 Tiny | MustafaMulla29 | This PR fixes the import of multi-unit symbols in KiCad by ensuring that the unit letter is correctly displayed behind the reference on sub-sheets, aligning the output with KiCads behavior. It includes tests that validate this functionality. |
+| [#351](https://github.com/tscircuit/kicad-to-circuit-json/pull/351) | 🐌 Tiny | MustafaMulla29 | This PR reproduces a bug where multi-unit symbols in KiCad are not correctly referenced on sub-sheets. It includes a snapshot test comparing the output of the import against KiCads rendering, demonstrating the issue. The test fails without the fix, indicating a relevant regression case. |
+| [#360](https://github.com/tscircuit/kicad-to-circuit-json/pull/360) | 🐌 Tiny | Abse2001 | This PR only updates the circuit-json dependency to version 0.0.565 without any code changes or runtime impact. The typecheck is clean, and the test suite fails the same tests as before, indicating no new functionality or fixes were introduced. |
+
+</details>
+
+### [tscircuit/checks](https://github.com/tscircuit/checks)
+
+| PR # | Impact | Rating | Contributor | Description |
+|------|--------|--------|-------------|-------------|
+| [#623](https://github.com/tscircuit/checks/pull/623) | 🐙 Minor | ⭐⭐ | ShiboSoftwareDev | This PR modifies the via rule in checkPcbTraceSelfShorts to correctly handle right-angle entries into a traces own via, preventing false self-short errors. It includes relevant tests that pass, demonstrating the fixs effectiveness. |
+
+<details>
+<summary>🐌 Tiny Contributions (1)</summary>
+
+| PR # | Impact | Contributor | Description |
+|------|--------|-------------|-------------|
+| [#622](https://github.com/tscircuit/checks/pull/622) | 🐌 Tiny | ShiboSoftwareDev | This PR reproduces a false self-short in a DDR clock routing scenario, demonstrating a critical issue in the PCB trace routing logic. The tests include focused assertions that validate the reproduction of the bug and its visual representation, ensuring relevant regression coverage. The snapshots confirm the behavior of the routing error. |
+
+</details>
+
+### [tscircuit/contribution-tracker](https://github.com/tscircuit/contribution-tracker)
+
+| PR # | Impact | Rating | Contributor | Description |
+|------|--------|--------|-------------|-------------|
+| [#442](https://github.com/tscircuit/contribution-tracker/pull/442) | 🐙 Minor | ⭐⭐ | Abse2001 | This PR enhances the API test workflow by adding a read-only preview of sponsorship payments, allowing users to see amounts before creating invoices. It includes comprehensive tests for various scenarios, ensuring accurate reporting of sponsorship statuses and amounts. |
+
+<details>
+<summary>🐌 Tiny Contributions (2)</summary>
+
+| PR # | Impact | Contributor | Description |
+|------|--------|-------------|-------------|
+| [#441](https://github.com/tscircuit/contribution-tracker/pull/441) | 🐌 Tiny | Abse2001 | Update Open Collective sponsorship profile links to resolve account verification issues in the workflow. |
+| [#431](https://github.com/tscircuit/contribution-tracker/pull/431) | 🐌 Tiny | Abse2001 | This PR refines contribution evaluation rules and updates sponsorship amounts, ensuring accurate assessments and capping monthly sponsorships. It includes tests for recalculating sponsorships and verifying contributor scores against CSV data. |
+
+</details>
+
+### [tscircuit/circuit-to-svg](https://github.com/tscircuit/circuit-to-svg)
+
+
+<details>
+<summary>🐌 Tiny Contributions (3)</summary>
+
+| PR # | Impact | Contributor | Description |
+|------|--------|-------------|-------------|
+| [#1015](https://github.com/tscircuit/circuit-to-svg/pull/1015) | 🐌 Tiny | Abse2001 | This PR updates the circuit-json dependency to version 0.0.565, which includes previous changes but does not introduce any new functionality or code changes in the repository. The typecheck passes, and PCB tests remain unchanged, indicating no impact on runtime behavior. |
+| [#1013](https://github.com/tscircuit/circuit-to-svg/pull/1013) | 🐌 Tiny | rushabhcodes | This PR enhances the rendering of rectangular solder paste apertures by incorporating a corner_radius feature, allowing for rounded corners in SVG outputs. It converts previously failing tests into passing ones, ensuring robust regression coverage for the new functionality. |
+| [#1012](https://github.com/tscircuit/circuit-to-svg/pull/1012) | 🐌 Tiny | rushabhcodes | This PR reproduces a bug where rectangular solder paste apertures ignore the optional corner radius. It adds comprehensive tests with SVG snapshots to demonstrate the issue, but does not include a fix. The reproduction is thorough, with 12 failing tests indicating the missing functionality. |
+
+</details>
+
+### [tscircuit/circuit-json-to-gerber](https://github.com/tscircuit/circuit-json-to-gerber)
+
+
+<details>
+<summary>🐌 Tiny Contributions (3)</summary>
+
+| PR # | Impact | Contributor | Description |
+|------|--------|-------------|-------------|
+| [#299](https://github.com/tscircuit/circuit-json-to-gerber/pull/299) | 🐌 Tiny | Abse2001 | This PR reproduces a bug where rounded rect solder paste exports sharp stencil openings. It includes comprehensive tests that demonstrate the issue with relevant assertions and snapshots, ensuring that the behavior is correctly validated. The snapshots confirm the expected rounded openings in the Gerber output, addressing a known issue in the core repository. |
+| [#300](https://github.com/tscircuit/circuit-json-to-gerber/pull/300) | 🐌 Tiny | Abse2001 | This PR enhances the solder paste export functionality by introducing rounded rectangle apertures, improving the accuracy of the Gerber output. The implementation is backed by updated snapshots that reflect the changes in the visual representation of the solder paste. |
+| [#298](https://github.com/tscircuit/circuit-json-to-gerber/pull/298) | 🐌 Tiny | Abse2001 | This PR updates the circuit-json dependency to a newer version, which adds functionality for handling corner_radius in solder paste. However, there are no code changes or new implementations in this repository. The update does not provide any runtime benefits or fixes, and is purely a dependency bump. |
+
+</details>
+
+### [tscircuit/circuit-json-to-spice](https://github.com/tscircuit/circuit-json-to-spice)
+
+
+<details>
+<summary>🐌 Tiny Contributions (1)</summary>
+
+| PR # | Impact | Contributor | Description |
+|------|--------|-------------|-------------|
+| [#114](https://github.com/tscircuit/circuit-json-to-spice/pull/114) | 🐌 Tiny | GokulPandi-M | This PR reproduces a bug where potentiometers are omitted in SPICE exports, leading to incorrect simulation results. The test checks the feedback voltage with a potentiometer and asserts expected values against actual outputs. The relevant assertion is expect(feedbackVolts).toMatchInlineSnapshot. |
 
 </details>
 
@@ -482,38 +449,63 @@ pie
 
 
 <details>
-<summary>🐌 Tiny Contributions (28)</summary>
+<summary>🐌 Tiny Contributions (53)</summary>
 
 | PR # | Impact | Description |
 |------|--------|-------------|
-| [#6636](https://github.com/tscircuit/tscircuit/pull/6636) | 🐌 Tiny | Automated package update |
-| [#6635](https://github.com/tscircuit/tscircuit/pull/6635) | 🐌 Tiny | Updates the versions of tscircuitcore and tscircuiteval packages, and synchronizes the ngspice-spice-engine version. |
-| [#6632](https://github.com/tscircuit/tscircuit/pull/6632) | 🐌 Tiny | Automated package update |
-| [#6631](https://github.com/tscircuit/tscircuit/pull/6631) | 🐌 Tiny | Bumps tscircuitcore from 0.0.2473 to 0.0.2475 and updates tscircuitrunframe from 0.0.3333 to 0.0.3334, ensuring all package versions are verified and CI gates are met. |
-| [#1053](https://github.com/tscircuit/circuit-json/pull/1053) | 🐌 Tiny | Automated package update |
-| [#6116](https://github.com/tscircuit/tscircuit.com/pull/6116) | 🐌 Tiny | Updates the tscircuitrunframe package from version 0.0.3336 to 0.0.3337 |
-| [#6115](https://github.com/tscircuit/tscircuit.com/pull/6115) | 🐌 Tiny | Updates the tscircuiteval package from version 0.0.1853 to 0.0.1854 |
-| [#6114](https://github.com/tscircuit/tscircuit.com/pull/6114) | 🐌 Tiny | Updates the tscircuitrunframe package from version 0.0.3335 to 0.0.3336 |
-| [#6113](https://github.com/tscircuit/tscircuit.com/pull/6113) | 🐌 Tiny | Updates the tscircuitrunframe package version from 0.0.3334 to 0.0.3335 in package.json |
-| [#6112](https://github.com/tscircuit/tscircuit.com/pull/6112) | 🐌 Tiny | Updates the tscircuiteval package from version 0.0.1852 to 0.0.1853 |
-| [#6111](https://github.com/tscircuit/tscircuit.com/pull/6111) | 🐌 Tiny | Updates the tscircuitrunframe package version from 0.0.3333 to 0.0.3334 in package.json |
-| [#6110](https://github.com/tscircuit/tscircuit.com/pull/6110) | 🐌 Tiny | Automated package update |
-| [#6132](https://github.com/tscircuit/eval/pull/6132) | 🐌 Tiny | Automated package update |
-| [#6131](https://github.com/tscircuit/eval/pull/6131) | 🐌 Tiny | Automated package update |
-| [#6129](https://github.com/tscircuit/eval/pull/6129) | 🐌 Tiny | Automated package update |
-| [#6128](https://github.com/tscircuit/eval/pull/6128) | 🐌 Tiny | Automated package update |
-| [#6122](https://github.com/tscircuit/eval/pull/6122) | 🐌 Tiny | Automated package update |
-| [#6525](https://github.com/tscircuit/runframe/pull/6525) | 🐌 Tiny | Automated package update |
-| [#6524](https://github.com/tscircuit/runframe/pull/6524) | 🐌 Tiny | Updates the tscircuiteval package from version 0.0.1853 to 0.0.1854 in the package.json file. |
-| [#6523](https://github.com/tscircuit/runframe/pull/6523) | 🐌 Tiny | Automated package update |
-| [#6522](https://github.com/tscircuit/runframe/pull/6522) | 🐌 Tiny | Automated package update |
-| [#6521](https://github.com/tscircuit/runframe/pull/6521) | 🐌 Tiny | Updates the tscircuiteval package from version 0.0.1852 to 0.0.1853 |
-| [#6520](https://github.com/tscircuit/runframe/pull/6520) | 🐌 Tiny | Automated package update |
-| [#6519](https://github.com/tscircuit/runframe/pull/6519) | 🐌 Tiny | Updates the tscircuiteval package from version 0.0.1851 to 0.0.1852 |
-| [#3027](https://github.com/tscircuit/svg.tscircuit.com/pull/3027) | 🐌 Tiny | Updates the tscircuit package version from 0.0.3291 to 0.0.3292 in package.json |
-| [#3025](https://github.com/tscircuit/svg.tscircuit.com/pull/3025) | 🐌 Tiny | Updates the tscircuit package version from 0.0.3290 to 0.0.3291 in package.json |
-| [#4182](https://github.com/tscircuit/tscircuit-autorouter/pull/4182) | 🐌 Tiny | Automated package update |
-| [#4181](https://github.com/tscircuit/tscircuit-autorouter/pull/4181) | 🐌 Tiny | Automated package update |
+| [#6677](https://github.com/tscircuit/tscircuit/pull/6677) | 🐌 Tiny | Automated package update with no new implementation or runtime changes. |
+| [#6676](https://github.com/tscircuit/tscircuit/pull/6676) | 🐌 Tiny | Automated version bump in package.json. |
+| [#6675](https://github.com/tscircuit/tscircuit/pull/6675) | 🐌 Tiny | Automated package update with no new implementation or runtime changes. |
+| [#6674](https://github.com/tscircuit/tscircuit/pull/6674) | 🐌 Tiny | Automated version bump in package.json. |
+| [#6673](https://github.com/tscircuit/tscircuit/pull/6673) | 🐌 Tiny | Automated package update with no implementation changes or new features introduced. |
+| [#6672](https://github.com/tscircuit/tscircuit/pull/6672) | 🐌 Tiny | Automated version bump with no implementation changes or new features introduced. The PR does not demonstrate any runtime impact or relevant tests. |
+| [#6671](https://github.com/tscircuit/tscircuit/pull/6671) | 🐌 Tiny | Automated package update for tscircuitcli version 0.1.2494. |
+| [#6670](https://github.com/tscircuit/tscircuit/pull/6670) | 🐌 Tiny | This PR is a version bump for the package, which does not introduce any new functionality or changes to the runtime behavior of the codebase. It solely updates the version number in the package.json file without any implementation changes. |
+| [#6669](https://github.com/tscircuit/tscircuit/pull/6669) | 🐌 Tiny | Automated package update with no new implementation or runtime changes. |
+| [#6667](https://github.com/tscircuit/tscircuit/pull/6667) | 🐌 Tiny | Automated version bump in package.json. |
+| [#6666](https://github.com/tscircuit/tscircuit/pull/6666) | 🐌 Tiny | Automated package update with no new implementation or runtime changes. |
+| [#6665](https://github.com/tscircuit/tscircuit/pull/6665) | 🐌 Tiny | Automated version bump in package.json. |
+| [#6664](https://github.com/tscircuit/tscircuit/pull/6664) | 🐌 Tiny | Automated package update with no new implementation or runtime changes. |
+| [#6029](https://github.com/tscircuit/core/pull/6029) | 🐌 Tiny | Automated package update with no new implementation or runtime changes. |
+| [#6175](https://github.com/tscircuit/tscircuit.com/pull/6175) | 🐌 Tiny | Automated package update for tscircuitrunframe. |
+| [#6174](https://github.com/tscircuit/tscircuit.com/pull/6174) | 🐌 Tiny | Automated package update with no new implementation or runtime changes. |
+| [#6173](https://github.com/tscircuit/tscircuit.com/pull/6173) | 🐌 Tiny | Automated package update for tscircuitrunframe. |
+| [#6172](https://github.com/tscircuit/tscircuit.com/pull/6172) | 🐌 Tiny | Automated package update with no new implementation or runtime changes. |
+| [#6170](https://github.com/tscircuit/tscircuit.com/pull/6170) | 🐌 Tiny | Automated package update for tscircuitrunframe version 0.0.3365. |
+| [#6169](https://github.com/tscircuit/tscircuit.com/pull/6169) | 🐌 Tiny | Automated package update with no new implementation or runtime changes. |
+| [#6168](https://github.com/tscircuit/tscircuit.com/pull/6168) | 🐌 Tiny | Automated package update with no new implementation or runtime changes. |
+| [#6167](https://github.com/tscircuit/tscircuit.com/pull/6167) | 🐌 Tiny | Automated package update with no new implementation or runtime changes. |
+| [#6166](https://github.com/tscircuit/tscircuit.com/pull/6166) | 🐌 Tiny | Automated package update with no new implementation or runtime changes. |
+| [#6202](https://github.com/tscircuit/eval/pull/6202) | 🐌 Tiny | Automated version bump with no implementation changes or new features introduced. The PR only updates the package version in package.json, which does not contribute to the projects functionality or runtime behavior. |
+| [#6201](https://github.com/tscircuit/eval/pull/6201) | 🐌 Tiny | Automated package update with no new implementation or runtime changes. The PR only updates dependencies without introducing any new features or fixes. |
+| [#6199](https://github.com/tscircuit/eval/pull/6199) | 🐌 Tiny | Automated version bump in package.json. |
+| [#6198](https://github.com/tscircuit/eval/pull/6198) | 🐌 Tiny | Automated package update with no new implementation or runtime changes. |
+| [#6195](https://github.com/tscircuit/eval/pull/6195) | 🐌 Tiny | Automated version bump with no implementation changes or new features introduced. The PR only updates the package version in package.json. |
+| [#6194](https://github.com/tscircuit/eval/pull/6194) | 🐌 Tiny | Automated package update with no new implementation or runtime changes. The PR only updates dependencies without introducing any new features or fixes. |
+| [#6192](https://github.com/tscircuit/eval/pull/6192) | 🐌 Tiny | Automated version bump in package.json. |
+| [#6191](https://github.com/tscircuit/eval/pull/6191) | 🐌 Tiny | Automated package update with no new implementation or runtime changes. |
+| [#6594](https://github.com/tscircuit/runframe/pull/6594) | 🐌 Tiny | Automated package update for circuit-json-to-gerber dependency. |
+| [#6593](https://github.com/tscircuit/runframe/pull/6593) | 🐌 Tiny | Automated version bump with no implementation changes or new features introduced. |
+| [#6592](https://github.com/tscircuit/runframe/pull/6592) | 🐌 Tiny | Automated package update with no implementation changes or new features introduced. |
+| [#6591](https://github.com/tscircuit/runframe/pull/6591) | 🐌 Tiny | Automated version bump with no implementation changes or new features introduced. |
+| [#6590](https://github.com/tscircuit/runframe/pull/6590) | 🐌 Tiny | Automated package update with no new implementation or runtime changes. |
+| [#6588](https://github.com/tscircuit/runframe/pull/6588) | 🐌 Tiny | Automated version bump with no implementation changes or new features introduced. No runtime behavior altered, and no relevant tests or snapshots provided to demonstrate impact. |
+| [#6587](https://github.com/tscircuit/runframe/pull/6587) | 🐌 Tiny | Automated package update for circuit-json-to-gerber. |
+| [#6586](https://github.com/tscircuit/runframe/pull/6586) | 🐌 Tiny | Automated version bump with no implementation changes or new features introduced. No runtime behavior is altered, and no relevant tests or snapshots are provided to demonstrate impact. |
+| [#6585](https://github.com/tscircuit/runframe/pull/6585) | 🐌 Tiny | Automated package update with no new implementation or runtime changes. |
+| [#6584](https://github.com/tscircuit/runframe/pull/6584) | 🐌 Tiny | Automated version bump with no implementation changes or new features introduced. |
+| [#6583](https://github.com/tscircuit/runframe/pull/6583) | 🐌 Tiny | Automated package update with no new implementation or runtime changes. |
+| [#5972](https://github.com/tscircuit/cli/pull/5972) | 🐌 Tiny | Automated version bump with no implementation changes or new features introduced. |
+| [#5969](https://github.com/tscircuit/cli/pull/5969) | 🐌 Tiny | Automated version bump for the package without any implementation changes or new features. |
+| [#5968](https://github.com/tscircuit/cli/pull/5968) | 🐌 Tiny | Automated version bump with no implementation changes or new features introduced. |
+| [#5964](https://github.com/tscircuit/cli/pull/5964) | 🐌 Tiny | Automated version bump with no implementation changes or new features introduced. |
+| [#3047](https://github.com/tscircuit/svg.tscircuit.com/pull/3047) | 🐌 Tiny | Automated package update with no new implementation or functionality changes. |
+| [#3046](https://github.com/tscircuit/svg.tscircuit.com/pull/3046) | 🐌 Tiny | Automated package update with no new implementation or runtime changes. |
+| [#3044](https://github.com/tscircuit/svg.tscircuit.com/pull/3044) | 🐌 Tiny | Automated package update with no new implementation or functionality introduced. |
+| [#3043](https://github.com/tscircuit/svg.tscircuit.com/pull/3043) | 🐌 Tiny | Automated package update with no new implementation or runtime changes. |
+| [#3042](https://github.com/tscircuit/svg.tscircuit.com/pull/3042) | 🐌 Tiny | Automated package update with no new implementation or runtime changes. |
+| [#385](https://github.com/tscircuit/circuit-to-canvas/pull/385) | 🐌 Tiny | Automated version bump with no implementation changes or new features introduced. |
+| [#33](https://github.com/tscircuit/dogbone-solver/pull/33) | 🐌 Tiny | Automated version bump for the package without any implementation changes or new features. |
 
 </details>
 
@@ -521,60 +513,57 @@ pie
 
 | PRs # | Impact | Rating | Description |
 |------|--------|--------|-------------|
-| [#1051](https://github.com/tscircuit/circuit-json/pull/1051) | 🐳 Major | ⭐⭐⭐ | Adds pcb_differential_pair_phase_skew element to store phase skew along routed differential pairs for accurate rendering in KiCad. |
-| [#5879](https://github.com/tscircuit/core/pull/5879) | 🐳 Major | ⭐⭐⭐ | Stores phase skew records for differential pairs after routing and trace teardrops are complete, ensuring accurate rendering of phase skew in PCB designs. |
-| [#5886](https://github.com/tscircuit/core/pull/5886) | 🐳 Major | ⭐⭐⭐ | Waits for placement checks and both footprint-loading phases before rendering teardrops, ensuring traces receive their requested teardrops after deferred routing completes. |
-| [#14](https://github.com/tscircuit/compute-differential-pair-phase-skew/pull/14) | 🐳 Major | ⭐⭐⭐ | Emit a pcb_differential_pair_phase_skew element for each measurable pair so viewers can draw the results directly. Stacked on 12. |
-| [#347](https://github.com/tscircuit/circuit-to-canvas/pull/347) | 🐙 Minor | ⭐⭐ | Adds functionality to draw differential pair phase skew on Canvas copper, allowing users to visualize phase skew in traces with color gradients based on skew measurements. |
-| [#346](https://github.com/tscircuit/circuit-to-canvas/pull/346) | 🐙 Minor | ⭐⭐ | Adds functionality to emit differential pair phase skew measurements from the core during fixture board rendering. |
-| [#345](https://github.com/tscircuit/circuit-to-canvas/pull/345) | 🐙 Minor | ⭐⭐ | Adds the tscircuit package as a dependency to enable runtime modules for Canvas fixtures in the Core. |
-| [#134](https://github.com/tscircuit/circuit-json-webgpu/pull/134) | 🐙 Minor | ⭐⭐ | Adds functionality to visualize differential pair phase skew in WebGPU, allowing users to see trace performance variations through color gradients. |
-| [#9](https://github.com/tscircuit/tscircuit-pullrequest-deterministic-checks/pull/9) | 🐙 Minor | ⭐⭐ | Adds an advisory warning for TypeScript function annotations that explicitly accept or return undefined, encouraging better handling of absence at the caller level. |
-| [#8](https://github.com/tscircuit/tscircuit-pullrequest-deterministic-checks/pull/8) | 🐙 Minor | ⭐⭐ | Adds a blocking deterministic check to prevent new PrimitiveComponent subclasses in subcircuit inflators within the tscircuitcore target, ensuring reuse or centralization of deferred restoration work. |
+| [#179](https://github.com/tscircuit/signal-integrity-pipeline/pull/179) | 🐳 Major | ⭐⭐⭐ | This PR optimizes edge reference calculations by skipping unnecessary pours, resulting in significant performance improvements for various board configurations. The tests confirm that the output remains byte-identical, demonstrating the correctness of the changes. |
+| [#5963](https://github.com/tscircuit/cli/pull/5963) | 🐙 Minor | ⭐⭐ | This PR enhances autorouter diagnostics by printing the hardest connections during long-running autorouter runs, improving visibility into performance issues. It includes tests that validate the new logging behavior for both long-running and quick runs. |
+| [#180](https://github.com/tscircuit/signal-integrity-pipeline/pull/180) | 🐙 Minor | ⭐⭐ | This PR enhances error reporting for overlapping conductors in cross-section geometry by specifying which conductors overlap and their dimensions. The change improves debugging for extraction failures, providing clearer output for users. |
 
 <details>
-<summary>🐌 Tiny Contributions (20)</summary>
+<summary>🐌 Tiny Contributions (10)</summary>
 
 | PR # | Impact | Description |
 |------|--------|-------------|
-| [#5876](https://github.com/tscircuit/core/pull/5876) | 🐌 Tiny | Adds the phase skew library as compute-differential-pair-phase-skew, the repos new name, pinned to the librarys main at 440d441, which includes the Circuit JSON output and the package rename. Add it to noExternal so published core bundles the library. |
-| [#5881](https://github.com/tscircuit/core/pull/5881) | 🐌 Tiny | Removes the circuit-json entry from overrides in package.json, allowing dependencies to manage their own circuit-json versions without forcing a single version across all dependencies. |
-| [#5875](https://github.com/tscircuit/core/pull/5875) | 🐌 Tiny | Updates the circuit-json dependency to version 0.0.562 to enable core to write the released PCB phase skew element and bumps the dev pin. |
-| [#5884](https://github.com/tscircuit/core/pull/5884) | 🐌 Tiny | Adds a two-pad TSX reproduction that includes a known-failing regression test and PCB snapshot for autorouted traces with teardrops after placement checks. |
-| [#975](https://github.com/tscircuit/circuit-to-svg/pull/975) | 🐌 Tiny | Adds functionality to visualize differential pair phase skew in PCB SVGs by coloring skew segments based on their phase relationship, enhancing the representation of signal integrity in PCB designs. |
-| [#974](https://github.com/tscircuit/circuit-to-svg/pull/974) | 🐌 Tiny | Adds core 0.0.2478 as a development dependency to enable the TSX fixtures to produce stored phase skew segments. |
-| [#973](https://github.com/tscircuit/circuit-to-svg/pull/973) | 🐌 Tiny | Updates the fixture toolchain to tscircuit 0.0.3293, allowing for proper rendering of routed vias with specified dimensions and revised clearance messages. |
-| [#972](https://github.com/tscircuit/circuit-to-svg/pull/972) | 🐌 Tiny | Update the development dependency to 0.0.562 so the renderer can use the published phase skew element types. |
-| [#969](https://github.com/tscircuit/circuit-to-svg/pull/969) | 🐌 Tiny | Removes the differential pair phase skew overlay (showDifferentialPairPhaseSkew, phaseSkewColors) along with its dependency on circuit-json-to-differential-pair-phase-skew. |
-| [#970](https://github.com/tscircuit/circuit-to-svg/pull/970) | 🐌 Tiny | Removes the tscircuit-phase-skew-fixtures dev dependency, which was only used for phase skew tests that are being deleted in a separate PR. |
-| [#344](https://github.com/tscircuit/circuit-to-canvas/pull/344) | 🐌 Tiny | Updates the dependency version of format-si-unit to 0.0.12 for the TSX fixture runtime, enabling the import of formatMm. |
-| [#343](https://github.com/tscircuit/circuit-to-canvas/pull/343) | 🐌 Tiny | Updates the circuit-json dependency to version 0.0.562 to support PCB phase-skew elements in Canvas rendering. |
-| [#139](https://github.com/tscircuit/circuit-json-webgpu/pull/139) | 🐌 Tiny | Updates the tscircuitcore dependency to version 0.0.2478 to enable TSX fixtures to emit phase-skew records. |
-| [#133](https://github.com/tscircuit/circuit-json-webgpu/pull/133) | 🐌 Tiny | Bump the tscircuit devDependency from 0.0.3031 to 0.0.3293, addressing compatibility issues with core 0.0.2217. |
-| [#132](https://github.com/tscircuit/circuit-json-webgpu/pull/132) | 🐌 Tiny | Updates the circuit-json dependency to version 0.0.562 to enable typing of phase skew records emitted by core. |
-| [#9](https://github.com/tscircuit/compute-differential-pair-phase-skew/pull/9) | 🐌 Tiny | Renames the package to compute-differential-pair-phase-skew to match the repo, updating the package.json name, repository URL, README, and tarball name in the release workflow. |
-| [#12](https://github.com/tscircuit/compute-differential-pair-phase-skew/pull/12) | 🐌 Tiny | Raises the peer minimum version of circuit-json to 0.0.562, which includes the PCB phase skew element. |
-| [#11](https://github.com/tscircuit/compute-differential-pair-phase-skew/pull/11) | 🐌 Tiny | Updates the circuit-json development dependency to version 0.0.562 to prepare for upcoming phase skew changes using the released PCB element schema. |
-| [#7](https://github.com/tscircuit/tscircuit-pullrequest-deterministic-checks/pull/7) | 🐌 Tiny | Adds a warning-only schemamissing-measurement-unit rule for added TypeScript number and direct Zod number() fields in Circuit JSON, checking for numeric property names without units. |
-| [#6](https://github.com/tscircuit/tscircuit-pullrequest-deterministic-checks/pull/6) | 🐌 Tiny | Adds schemaredeclared-shared-shape, a non-blocking check scoped to tscircuitcircuit-json that warns when a new or edited top-level TypeScript type or Zod object matches the shape of an unchanged export from srccommon |
+| [#1080](https://github.com/tscircuit/props/pull/1080) | 🐌 Tiny | This PR introduces support for through_pad points in saved trace paths, enhancing the routing capabilities of the circuit design. It includes a focused test that verifies the normalization of through-pad geometry and checks layer continuity, demonstrating relevant coverage. |
+| [#1081](https://github.com/tscircuit/props/pull/1081) | 🐌 Tiny | This PR updates the circuit-json dependency to resolve installation issues caused by version mismatches. However, it does not introduce any new functionality or changes to the runtime behavior of the codebase. The changes are purely dependency updates without any substantive impact on the project. |
+| [#5969](https://github.com/tscircuit/core/pull/5969) | 🐌 Tiny | This PR saves existing copper crossings as through-pad points, enhancing the autorouting functionality. It modifies the PCB snapshot to reflect saved paths and successful exports, improving the routing process. The relevant assertion is the updated PCB snapshot, demonstrating the change in behavior. |
+| [#5968](https://github.com/tscircuit/core/pull/5968) | 🐌 Tiny | This PR reproduces a routing failure involving two manually placed vias, demonstrating the issue with a focused test case. The test captures the failure to save the route and includes relevant assertions. The snapshot evidence shows the routing issue clearly, fulfilling the reproduction criteria without requiring a fix. |
+| [#5947](https://github.com/tscircuit/cli/pull/5947) | 🐌 Tiny | This PR migrates the simulate command to the routed signal integrity pipeline, enhancing the simulation process by integrating new functionalities and improving error handling. It introduces significant changes to the runtime behavior of the simulation process. |
+| [#5952](https://github.com/tscircuit/cli/pull/5952) | 🐌 Tiny | This PR updates dependencies for tscircuit and circuit-json, ensuring compatibility and fixing issues with TSX rendering and analog simulation. However, it does not introduce any new functionality or significant changes to runtime behavior. |
+| [#5965](https://github.com/tscircuit/cli/pull/5965) | 🐌 Tiny | This PR removes outdated signal-integrity tests that are no longer applicable due to changes in the core pipeline. The tests were failing due to the removal of the pcb_spice engine. No new functionality or fixes are introduced, only obsolete tests are deleted. |
+| [#182](https://github.com/tscircuit/signal-integrity-pipeline/pull/182) | 🐌 Tiny | This PR fixes the computation of pad areas for various pad shapes in the routing transitions, ensuring accurate area calculations for pill and rotated_pill shapes. The test now passes, confirming the implementation works as intended. |
+| [#181](https://github.com/tscircuit/signal-integrity-pipeline/pull/181) | 🐌 Tiny | This PR reproduces a bug related to the handling of rotated pill pads in the routing transitions, demonstrating the failure with a comprehensive test. The test checks the capacitance estimation for rotated pill pads, which previously resulted in an unsupported error. The reproduction is thorough and includes relevant assertions. |
+| [#178](https://github.com/tscircuit/signal-integrity-pipeline/pull/178) | 🐌 Tiny | This PR reproduces a performance issue with edge-reference extraction in copper geometry, demonstrating a significant slowdown in extraction time. The test asserts that extraction completes under 5 seconds with 229 sections, and includes a visual snapshot for verification. |
 
 </details>
 
 ### [AnasSarkiz](https://github.com/AnasSarkiz)
 
-| PRs # | Impact | Rating | Description |
-|------|--------|--------|-------------|
-| [#4173](https://github.com/tscircuit/tscircuit-autorouter/pull/4173) | 🐳 Major | ⭐⭐⭐ | Fixes the A13 contact repair by allowing the via to move clear of both RAM pads, reducing DRC errors and improving clearance. |
-| [#4172](https://github.com/tscircuit/tscircuit-autorouter/pull/4172) | 🐳 Major | ⭐⭐⭐ | Fixes via-to-pad clearance violations caused by joint repair on the A13 circuit, ensuring compliance with clearance requirements. |
-| [#227](https://github.com/tscircuit/high-density-repair03/pull/227) | 🐳 Major | ⭐⭐⭐ | Modifies the via movement logic in the TraceContactRepairSolver to continue moving vias even after a same-count move, ensuring that vias can clear pads effectively during autorouting. |
-| [#5868](https://github.com/tscircuit/core/pull/5868) | 🐙 Minor | ⭐⭐ | Fixes the default center of standalone boards without an explicit pcbX, pcbY, or boardAnchorPosition, correcting the emitted center and offsets for L-shaped outlines. |
 
 <details>
-<summary>🐌 Tiny Contributions (1)</summary>
+<summary>🐌 Tiny Contributions (3)</summary>
 
 | PR # | Impact | Description |
 |------|--------|-------------|
-| [#5869](https://github.com/tscircuit/core/pull/5869) | 🐌 Tiny | Reproduces a bug where the board outline emits incorrect center coordinates, asserting known-bad behavior for testing purposes. |
+| [#6032](https://github.com/tscircuit/core/pull/6032) | 🐌 Tiny | This PR addresses a specific issue with the NEMA8 PCB snapshot by showing an unconnected TVS ground pad. The test fails on main due to a change in the PCB snapshot, which is now correctly asserting the lack of a GND trace. The relevant assertion is the snapshot comparison, which demonstrates the change. |
+| [#47](https://github.com/tscircuit/tscircuit-desktop/pull/47) | 🐌 Tiny | This PR integrates the official Placement editor package into the tscircuit desktop application, enhancing its functionality by loading the editor on demand and removing outdated setup processes. It includes 28 script tests and passes a production build, demonstrating successful integration. |
+| [#7](https://github.com/tscircuit/3d-viewer-placement-editor/pull/7) | 🐌 Tiny | This PR adds a GitHub Actions workflow for publishing the Placement editor to GitHub Packages, enabling downstream projects to install it. It includes installation, type-checking, testing, and building steps, but does not change runtime behavior or introduce new functionality. |
+
+</details>
+
+### [MustafaMulla29](https://github.com/MustafaMulla29)
+
+
+<details>
+<summary>🐌 Tiny Contributions (7)</summary>
+
+| PR # | Impact | Description |
+|------|--------|-------------|
+| [#6028](https://github.com/tscircuit/core/pull/6028) | 🐌 Tiny | This PR updates the kicad-to-circuit-json and kicadts dependencies to newer versions. However, it does not introduce any new functionality or changes to the runtime behavior of the core code. The tests only cover board and footprint conversions, which remain unchanged. No relevant regression tests or snapshots are demonstrated. |
+| [#354](https://github.com/tscircuit/kicad-to-circuit-json/pull/354) | 🐌 Tiny | This PR fixes the font size of imported KiCad schematic text to match the size drawn by KiCad, improving text visibility and consistency. It includes tests that confirm the correct font size is applied, ensuring that all schematic texts are rendered accurately. |
+| [#350](https://github.com/tscircuit/kicad-to-circuit-json/pull/350) | 🐌 Tiny | This PR reproduces a bug where KiCad schematic text is imported smaller than intended. It includes a snapshot test comparing the imported text sizes against KiCads rendering, demonstrating the issue. The test fails on 11 of 12 texts, indicating a significant discrepancy in font sizes. The snapshot provides visual evidence of the problem. |
+| [#356](https://github.com/tscircuit/kicad-to-circuit-json/pull/356) | 🐌 Tiny | This PR adds functionality to import silkscreen rectangles and polygons from KiCad into Circuit JSON, enhancing the representation of boards like the Arduino Uno. It includes tests that verify the correct number of shapes are imported and displayed, demonstrating a significant improvement in the import process. |
+| [#349](https://github.com/tscircuit/kicad-to-circuit-json/pull/349) | 🐌 Tiny | This PR reproduces a bug where KiCad board silkscreen rectangles and polygons are not imported. It includes a comprehensive test that compares the imported shapes against the expected shapes from KiCad, demonstrating the existing failure. The test uses test.failing to keep the PR green, indicating the issue is known but not yet fixed. |
+| [#352](https://github.com/tscircuit/kicad-to-circuit-json/pull/352) | 🐌 Tiny | This PR fixes the import of multi-unit symbols in KiCad by ensuring that the unit letter is correctly displayed behind the reference on sub-sheets, aligning the output with KiCads behavior. It includes tests that validate this functionality. |
+| [#351](https://github.com/tscircuit/kicad-to-circuit-json/pull/351) | 🐌 Tiny | This PR reproduces a bug where multi-unit symbols in KiCad are not correctly referenced on sub-sheets. It includes a snapshot test comparing the output of the import against KiCads rendering, demonstrating the issue. The test fails without the fix, indicating a relevant regression case. |
 
 </details>
 
@@ -582,70 +571,43 @@ pie
 
 | PRs # | Impact | Rating | Description |
 |------|--------|--------|-------------|
-| [#4171](https://github.com/tscircuit/tscircuit-autorouter/pull/4171) | 🐳 Major | ⭐⭐⭐ | Selects the prepared BGA routing at the start of the existing high-density solver to improve routing efficiency and connection rates for BGA packages. |
-| [#4177](https://github.com/tscircuit/tscircuit-autorouter/pull/4177) | 🐳 Major | ⭐⭐⭐ | Fixes autorouting failure for i.MX6 DDR signals by adjusting high-density routing iterations and improving connection success rates. |
-| [#14](https://github.com/tscircuit/EEcircuit-engine/pull/14) | 🐳 Major | ⭐⭐⭐ | Reduces asynchronous overhead in SPICE simulations by modifying input handling to improve performance without changing the public Simulation API or numerical solver. |
-| [#52](https://github.com/tscircuit/ngspice-spice-engine/pull/52) | 🐳 Major | ⭐⭐⭐ | Fixes the resampling cost in dense transient interpolation by implementing a binary search for timestamp interpolation, reducing the number of source timestamp reads significantly. |
-| [#35](https://github.com/tscircuit/tscircuit-desktop/pull/35) | 🐳 Major | ⭐⭐⭐ | Fixes the issue where saved Circuit JSON files opened as text instead of displaying the schematic and simulation view in the circuit viewer. |
-| [#5867](https://github.com/tscircuit/core/pull/5867) | 🐙 Minor | ⭐⭐ | Emit a warning when both voltage and peakToPeakVoltage are set, indicating that voltage takes precedence and peakToPeakVoltage is ignored. |
-| [#70](https://github.com/tscircuit/circuit-json-to-connectivity-map/pull/70) | 🐙 Minor | ⭐⭐ | Fixes the issue where VM and GND nets were incorrectly merged through PCB endpoints, ensuring they remain separate for accurate physical copper checks. |
-| [#54](https://github.com/tscircuit/ngspice-spice-engine/pull/54) | 🐙 Minor | ⭐⭐ | Fixes incorrect output behavior in ngspice for boolean expressions using VALUE syntax, aligning with TIs XOR rule for the TPS8208485 models. |
-| [#53](https://github.com/tscircuit/ngspice-spice-engine/pull/53) | 🐙 Minor | ⭐⭐ | Fixes incorrect handling of XOR logic in PSpice VALUE expressions by reproducing the issue with a comprehensive test and providing a truth table simulation. |
-| [#249](https://github.com/tscircuit/bus-lanes-solver/pull/249) | 🐙 Minor | ⭐⭐ | The router could connect H616 but could not satisfy its length-matching rules. This fix uses the lengths of clocks routed earlier when tuning the other signals, and handles rules that compare signals with their groups average length. If the tuning cannot fit on one crowded trace, it tries another route or spreads the added length across traces. Clock termination branches stay connected, and the original board constraints and routing budget are preserved. |
+| [#623](https://github.com/tscircuit/checks/pull/623) | 🐙 Minor | ⭐⭐ | This PR modifies the via rule in checkPcbTraceSelfShorts to correctly handle right-angle entries into a traces own via, preventing false self-short errors. It includes relevant tests that pass, demonstrating the fixs effectiveness. |
 
 <details>
-<summary>🐌 Tiny Contributions (9)</summary>
+<summary>🐌 Tiny Contributions (4)</summary>
 
 | PR # | Impact | Description |
 |------|--------|-------------|
-| [#5891](https://github.com/tscircuit/core/pull/5891) | 🐌 Tiny | Update tscircuitngspice-spice-engine from 0.0.26 to published 0.0.28, which includes the fixes for transient resampling and TI VALUE XOR handling. This keeps cores simulation tests and the shared dependency pin on the corrected adapter. |
-| [#69](https://github.com/tscircuit/circuit-json-to-connectivity-map/pull/69) | 🐌 Tiny | Reproduces a bug where VM and GND nets are incorrectly merged in the connectivity map, using a simplified two-component circuit sample to demonstrate the issue. |
-| [#6121](https://github.com/tscircuit/eval/pull/6121) | 🐌 Tiny | Pins the tscircuitngspice-spice-engine dependency to version 0.0.28 for local simulation imports and integration tests, ensuring compatibility with recent fixes for transient resampling and TI VALUE XOR handling. |
-| [#13](https://github.com/tscircuit/EEcircuit-engine/pull/13) | 🐌 Tiny | Reproduces the TPS54320 buck converter startup waveform and isolates input pauses during command execution in simulation tests. |
-| [#57](https://github.com/tscircuit/ngspice-spice-engine/pull/57) | 🐌 Tiny | Pins the EEcircuit engine runtime URL to version 1.7.9, incorporating performance fixes from the command-loop and solver callback. |
-| [#51](https://github.com/tscircuit/ngspice-spice-engine/pull/51) | 🐌 Tiny | Adds a deterministic RC-response reproduction that records roughly two million timestamp reads for 2,001 output samples and captures the waveform and read count in a visual snapshot, asserting existing inefficient behavior without changing production code. |
-| [#248](https://github.com/tscircuit/bus-lanes-solver/pull/248) | 🐌 Tiny | Reproduces the real H616 control phase emitted by Core, ensuring that 28 requested control signals match clock paths already routed with 22 data signals, while maintaining unchanged geometry, timing limits, and supplied copper. |
-| [#34](https://github.com/tscircuit/tscircuit-desktop/pull/34) | 🐌 Tiny | Reproduces the issue where completed simulation results cannot be opened after a report edit invalidates the source reuse. |
-| [#36](https://github.com/tscircuit/tscircuit-desktop/pull/36) | 🐌 Tiny | Moves Desktop-owned tests into a dedicated directory, separating them from production source code, while updating imports and CI commands accordingly. |
+| [#6002](https://github.com/tscircuit/core/pull/6002) | 🐌 Tiny | This PR updates the bus-lanes solver dependency to version 0.0.70, which includes improvements for length-only pairs. The change does not introduce new functionality or runtime behavior in the core implementation, as it solely updates an external dependency. |
+| [#622](https://github.com/tscircuit/checks/pull/622) | 🐌 Tiny | This PR reproduces a false self-short in a DDR clock routing scenario, demonstrating a critical issue in the PCB trace routing logic. The tests include focused assertions that validate the reproduction of the bug and its visual representation, ensuring relevant regression coverage. The snapshots confirm the behavior of the routing error. |
+| [#31](https://github.com/tscircuit/dogbone-solver/pull/31) | 🐌 Tiny | This PR introduces a new feature allowing pads without a legal via site to remain unassigned, enhancing the routing process. It includes tests that validate the new behavior, demonstrating relevant coverage through assertions on the output and unassigned connection names. |
+| [#30](https://github.com/tscircuit/dogbone-solver/pull/30) | 🐌 Tiny | This PR reproduces a bug where a single pad without a via site prevents the solver from generating dogbones for any pads. It includes a focused test that asserts the expected failure behavior and captures the relevant SVG snapshot. |
 
 </details>
 
-### [seveibar](https://github.com/seveibar)
+### [Abse2001](https://github.com/Abse2001)
 
 | PRs # | Impact | Rating | Description |
 |------|--------|--------|-------------|
-| [#4](https://github.com/tscircuit/devices.tscircuit.com/pull/4) | 🐙 Minor | ⭐⭐ | Updates the limit-switch mounting drawing to use released CAD geometry, correcting the model height and ensuring consistent rendering across sheets. |
+| [#442](https://github.com/tscircuit/contribution-tracker/pull/442) | 🐙 Minor | ⭐⭐ | This PR enhances the API test workflow by adding a read-only preview of sponsorship payments, allowing users to see amounts before creating invoices. It includes comprehensive tests for various scenarios, ensuring accurate reporting of sponsorship statuses and amounts. |
+| [#5920](https://github.com/tscircuit/cli/pull/5920) | 🐙 Minor | ⭐⭐ | This PR introduces an offline estimation feature for CircuitHubs assembled-board prices, allowing users to obtain quotes without needing an account or internet access. It provides detailed pricing for various board configurations and quantities, enhancing user experience significantly. |
 
 <details>
-<summary>🐌 Tiny Contributions (1)</summary>
+<summary>🐌 Tiny Contributions (11)</summary>
 
 | PR # | Impact | Description |
 |------|--------|-------------|
-| [#519](https://github.com/tscircuit/jscad-electronics/pull/519) | 🐌 Tiny | Implements five vendor-neutral mechanical dimensions for USB-C connectors, enhancing the rendering of the shell, cavity, and tongue based on specified measurements. |
-
-</details>
-
-### [imrishabh18](https://github.com/imrishabh18)
-
-
-<details>
-<summary>🐌 Tiny Contributions (1)</summary>
-
-| PR # | Impact | Description |
-|------|--------|-------------|
-| [#6109](https://github.com/tscircuit/tscircuit.com/pull/6109) | 🐌 Tiny | Applies the package tab palette to the System page picker bar, native dropdown, and surrounding viewer panel for consistent theming. |
-
-</details>
-
-### [VB-Blue](https://github.com/VB-Blue)
-
-
-<details>
-<summary>🐌 Tiny Contributions (1)</summary>
-
-| PR # | Impact | Description |
-|------|--------|-------------|
-| [#6515](https://github.com/tscircuit/runframe/pull/6515) | 🐌 Tiny | Fixes the export functionality to place Gerber and Excellon drill files directly at the root of the Fabrication Files ZIP archive instead of in a subdirectory, ensuring proper file structure for users. |
+| [#441](https://github.com/tscircuit/contribution-tracker/pull/441) | 🐌 Tiny | Update Open Collective sponsorship profile links to resolve account verification issues in the workflow. |
+| [#431](https://github.com/tscircuit/contribution-tracker/pull/431) | 🐌 Tiny | This PR refines contribution evaluation rules and updates sponsorship amounts, ensuring accurate assessments and capping monthly sponsorships. It includes tests for recalculating sponsorships and verifying contributor scores against CSV data. |
+| [#1015](https://github.com/tscircuit/circuit-to-svg/pull/1015) | 🐌 Tiny | This PR updates the circuit-json dependency to version 0.0.565, which includes previous changes but does not introduce any new functionality or code changes in the repository. The typecheck passes, and PCB tests remain unchanged, indicating no impact on runtime behavior. |
+| [#299](https://github.com/tscircuit/circuit-json-to-gerber/pull/299) | 🐌 Tiny | This PR reproduces a bug where rounded rect solder paste exports sharp stencil openings. It includes comprehensive tests that demonstrate the issue with relevant assertions and snapshots, ensuring that the behavior is correctly validated. The snapshots confirm the expected rounded openings in the Gerber output, addressing a known issue in the core repository. |
+| [#300](https://github.com/tscircuit/circuit-json-to-gerber/pull/300) | 🐌 Tiny | This PR enhances the solder paste export functionality by introducing rounded rectangle apertures, improving the accuracy of the Gerber output. The implementation is backed by updated snapshots that reflect the changes in the visual representation of the solder paste. |
+| [#298](https://github.com/tscircuit/circuit-json-to-gerber/pull/298) | 🐌 Tiny | This PR updates the circuit-json dependency to a newer version, which adds functionality for handling corner_radius in solder paste. However, there are no code changes or new implementations in this repository. The update does not provide any runtime benefits or fixes, and is purely a dependency bump. |
+| [#5975](https://github.com/tscircuit/cli/pull/5975) | 🐌 Tiny | This PR updates the help text for the tsci quote estimate command to accurately reflect both JLCPCB and CircuitHub estimates. It includes new tests that verify the correctness of the help output and ensures that the command descriptions are clear and comprehensive. |
+| [#360](https://github.com/tscircuit/kicad-to-circuit-json/pull/360) | 🐌 Tiny | This PR only updates the circuit-json dependency to version 0.0.565 without any code changes or runtime impact. The typecheck is clean, and the test suite fails the same tests as before, indicating no new functionality or fixes were introduced. |
+| [#383](https://github.com/tscircuit/circuit-to-canvas/pull/383) | 🐌 Tiny | This PR reproduces a bug where the solder paste ignores the corner radius when drawn on the canvas. The test includes a focused assertion using toMatchPngSnapshot, demonstrating the issue with a visual snapshot of the output. The snapshot shows sharp paste instead of rounded, confirming the reproduction of the bug. |
+| [#384](https://github.com/tscircuit/circuit-to-canvas/pull/384) | 🐌 Tiny | This PR enhances the rendering of solder paste by incorporating a corner_radius parameter, allowing for rounded paste shapes that align with rounded pads. This change improves visual fidelity in PCB designs. |
+| [#382](https://github.com/tscircuit/circuit-to-canvas/pull/382) | 🐌 Tiny | This PR updates the circuit-json dependency to version 0.0.565, which introduces a new feature for solder paste rendering. However, there are no code changes or new implementations in this repository. The update does not provide any runtime benefits or fixes. |
 
 </details>
 
@@ -657,12 +619,30 @@ pie
 
 | PR # | Impact | Description |
 |------|--------|-------------|
-| [#213](https://github.com/tscircuit/circuit-json-to-altium/pull/213) | 🐌 Tiny | Allocates unique filenames for schematic documents to prevent overwriting and collisions when generating files from distinct source paths. |
-| [#212](https://github.com/tscircuit/circuit-json-to-altium/pull/212) | 🐌 Tiny | Fixes filename collisions that cause the NEMA17 schematic to be overwritten and ensures all schematic files are preserved during extraction. |
-| [#215](https://github.com/tscircuit/circuit-json-to-altium/pull/215) | 🐌 Tiny | Reserves declared and allocated PCB net names to ensure uniqueness, preventing naming collisions during net generation. |
-| [#214](https://github.com/tscircuit/circuit-json-to-altium/pull/214) | 🐌 Tiny | Fixes duplicate naming of distinct nets on the NEMA17 board during export, ensuring unique net names in the output. |
+| [#1013](https://github.com/tscircuit/circuit-to-svg/pull/1013) | 🐌 Tiny | This PR enhances the rendering of rectangular solder paste apertures by incorporating a corner_radius feature, allowing for rounded corners in SVG outputs. It converts previously failing tests into passing ones, ensuring robust regression coverage for the new functionality. |
+| [#1012](https://github.com/tscircuit/circuit-to-svg/pull/1012) | 🐌 Tiny | This PR reproduces a bug where rectangular solder paste apertures ignore the optional corner radius. It adds comprehensive tests with SVG snapshots to demonstrate the issue, but does not include a fix. The reproduction is thorough, with 12 failing tests indicating the missing functionality. |
+| [#5957](https://github.com/tscircuit/cli/pull/5957) | 🐌 Tiny | This PR enhances the export functionality to write native Altium documents, improving the output paths and handling of various file types. It includes comprehensive tests that validate the new behavior, ensuring correct binary signatures and error handling for unsupported formats. |
+| [#5956](https://github.com/tscircuit/cli/pull/5956) | 🐌 Tiny | This PR reproduces a bug related to Altium ZIP output, providing a comprehensive test that captures the failure in the output container format. The snapshot records the actual output and its structure, demonstrating relevant coverage. The reproduction does not include a fix but sets the stage for future resolution. |
 
 </details>
+
+### [GokulPandi-M](https://github.com/GokulPandi-M)
+
+
+<details>
+<summary>🐌 Tiny Contributions (1)</summary>
+
+| PR # | Impact | Description |
+|------|--------|-------------|
+| [#114](https://github.com/tscircuit/circuit-json-to-spice/pull/114) | 🐌 Tiny | This PR reproduces a bug where potentiometers are omitted in SPICE exports, leading to incorrect simulation results. The test checks the feedback voltage with a potentiometer and asserts expected values against actual outputs. The relevant assertion is expect(feedbackVolts).toMatchInlineSnapshot. |
+
+</details>
+
+### [imrishabh18](https://github.com/imrishabh18)
+
+| PRs # | Impact | Rating | Description |
+|------|--------|--------|-------------|
+| [#43](https://github.com/tscircuit/tscircuit-desktop/pull/43) | 🐳 Major | ⭐⭐⭐ | This PR adds a Placement tab to the circuit preview, enhancing user interaction with PCB designs. It integrates the placement editor, allowing users to edit and preserve changes across tabs. The implementation includes relevant tests for the new functionality, ensuring that the addition does not break existing features. |
 
 ## Repository Owners
 

@@ -18,10 +18,10 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 4,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 5,
+    "score": 4,
     "major": 0,
     "minor": 1,
-    "tiny": 2,
+    "tiny": 1,
     "stars": "⭐"
   },
   "5p00kyy": {
@@ -71,10 +71,10 @@
         ]
       }
     ],
-    "score": 20,
+    "score": 11,
     "major": 2,
     "minor": 0,
-    "tiny": 3,
+    "tiny": 2,
     "stars": "⭐⭐"
   },
   "AnasSarkiz": {
@@ -125,10 +125,10 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 6,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 25,
+    "score": 19,
     "major": 4,
     "minor": 1,
-    "tiny": 1,
+    "tiny": 0,
     "stars": "⭐⭐"
   },
   "Ansukaa": {
@@ -337,35 +337,14 @@
     "reviewsReceived": 34,
     "rejectionsReceived": 0,
     "approvalsReceived": 27,
-    "staffReviewedPrs": 4,
-    "staffRejectionsReceived": 1,
-    "staffApprovalsReceived": 4,
+    "staffReviewedPrs": 1,
+    "staffRejectionsReceived": 0,
+    "staffApprovalsReceived": 1,
     "staffReviewedPrLinks": [
       {
         "number": 3800,
         "url": "https://github.com/tscircuit/core/pull/3800",
         "title": "Update @tscircuit/checks to 0.0.187",
-        "staffApprovals": 1,
-        "staffRejections": 0
-      },
-      {
-        "number": 275,
-        "url": "https://github.com/tscircuit/checks/pull/275",
-        "title": "Fix plated-hole overlap checks against component courtyards",
-        "staffApprovals": 1,
-        "staffRejections": 1
-      },
-      {
-        "number": 1123,
-        "url": "https://github.com/tscircuit/schematic-trace-solver/pull/1123",
-        "title": "fix: move same-net junctions off component ports",
-        "staffApprovals": 1,
-        "staffRejections": 0
-      },
-      {
-        "number": 509,
-        "url": "https://github.com/tscircuit/circuit-json-to-kicad/pull/509",
-        "title": "Fix bottom-side 3D model rotation and offsets",
         "staffApprovals": 1,
         "staffRejections": 0
       }
@@ -379,9 +358,9 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 0,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 25,
+    "score": 20.5,
     "major": 2,
-    "minor": 4,
+    "minor": 2,
     "tiny": 9,
     "stars": "⭐⭐"
   },
@@ -484,11 +463,11 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 0,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 12,
+    "score": 9,
     "major": 0,
-    "minor": 4,
-    "tiny": 4,
-    "stars": "⭐⭐"
+    "minor": 2,
+    "tiny": 5,
+    "stars": "⭐"
   },
   "Lathikaa-S": {
     "githubId": 202630750,
@@ -571,10 +550,10 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 12,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 17,
+    "score": 16,
     "major": 2,
     "minor": 2,
-    "tiny": 4,
+    "tiny": 3,
     "stars": "⭐⭐"
   },
   "OliverPerrin": {
@@ -828,10 +807,10 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 28,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 105,
+    "score": 91,
     "major": 13,
     "minor": 13,
-    "tiny": 13,
+    "tiny": 12,
     "stars": "👑"
   },
   "StackedOndras": {
@@ -920,18 +899,10 @@
     "reviewsReceived": 2,
     "rejectionsReceived": 0,
     "approvalsReceived": 2,
-    "staffReviewedPrs": 1,
+    "staffReviewedPrs": 0,
     "staffRejectionsReceived": 0,
-    "staffApprovalsReceived": 1,
-    "staffReviewedPrLinks": [
-      {
-        "number": 14,
-        "url": "https://github.com/tscircuit/jscad-planner/pull/14",
-        "title": "Add serializable mat4 transform operations",
-        "staffApprovals": 1,
-        "staffRejections": 0
-      }
-    ],
+    "staffApprovalsReceived": 0,
+    "staffReviewedPrLinks": [],
     "approvalsGiven": 0,
     "rejectionsGiven": 0,
     "prsOpened": 3,
@@ -941,11 +912,11 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 0,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 3,
-    "major": 0,
-    "minor": 1,
+    "score": 5,
+    "major": 1,
+    "minor": 0,
     "tiny": 1,
-    "stars": ""
+    "stars": "⭐"
   },
   "alexci04": {
     "githubId": 56924728,
@@ -973,9 +944,9 @@
     "reviewsReceived": 15,
     "rejectionsReceived": 6,
     "approvalsReceived": 7,
-    "staffReviewedPrs": 3,
-    "staffRejectionsReceived": 4,
-    "staffApprovalsReceived": 1,
+    "staffReviewedPrs": 2,
+    "staffRejectionsReceived": 3,
+    "staffApprovalsReceived": 0,
     "staffReviewedPrLinks": [
       {
         "number": 741,
@@ -983,13 +954,6 @@
         "title": "test: reproduce fabrication note visibility and layer leaks",
         "staffApprovals": 0,
         "staffRejections": 2
-      },
-      {
-        "number": 287,
-        "url": "https://github.com/tscircuit/checks/pull/287",
-        "title": "fix: skip missing courtyard warnings for manually placed vias",
-        "staffApprovals": 1,
-        "staffRejections": 1
       },
       {
         "number": 285,
@@ -1008,11 +972,11 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 1,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 12,
+    "score": 7,
     "major": 0,
-    "minor": 3,
-    "tiny": 5,
-    "stars": "⭐⭐"
+    "minor": 0,
+    "tiny": 6,
+    "stars": "⭐"
   },
   "antonioscafaro": {
     "githubId": 86375260,
@@ -1220,17 +1184,10 @@
     "reviewsReceived": 32,
     "rejectionsReceived": 0,
     "approvalsReceived": 26,
-    "staffReviewedPrs": 2,
+    "staffReviewedPrs": 1,
     "staffRejectionsReceived": 0,
-    "staffApprovalsReceived": 2,
+    "staffApprovalsReceived": 1,
     "staffReviewedPrLinks": [
-      {
-        "number": 769,
-        "url": "https://github.com/tscircuit/circuit-json/pull/769",
-        "title": "feat: add styled parts to schematic text",
-        "staffApprovals": 1,
-        "staffRejections": 0
-      },
       {
         "number": 1195,
         "url": "https://github.com/tscircuit/schematic-trace-solver/pull/1195",
@@ -1248,9 +1205,9 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 0,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 19,
+    "score": 15,
     "major": 0,
-    "minor": 4,
+    "minor": 2,
     "tiny": 11,
     "stars": "⭐⭐"
   },
@@ -1336,10 +1293,10 @@
         ]
       }
     ],
-    "score": 101,
+    "score": 95,
     "major": 14,
     "minor": 16,
-    "tiny": 19,
+    "tiny": 6,
     "stars": "👑"
   },
   "iprasen": {
@@ -1568,31 +1525,10 @@
     "reviewsReceived": 16,
     "rejectionsReceived": 2,
     "approvalsReceived": 10,
-    "staffReviewedPrs": 4,
+    "staffReviewedPrs": 1,
     "staffRejectionsReceived": 1,
-    "staffApprovalsReceived": 3,
+    "staffApprovalsReceived": 0,
     "staffReviewedPrLinks": [
-      {
-        "number": 153,
-        "url": "https://github.com/tscircuit/circuit-json-util/pull/153",
-        "title": "include missing-pin errors in netlist diagnostics",
-        "staffApprovals": 1,
-        "staffRejections": 0
-      },
-      {
-        "number": 3724,
-        "url": "https://github.com/tscircuit/core/pull/3724",
-        "title": "deduplicate pcb obstacle connectivity ids",
-        "staffApprovals": 1,
-        "staffRejections": 0
-      },
-      {
-        "number": 1185,
-        "url": "https://github.com/tscircuit/schematic-trace-solver/pull/1185",
-        "title": "Shorten recovered trace detours around nearby obstacles",
-        "staffApprovals": 1,
-        "staffRejections": 0
-      },
       {
         "number": 148,
         "url": "https://github.com/tscircuit/rectdiff/pull/148",
@@ -1610,11 +1546,11 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 13,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 61,
-    "major": 7,
-    "minor": 4,
-    "tiny": 12,
-    "stars": "⭐⭐⭐"
+    "score": 30.5,
+    "major": 0,
+    "minor": 2,
+    "tiny": 16,
+    "stars": "⭐⭐"
   },
   "nardeenal": {
     "githubId": 222042470,
@@ -1735,10 +1671,10 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 1,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 23.5,
+    "score": 21,
     "major": 1,
     "minor": 5,
-    "tiny": 9,
+    "tiny": 6,
     "stars": "⭐⭐"
   },
   "saiyer123": {
@@ -1857,10 +1793,10 @@
         ]
       }
     ],
-    "score": 260.5,
+    "score": 260,
     "major": 40,
     "minor": 43,
-    "tiny": 59,
+    "tiny": 45,
     "stars": "👑👑👑"
   },
   "singhharsh1708": {
@@ -1996,7 +1932,7 @@
     "score": 35,
     "major": 4,
     "minor": 3,
-    "tiny": 21,
+    "tiny": 18,
     "stars": "⭐⭐"
   },
   "th3o6a1d": {
@@ -2038,11 +1974,11 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 0,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 16.5,
+    "score": 0,
     "major": 0,
     "minor": 0,
-    "tiny": 568,
-    "stars": "⭐⭐"
+    "tiny": 0,
+    "stars": ""
   },
   "ugin-man": {
     "githubId": 157204743,

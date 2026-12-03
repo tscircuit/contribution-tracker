@@ -163,10 +163,10 @@ export async function postMergeComment(pr: AnalyzedPR) {
   console.info(`[PR Comment] Creating comment on PR: ${pr.repo} #${pr.number}`)
   try {
     // Get PR contribution level from analysis
-    const prContributionRating = await getContributionStarRatingFromAttributes(
-      pr,
-      pr.repo,
-    )
+    const prContributionRating = await getContributionStarRatingFromAttributes({
+      attributes: pr,
+      repo: pr.repo,
+    })
 
     // Show PR rating (from manual tagging or analysis)
     const prRating = pr.starRating ?? prContributionRating
@@ -206,7 +206,8 @@ Track your contributions and see the leaderboard at: [tscircuit Contribution Tra
 export async function notifyPRChange(pr: AnalyzedPR) {
   console.info(`[Notification] Processing PR change: ${pr.repo} #${pr.number}`)
   const starRating =
-    pr.starRating ?? getContributionStarRatingFromAttributes(pr, pr.repo)
+    pr.starRating ??
+    getContributionStarRatingFromAttributes({ attributes: pr, repo: pr.repo })
   const stars = "⭐".repeat(starRating)
   const message = `
 [${pr.state === "merged" ? "merged" : "opened"}] ${pr.contributor} ${stars} PR in ${pr.repo}: ${pr.url}

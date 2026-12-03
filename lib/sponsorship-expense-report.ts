@@ -149,6 +149,9 @@ export function summarizeMatchedSponsorships(rows: SponsorshipReportRow[]) {
     rows: matchedRows,
     matchedCount: matchedRows.length,
     missingCount: rows.length - matchedRows.length,
+    missingProfiles: rows
+      .filter((row) => !row.openCollectiveId || !row.profileUrl)
+      .map((row) => row.username),
     sourceTotalCents,
     totalCents,
     confirmedPaidCents,

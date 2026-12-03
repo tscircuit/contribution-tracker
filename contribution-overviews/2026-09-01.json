@@ -101,11 +101,11 @@
         ]
       }
     ],
-    "score": 23,
+    "score": 9,
     "major": 1,
     "minor": 1,
     "tiny": 2,
-    "stars": "⭐⭐"
+    "stars": "⭐"
   },
   "Ak13068": {
     "githubId": 104096233,
@@ -195,10 +195,10 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 8,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 25,
+    "score": 17,
     "major": 3,
     "minor": 1,
-    "tiny": 3,
+    "tiny": 2,
     "stars": "⭐⭐"
   },
   "B-Lounes": {
@@ -427,9 +427,9 @@
     "reviewsReceived": 30,
     "rejectionsReceived": 3,
     "approvalsReceived": 11,
-    "staffReviewedPrs": 2,
+    "staffReviewedPrs": 1,
     "staffRejectionsReceived": 1,
-    "staffApprovalsReceived": 1,
+    "staffApprovalsReceived": 0,
     "staffReviewedPrLinks": [
       {
         "number": 241,
@@ -437,13 +437,6 @@
         "title": "fix: preserve clearance when aligning rail rows",
         "staffApprovals": 0,
         "staffRejections": 1
-      },
-      {
-        "number": 245,
-        "url": "https://github.com/tscircuit/matchpack/pull/245",
-        "title": "Prevent chip-anchored grounded load pair overlaps",
-        "staffApprovals": 1,
-        "staffRejections": 0
       }
     ],
     "approvalsGiven": 0,
@@ -455,11 +448,11 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 0,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 14,
-    "major": 1,
-    "minor": 2,
-    "tiny": 6,
-    "stars": "⭐⭐"
+    "score": 7.5,
+    "major": 0,
+    "minor": 0,
+    "tiny": 8,
+    "stars": "⭐"
   },
   "Humaniacul": {
     "githubId": 210567081,
@@ -528,11 +521,11 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 0,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 11,
+    "score": 8,
     "major": 0,
-    "minor": 1,
+    "minor": 0,
     "tiny": 9,
-    "stars": "⭐⭐"
+    "stars": "⭐"
   },
   "Moltiz": {
     "githubId": 17556456,
@@ -623,10 +616,10 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 9,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 59,
+    "score": 54,
     "major": 10,
     "minor": 3,
-    "tiny": 13,
+    "tiny": 7,
     "stars": "⭐⭐⭐"
   },
   "NaveenAnantam": {
@@ -748,9 +741,9 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 0,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 5,
-    "major": 0,
-    "minor": 1,
+    "score": 5.5,
+    "major": 1,
+    "minor": 0,
     "tiny": 3,
     "stars": "⭐"
   },
@@ -815,11 +808,11 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 23,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 88,
+    "score": 70,
     "major": 5,
     "minor": 22,
-    "tiny": 9,
-    "stars": "👑"
+    "tiny": 5,
+    "stars": "⭐⭐⭐"
   },
   "Sophia-Thickums": {
     "githubId": 324140377,
@@ -1000,11 +993,11 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 0,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 15,
-    "major": 1,
-    "minor": 1,
+    "score": 8,
+    "major": 0,
+    "minor": 0,
     "tiny": 9,
-    "stars": "⭐⭐"
+    "stars": "⭐"
   },
   "ardaerturk": {
     "githubId": 21202887,
@@ -1352,18 +1345,10 @@
     "reviewsReceived": 16,
     "rejectionsReceived": 1,
     "approvalsReceived": 11,
-    "staffReviewedPrs": 1,
+    "staffReviewedPrs": 0,
     "staffRejectionsReceived": 0,
-    "staffApprovalsReceived": 1,
-    "staffReviewedPrLinks": [
-      {
-        "number": 748,
-        "url": "https://github.com/tscircuit/circuit-json/pull/748",
-        "title": "feat: add styled schematic pin label runs",
-        "staffApprovals": 1,
-        "staffRejections": 0
-      }
-    ],
+    "staffApprovalsReceived": 0,
+    "staffReviewedPrLinks": [],
     "approvalsGiven": 0,
     "rejectionsGiven": 0,
     "prsOpened": 17,
@@ -1373,11 +1358,11 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 0,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 12,
-    "major": 1,
-    "minor": 1,
-    "tiny": 6,
-    "stars": "⭐⭐"
+    "score": 7,
+    "major": 0,
+    "minor": 0,
+    "tiny": 7,
+    "stars": "⭐"
   },
   "ikoomm": {
     "githubId": 302658418,
@@ -1447,10 +1432,10 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 25,
     "distinctPrsReviewedAsCodeOwner": 1,
-    "score": 65,
+    "score": 62,
     "major": 9,
     "minor": 10,
-    "tiny": 8,
+    "tiny": 5,
     "stars": "⭐⭐⭐"
   },
   "itzKLAUS": {
@@ -1659,9 +1644,9 @@
     "reviewsReceived": 25,
     "rejectionsReceived": 3,
     "approvalsReceived": 17,
-    "staffReviewedPrs": 5,
+    "staffReviewedPrs": 1,
     "staffRejectionsReceived": 1,
-    "staffApprovalsReceived": 5,
+    "staffApprovalsReceived": 1,
     "staffReviewedPrLinks": [
       {
         "number": 3665,
@@ -1669,34 +1654,6 @@
         "title": "fix differential pairs connected through named nets",
         "staffApprovals": 1,
         "staffRejections": 1
-      },
-      {
-        "number": 263,
-        "url": "https://github.com/tscircuit/checks/pull/263",
-        "title": "report two-terminal switches connected to themselves",
-        "staffApprovals": 1,
-        "staffRejections": 0
-      },
-      {
-        "number": 37,
-        "url": "https://github.com/tscircuit/calculate-cell-boundaries/pull/37",
-        "title": "preserve cell boundaries when preferred margins connect all cells",
-        "staffApprovals": 1,
-        "staffRejections": 0
-      },
-      {
-        "number": 1061,
-        "url": "https://github.com/tscircuit/schematic-trace-solver/pull/1061",
-        "title": "collapse duplicate stubs on shared net branches",
-        "staffApprovals": 1,
-        "staffRejections": 0
-      },
-      {
-        "number": 1017,
-        "url": "https://github.com/tscircuit/schematic-trace-solver/pull/1017",
-        "title": "keep downward ground labels directly below shared rails",
-        "staffApprovals": 1,
-        "staffRejections": 0
       }
     ],
     "approvalsGiven": 10,
@@ -1708,11 +1665,11 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 9,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 69.5,
-    "major": 8,
-    "minor": 8,
-    "tiny": 14,
-    "stars": "⭐⭐⭐"
+    "score": 37,
+    "major": 2,
+    "minor": 3,
+    "tiny": 20,
+    "stars": "⭐⭐"
   },
   "mvennarini": {
     "githubId": 63855601,
@@ -1921,10 +1878,10 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 1,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 20,
+    "score": 13,
     "major": 1,
     "minor": 2,
-    "tiny": 11,
+    "tiny": 4,
     "stars": "⭐⭐"
   },
   "sahil18z": {
@@ -2017,7 +1974,7 @@
     "score": 235,
     "major": 46,
     "minor": 19,
-    "tiny": 26,
+    "tiny": 23,
     "stars": "👑👑👑"
   },
   "shaikmomin": {
@@ -2199,10 +2156,10 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 6,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 21.5,
+    "score": 17.5,
     "major": 2,
     "minor": 0,
-    "tiny": 13,
+    "tiny": 9,
     "stars": "⭐⭐"
   },
   "tristanmuzzu": {
@@ -2244,11 +2201,11 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 0,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 19.5,
+    "score": 9,
     "major": 1,
     "minor": 0,
-    "tiny": 393,
-    "stars": "⭐⭐"
+    "tiny": 5,
+    "stars": "⭐"
   },
   "ugin-man": {
     "githubId": 157204743,
