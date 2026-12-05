@@ -39,23 +39,23 @@ The current week is shown below. There are 3 major sections:
 
 ```mermaid
 pie
+    "tscircuit/contribution-tracker" : 5
+    "tscircuit/cli" : 12
+    "tscircuit/tscircuit-desktop" : 4
     "tscircuit/tscircuit" : 15
+    "tscircuit/circuit-to-svg" : 3
+    "tscircuit/circuit-json-to-gerber" : 3
+    "tscircuit/kicad-to-circuit-json" : 20
+    "tscircuit/circuit-to-canvas" : 4
     "tscircuit/core" : 11
     "tscircuit/tscircuit.com" : 15
     "tscircuit/eval" : 12
     "tscircuit/runframe" : 17
-    "tscircuit/cli" : 12
     "tscircuit/svg.tscircuit.com" : 6
     "tscircuit/schematic-trace-solver" : 5
     "tscircuit/test-github-automerge" : 1
     "tscircuit/circuit-json-to-kicad" : 3
-    "tscircuit/circuit-to-canvas" : 4
     "tscircuit/dogbone-solver" : 3
-    "tscircuit/contribution-tracker" : 5
-    "tscircuit/tscircuit-desktop" : 4
-    "tscircuit/circuit-to-svg" : 3
-    "tscircuit/circuit-json-to-gerber" : 3
-    "tscircuit/kicad-to-circuit-json" : 20
     "tscircuit/props" : 3
     "tscircuit/circuit-json-to-altium" : 2
     "tscircuit/signal-integrity-pipeline" : 9
@@ -87,29 +87,39 @@ pie
 | Contributor | Reviewed PRs | Rejections | Approvals | SPR |
 |-------------|--------------|------------|-----------|-----|
 | [rushabhcodes](#rushabhcodes) | 3 | 0 | 3 | 100.0% |
-| [0hmX](#0hmX) | 1 | 0 | 1 | 100.0% |
-| [mohan-bee](#mohan-bee) | 1 | 1 | 1 | 0.0% |
+| [0hmX](#0hmX) | 2 | 0 | 2 | 100.0% |
+| [mohan-bee](#mohan-bee) | 2 | 1 | 2 | 50.0% |
+| [ShiboSoftwareDev](#ShiboSoftwareDev) | 1 | 0 | 1 | 100.0% |
 
 <details>
 <summary>rushabhcodes SPR PRs (3)</summary>
 
 - [#6041](https://github.com/tscircuit/core/pull/6041) chore: bump kicad-to-circuit-json to 0.0.164
-- [#6034](https://github.com/tscircuit/core/pull/6034) fix: make schematic outline colors portable across SVG renderers
 - [#5894](https://github.com/tscircuit/core/pull/5894) fix: initialize via layer ports after board attachment
+- [#6034](https://github.com/tscircuit/core/pull/6034) fix: make schematic outline colors portable across SVG renderers
 
 </details>
 
 <details>
-<summary>0hmX SPR PRs (1)</summary>
+<summary>0hmX SPR PRs (2)</summary>
 
+- [#1094](https://github.com/tscircuit/props/pull/1094) Add nearby copper distance to transient channel simulation props
 - [#5963](https://github.com/tscircuit/cli/pull/5963) feat: print hardest connections when an autorouter run becomes long-running
 
 </details>
 
 <details>
-<summary>mohan-bee SPR PRs (1)</summary>
+<summary>mohan-bee SPR PRs (2)</summary>
 
 - [#6054](https://github.com/tscircuit/core/pull/6054) Use wire widths when checking saved route connections
+- [#6053](https://github.com/tscircuit/core/pull/6053) Reproduce saved routing rejecting overlapping wires
+
+</details>
+
+<details>
+<summary>ShiboSoftwareDev SPR PRs (1)</summary>
+
+- [#311](https://github.com/tscircuit/bus-lanes-solver/pull/311) Reserve escape via sites for pads that later requests connect
 
 </details>
 
@@ -125,40 +135,105 @@ pie
 
 | Contributor | Reviews Received | Approvals Received | Rejections Received | Approvals | Rejections Given | PRs Opened | PRs Merged | Issues Created |
 |---|---|---|---|---|---|---|---|---|
-| [0hmX](#0hmX) | 8 | 4 | 0 | 2 | 1 | 30 | 17 | 0 |
+| [0hmX](#0hmX) | 10 | 5 | 0 | 10 | 1 | 30 | 17 | 0 |
 | [287523023qq-hue](#287523023qq-hue) | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 |
 | [Abse2001](#Abse2001) | 7 | 7 | 0 | 6 | 0 | 22 | 16 | 0 |
 | [AJ0070](#AJ0070) | 0 | 0 | 0 | 0 | 0 | 16 | 0 | 0 |
-| [AnasSarkiz](#AnasSarkiz) | 5 | 5 | 0 | 2 | 0 | 10 | 7 | 0 |
+| [AnasSarkiz](#AnasSarkiz) | 5 | 5 | 0 | 2 | 0 | 11 | 7 | 0 |
 | [asad-0-11](#asad-0-11) | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 |
 | [aspiring0](#aspiring0) | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
-| [aswadi](#aswadi) | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
+| [aswadi](#aswadi) | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 |
 | [Bfat-6z](#Bfat-6z) | 0 | 0 | 0 | 0 | 0 | 7 | 0 | 0 |
-| [CraftCamp1](#CraftCamp1) | 0 | 0 | 0 | 0 | 0 | 21 | 0 | 0 |
+| [CraftCamp1](#CraftCamp1) | 0 | 0 | 0 | 0 | 0 | 60 | 0 | 0 |
+| [Darshanpawar7](#Darshanpawar7) | 2 | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
 | [DjohnHK](#DjohnHK) | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 0 |
 | [duzhen2233-collab](#duzhen2233-collab) | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
 | [frds3445](#frds3445) | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 |
-| [GokulPandi-M](#GokulPandi-M) | 2 | 1 | 0 | 0 | 0 | 3 | 1 | 0 |
+| [GokulPandi-M](#GokulPandi-M) | 3 | 1 | 0 | 0 | 0 | 3 | 1 | 0 |
+| [halthinks](#halthinks) | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 |
+| [holok1815-S-04](#holok1815-S-04) | 0 | 0 | 0 | 0 | 0 | 12 | 0 | 0 |
 | [imrishabh18](#imrishabh18) | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 0 |
 | [instinct-ai-assistant-tech](#instinct-ai-assistant-tech) | 0 | 0 | 0 | 0 | 0 | 9 | 0 | 0 |
 | [kamranali1010](#kamranali1010) | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 |
-| [mkantautas](#mkantautas) | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
-| [MoAccelerator](#MoAccelerator) | 0 | 0 | 0 | 0 | 0 | 33 | 0 | 0 |
-| [mohan-bee](#mohan-bee) | 5 | 1 | 1 | 1 | 0 | 13 | 0 | 0 |
+| [mkantautas](#mkantautas) | 1 | 1 | 0 | 0 | 0 | 2 | 0 | 0 |
+| [MoAccelerator](#MoAccelerator) | 0 | 0 | 0 | 0 | 0 | 41 | 0 | 0 |
+| [mohan-bee](#mohan-bee) | 2 | 2 | 0 | 1 | 0 | 13 | 2 | 0 |
 | [MustafaMulla29](#MustafaMulla29) | 10 | 4 | 0 | 4 | 0 | 34 | 22 | 0 |
-| [ngocsontran208-cyber](#ngocsontran208-cyber) | 0 | 0 | 0 | 0 | 0 | 13 | 0 | 0 |
+| [ngocsontran208-cyber](#ngocsontran208-cyber) | 0 | 0 | 0 | 0 | 0 | 15 | 0 | 0 |
 | [nitina-ariveguru](#nitina-ariveguru) | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
 | [ookamitai](#ookamitai) | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 0 |
-| [rushabhcodes](#rushabhcodes) | 17 | 10 | 1 | 3 | 0 | 44 | 15 | 0 |
-| [seveibar](#seveibar) | 0 | 0 | 0 | 9 | 1 | 6 | 2 | 0 |
-| [ShiboSoftwareDev](#ShiboSoftwareDev) | 3 | 3 | 0 | 8 | 0 | 44 | 8 | 0 |
+| [rushabhcodes](#rushabhcodes) | 26 | 10 | 1 | 3 | 0 | 45 | 15 | 0 |
+| [seveibar](#seveibar) | 0 | 0 | 0 | 12 | 0 | 17 | 9 | 0 |
+| [ShiboSoftwareDev](#ShiboSoftwareDev) | 16 | 12 | 0 | 8 | 0 | 63 | 16 | 0 |
 | [siribi007-del](#siribi007-del) | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 |
+| [sqa2022](#sqa2022) | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 0 |
 | [tranhoangtu-it](#tranhoangtu-it) | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 |
-| [tscircuitbot](#tscircuitbot) | 0 | 0 | 0 | 0 | 0 | 88 | 74 | 0 |
+| [tscircuitbot](#tscircuitbot) | 0 | 0 | 0 | 0 | 0 | 111 | 90 | 0 |
+| [YK-03](#YK-03) | 0 | 0 | 0 | 1 | 0 | 3 | 0 | 0 |
 | [yufulove](#yufulove) | 0 | 0 | 0 | 0 | 0 | 14 | 0 | 0 |
 | [zhitongblog](#zhitongblog) | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 |
 
 ## Changes by Repository
+
+### [tscircuit/contribution-tracker](https://github.com/tscircuit/contribution-tracker)
+
+| PR # | Impact | Rating | Contributor | Description |
+|------|--------|--------|-------------|-------------|
+| [#444](https://github.com/tscircuit/contribution-tracker/pull/444) | 🐳 Major | ⭐⭐⭐ | Abse2001 | This PR updates the sponsorship payout structure based on weekly star medians, effective September 2026. It includes changes to the calculation logic and updates relevant tests and documentation. The impact is significant as it alters how contributors are compensated based on their contributions. |
+| [#442](https://github.com/tscircuit/contribution-tracker/pull/442) | 🐙 Minor | ⭐⭐ | Abse2001 | This PR enhances the API test workflow by adding a read-only preview of sponsorship payments, allowing users to see amounts before creating invoices. It includes comprehensive tests for various scenarios, ensuring accurate reporting of sponsorship statuses and amounts. |
+
+<details>
+<summary>🐌 Tiny Contributions (3)</summary>
+
+| PR # | Impact | Contributor | Description |
+|------|--------|-------------|-------------|
+| [#441](https://github.com/tscircuit/contribution-tracker/pull/441) | 🐌 Tiny | Abse2001 | Update Open Collective sponsorship profile links to resolve account verification issues in the workflow. |
+| [#431](https://github.com/tscircuit/contribution-tracker/pull/431) | 🐌 Tiny | Abse2001 | This PR refines contribution evaluation rules and updates sponsorship amounts, ensuring accurate assessments and capping monthly sponsorships. It includes tests for recalculating sponsorships and verifying contributor scores against CSV data. |
+| [#435](https://github.com/tscircuit/contribution-tracker/pull/435) | 🐌 Tiny | rushabhcodes | This PR enhances the resilience of the GitHub API integration by implementing a retry mechanism for transient 504 errors, improving reliability in contribution overview runs. It includes comprehensive tests that validate the retry logic and error handling. |
+
+</details>
+
+### [tscircuit/cli](https://github.com/tscircuit/cli)
+
+| PR # | Impact | Rating | Contributor | Description |
+|------|--------|--------|-------------|-------------|
+| [#5920](https://github.com/tscircuit/cli/pull/5920) | 🐙 Minor | ⭐⭐ | Abse2001 | This PR introduces an offline estimation feature for CircuitHubs assembled-board prices, allowing users to obtain quotes without needing an account or internet access. It provides detailed pricing for various board configurations and quantities, enhancing user experience significantly. |
+| [#5963](https://github.com/tscircuit/cli/pull/5963) | 🐙 Minor | ⭐⭐ | 0hmX | This PR enhances autorouter diagnostics by printing the hardest connections during long-running autorouter runs, improving visibility into performance issues. It includes tests that validate the new logging behavior for both long-running and quick runs. |
+
+<details>
+<summary>🐌 Tiny Contributions (10)</summary>
+
+| PR # | Impact | Contributor | Description |
+|------|--------|-------------|-------------|
+| [#5975](https://github.com/tscircuit/cli/pull/5975) | 🐌 Tiny | Abse2001 | This PR updates the help text for the tsci quote estimate command to accurately reflect both JLCPCB and CircuitHub estimates. It includes new tests that verify the correctness of the help output and ensures that the command descriptions are clear and comprehensive. |
+| [#5972](https://github.com/tscircuit/cli/pull/5972) | 🐌 Tiny | tscircuitbot | Automated version bump with no implementation changes or new features introduced. |
+| [#5969](https://github.com/tscircuit/cli/pull/5969) | 🐌 Tiny | tscircuitbot | Automated version bump for the package without any implementation changes or new features. |
+| [#5968](https://github.com/tscircuit/cli/pull/5968) | 🐌 Tiny | tscircuitbot | Automated version bump with no implementation changes or new features introduced. |
+| [#5964](https://github.com/tscircuit/cli/pull/5964) | 🐌 Tiny | tscircuitbot | Automated version bump with no implementation changes or new features introduced. |
+| [#5957](https://github.com/tscircuit/cli/pull/5957) | 🐌 Tiny | rushabhcodes | This PR enhances the export functionality to write native Altium documents, improving the output paths and handling of various file types. It includes comprehensive tests that validate the new behavior, ensuring correct binary signatures and error handling for unsupported formats. |
+| [#5956](https://github.com/tscircuit/cli/pull/5956) | 🐌 Tiny | rushabhcodes | This PR reproduces a bug related to Altium ZIP output, providing a comprehensive test that captures the failure in the output container format. The snapshot records the actual output and its structure, demonstrating relevant coverage. The reproduction does not include a fix but sets the stage for future resolution. |
+| [#5965](https://github.com/tscircuit/cli/pull/5965) | 🐌 Tiny | 0hmX | This PR removes outdated signal-integrity tests that are no longer applicable due to changes in the core pipeline. The tests were failing due to the removal of the pcb_spice engine. No new functionality or fixes are introduced, only obsolete tests are deleted. |
+| [#5952](https://github.com/tscircuit/cli/pull/5952) | 🐌 Tiny | 0hmX | This PR updates dependencies for tscircuit and circuit-json, ensuring compatibility and fixing issues with TSX rendering and analog simulation. However, it does not introduce any new functionality or significant changes to runtime behavior. |
+| [#5947](https://github.com/tscircuit/cli/pull/5947) | 🐌 Tiny | 0hmX | This PR migrates the simulate command to the routed signal integrity pipeline, enhancing the simulation process by integrating new functionalities and improving error handling. It introduces significant changes to the runtime behavior of the simulation process. |
+
+</details>
+
+### [tscircuit/tscircuit-desktop](https://github.com/tscircuit/tscircuit-desktop)
+
+| PR # | Impact | Rating | Contributor | Description |
+|------|--------|--------|-------------|-------------|
+| [#52](https://github.com/tscircuit/tscircuit-desktop/pull/52) | 🐳 Major | ⭐⭐⭐ | AnasSarkiz | This PR introduces a new tab for PCB placement in the Desktop application, allowing users to edit placements without losing their progress when switching tabs. It includes tests that verify the functionality of the new tab and its interactions with the PCB and 3D views. |
+| [#43](https://github.com/tscircuit/tscircuit-desktop/pull/43) | 🐳 Major | ⭐⭐⭐ | imrishabh18 | This PR adds a Placement tab to the circuit preview, enhancing user interaction with PCB designs. It integrates the placement editor, allowing users to edit and preserve changes across tabs. The implementation includes relevant tests for the new functionality, ensuring that the addition does not break existing features. |
+| [#50](https://github.com/tscircuit/tscircuit-desktop/pull/50) | 🐙 Minor | ⭐⭐ | Abse2001 | This PR introduces a per-file build timeline feature in the PCB viewer, enhancing user interaction with build data. It includes new components for displaying timelines and integrates with existing build processes, allowing users to scrub through build history. The implementation is supported by relevant tests for functionality. |
+
+<details>
+<summary>🐌 Tiny Contributions (1)</summary>
+
+| PR # | Impact | Contributor | Description |
+|------|--------|-------------|-------------|
+| [#47](https://github.com/tscircuit/tscircuit-desktop/pull/47) | 🐌 Tiny | AnasSarkiz | This PR integrates the official Placement editor package into the tscircuit desktop application, enhancing its functionality by loading the editor on demand and removing outdated setup processes. It includes 28 script tests and passes a production build, demonstrating successful integration. |
+
+</details>
 
 ### [tscircuit/tscircuit](https://github.com/tscircuit/tscircuit)
 
@@ -168,6 +243,7 @@ pie
 
 | PR # | Impact | Contributor | Description |
 |------|--------|-------------|-------------|
+| [#6679](https://github.com/tscircuit/tscircuit/pull/6679) | 🐌 Tiny | Abse2001 | This PR updates the circuit-to-svg dependency to version 0.0.475, which includes enhancements for rendering solder paste under rounded pads. However, it does not introduce any new functionality or changes to the core implementation of the project itself. |
 | [#6680](https://github.com/tscircuit/tscircuit/pull/6680) | 🐌 Tiny | tscircuitbot | Automated version bump in package.json. |
 | [#6677](https://github.com/tscircuit/tscircuit/pull/6677) | 🐌 Tiny | tscircuitbot | Automated package update with no new implementation or runtime changes. |
 | [#6676](https://github.com/tscircuit/tscircuit/pull/6676) | 🐌 Tiny | tscircuitbot | Automated version bump in package.json. |
@@ -182,7 +258,82 @@ pie
 | [#6666](https://github.com/tscircuit/tscircuit/pull/6666) | 🐌 Tiny | tscircuitbot | Automated package update with no new implementation or runtime changes. |
 | [#6665](https://github.com/tscircuit/tscircuit/pull/6665) | 🐌 Tiny | tscircuitbot | Automated version bump in package.json. |
 | [#6664](https://github.com/tscircuit/tscircuit/pull/6664) | 🐌 Tiny | tscircuitbot | Automated package update with no new implementation or runtime changes. |
-| [#6679](https://github.com/tscircuit/tscircuit/pull/6679) | 🐌 Tiny | Abse2001 | This PR updates the circuit-to-svg dependency to version 0.0.475, which includes enhancements for rendering solder paste under rounded pads. However, it does not introduce any new functionality or changes to the core implementation of the project itself. |
+
+</details>
+
+### [tscircuit/circuit-to-svg](https://github.com/tscircuit/circuit-to-svg)
+
+
+<details>
+<summary>🐌 Tiny Contributions (3)</summary>
+
+| PR # | Impact | Contributor | Description |
+|------|--------|-------------|-------------|
+| [#1015](https://github.com/tscircuit/circuit-to-svg/pull/1015) | 🐌 Tiny | Abse2001 | This PR updates the circuit-json dependency to version 0.0.565, which includes previous changes but does not introduce any new functionality or code changes in the repository. The typecheck passes, and PCB tests remain unchanged, indicating no impact on runtime behavior. |
+| [#1013](https://github.com/tscircuit/circuit-to-svg/pull/1013) | 🐌 Tiny | rushabhcodes | This PR enhances the rendering of rectangular solder paste apertures by incorporating a corner_radius feature, allowing for rounded corners in SVG outputs. It converts previously failing tests into passing ones, ensuring robust regression coverage for the new functionality. |
+| [#1012](https://github.com/tscircuit/circuit-to-svg/pull/1012) | 🐌 Tiny | rushabhcodes | This PR reproduces a bug where rectangular solder paste apertures ignore the optional corner radius. It adds comprehensive tests with SVG snapshots to demonstrate the issue, but does not include a fix. The reproduction is thorough, with 12 failing tests indicating the missing functionality. |
+
+</details>
+
+### [tscircuit/circuit-json-to-gerber](https://github.com/tscircuit/circuit-json-to-gerber)
+
+
+<details>
+<summary>🐌 Tiny Contributions (3)</summary>
+
+| PR # | Impact | Contributor | Description |
+|------|--------|-------------|-------------|
+| [#300](https://github.com/tscircuit/circuit-json-to-gerber/pull/300) | 🐌 Tiny | Abse2001 | This PR enhances the solder paste export functionality by introducing rounded rectangle apertures, improving the accuracy of the Gerber output. The implementation is backed by updated snapshots that reflect the changes in the visual representation of the solder paste. |
+| [#299](https://github.com/tscircuit/circuit-json-to-gerber/pull/299) | 🐌 Tiny | Abse2001 | This PR reproduces a bug where rounded rect solder paste exports sharp stencil openings. It includes comprehensive tests that demonstrate the issue with relevant assertions and snapshots, ensuring that the behavior is correctly validated. The snapshots confirm the expected rounded openings in the Gerber output, addressing a known issue in the core repository. |
+| [#298](https://github.com/tscircuit/circuit-json-to-gerber/pull/298) | 🐌 Tiny | Abse2001 | This PR updates the circuit-json dependency to a newer version, which adds functionality for handling corner_radius in solder paste. However, there are no code changes or new implementations in this repository. The update does not provide any runtime benefits or fixes, and is purely a dependency bump. |
+
+</details>
+
+### [tscircuit/kicad-to-circuit-json](https://github.com/tscircuit/kicad-to-circuit-json)
+
+| PR # | Impact | Rating | Contributor | Description |
+|------|--------|--------|-------------|-------------|
+| [#384](https://github.com/tscircuit/kicad-to-circuit-json/pull/384) | 🐙 Minor | ⭐⭐ | MustafaMulla29 | This PR fixes the rendering of KiCad pin graphic styles during schematic import, ensuring that pins are drawn with the correct marks (e.g., inverted bubbles, clock triangles). |
+
+<details>
+<summary>🐌 Tiny Contributions (19)</summary>
+
+| PR # | Impact | Contributor | Description |
+|------|--------|-------------|-------------|
+| [#360](https://github.com/tscircuit/kicad-to-circuit-json/pull/360) | 🐌 Tiny | Abse2001 | This PR only updates the circuit-json dependency to version 0.0.565 without any code changes or runtime impact. The typecheck is clean, and the test suite fails the same tests as before, indicating no new functionality or fixes were introduced. |
+| [#388](https://github.com/tscircuit/kicad-to-circuit-json/pull/388) | 🐌 Tiny | rushabhcodes | This PR reproduces a bug where KiCad roundrect solder paste loses its corner radius, providing a comprehensive test that asserts the expected behavior. The test includes a labeled SVG snapshot and demonstrates the existing failure without requiring a fix. The relevant assertions include a failing test and a snapshot for visual verification. |
+| [#389](https://github.com/tscircuit/kicad-to-circuit-json/pull/389) | 🐌 Tiny | rushabhcodes | This PR fixes the handling of KiCad roundrect paste apertures, ensuring they retain their corner radius during conversion. It includes relevant tests that validate the changes, including a visual snapshot update and checks for specific aperture shapes. |
+| [#378](https://github.com/tscircuit/kicad-to-circuit-json/pull/378) | 🐌 Tiny | MustafaMulla29 | This PR fixes how KiCad sheet fields are written and colored to match KiCads output, enhancing the accuracy of the import process. It includes new utility functions and tests to ensure the correct rendering of sheet properties. |
+| [#369](https://github.com/tscircuit/kicad-to-circuit-json/pull/369) | 🐌 Tiny | MustafaMulla29 | This PR reproduces a bug where visible KiCad symbol fields are missing from the schematic import. It adds a test that demonstrates the issue without providing a fix. The test includes assertions to check for the presence of specific fields and their colors, but no implementation changes are made in this PR. |
+| [#391](https://github.com/tscircuit/kicad-to-circuit-json/pull/391) | 🐌 Tiny | MustafaMulla29 | This PR redraws the repro18 snapshot to include the pin graphic style marks, specifically adding a bubble to the inverted enable pin as per KiCads representation. The change is visual and does not alter runtime behavior or introduce new functionality. |
+| [#380](https://github.com/tscircuit/kicad-to-circuit-json/pull/380) | 🐌 Tiny | MustafaMulla29 | This PR fixes the symbol drawing issue in KiCad by allowing the converter to look up symbols by their nickname (lib_name) first, improving the accuracy of symbol representation in the import process. It updates the relevant test to reflect this change. |
+| [#376](https://github.com/tscircuit/kicad-to-circuit-json/pull/376) | 🐌 Tiny | MustafaMulla29 | This PR fixes the import of centered KiCad text by correcting the anchor name from center_center to center, ensuring proper alignment in Circuit JSON. It introduces a new utility function for anchor determination and updates tests to reflect these changes, enhancing the accuracy of text rendering in schematic imports. |
+| [#374](https://github.com/tscircuit/kicad-to-circuit-json/pull/374) | 🐌 Tiny | MustafaMulla29 | This PR enhances the import functionality by ensuring that all visible KiCad symbol fields are drawn correctly, matching KiCads rendering. It introduces a new utility for determining text color based on visibility and user-defined settings, improving the accuracy of symbol representation in the import process. |
+| [#371](https://github.com/tscircuit/kicad-to-circuit-json/pull/371) | 🐌 Tiny | MustafaMulla29 | This PR reproduces a bug where KiCad symbols with a lib_name are incorrectly rendered as boxes or not at all during import. It adds a test that captures this issue with a side-by-side snapshot of the expected vs actual rendering, demonstrating the failure without providing a fix. |
+| [#368](https://github.com/tscircuit/kicad-to-circuit-json/pull/368) | 🐌 Tiny | MustafaMulla29 | This PR reproduces a bug where a centered KiCad note is incorrectly imported due to an unsupported anchor name in Circuit JSON. It includes a snapshot test comparing the KiCad drawing with the import, demonstrating the issue clearly. |
+| [#370](https://github.com/tscircuit/kicad-to-circuit-json/pull/370) | 🐌 Tiny | MustafaMulla29 | This PR reproduces a bug where KiCad sheet file names are imported without the File:  prefix. It includes a comprehensive test that compares the imported fields against KiCads output, demonstrating the differences in text and color. The test uses toMatchSvgSnapshot for visual verification, but the implementation fix is not included in this PR. |
+| [#373](https://github.com/tscircuit/kicad-to-circuit-json/pull/373) | 🐌 Tiny | MustafaMulla29 | This PR reproduces a bug where KiCad pin graphic styles are drawn incorrectly as plain lines instead of their respective styles. It includes a comprehensive test that compares the imported schematic with KiCads output, demonstrating the issue clearly. The test uses toMatchSvgSnapshot and test.failing to highlight the discrepancies, ensuring relevant regression coverage. |
+| [#356](https://github.com/tscircuit/kicad-to-circuit-json/pull/356) | 🐌 Tiny | MustafaMulla29 | This PR adds functionality to import silkscreen rectangles and polygons from KiCad into Circuit JSON, enhancing the representation of boards like the Arduino Uno. It includes tests that verify the correct number of shapes are imported and displayed, demonstrating a significant improvement in the import process. |
+| [#354](https://github.com/tscircuit/kicad-to-circuit-json/pull/354) | 🐌 Tiny | MustafaMulla29 | This PR fixes the font size of imported KiCad schematic text to match the size drawn by KiCad, improving text visibility and consistency. It includes tests that confirm the correct font size is applied, ensuring that all schematic texts are rendered accurately. |
+| [#350](https://github.com/tscircuit/kicad-to-circuit-json/pull/350) | 🐌 Tiny | MustafaMulla29 | This PR reproduces a bug where KiCad schematic text is imported smaller than intended. It includes a snapshot test comparing the imported text sizes against KiCads rendering, demonstrating the issue. The test fails on 11 of 12 texts, indicating a significant discrepancy in font sizes. The snapshot provides visual evidence of the problem. |
+| [#349](https://github.com/tscircuit/kicad-to-circuit-json/pull/349) | 🐌 Tiny | MustafaMulla29 | This PR reproduces a bug where KiCad board silkscreen rectangles and polygons are not imported. It includes a comprehensive test that compares the imported shapes against the expected shapes from KiCad, demonstrating the existing failure. The test uses test.failing to keep the PR green, indicating the issue is known but not yet fixed. |
+| [#352](https://github.com/tscircuit/kicad-to-circuit-json/pull/352) | 🐌 Tiny | MustafaMulla29 | This PR fixes the import of multi-unit symbols in KiCad by ensuring that the unit letter is correctly displayed behind the reference on sub-sheets, aligning the output with KiCads behavior. It includes tests that validate this functionality. |
+| [#351](https://github.com/tscircuit/kicad-to-circuit-json/pull/351) | 🐌 Tiny | MustafaMulla29 | This PR reproduces a bug where multi-unit symbols in KiCad are not correctly referenced on sub-sheets. It includes a snapshot test comparing the output of the import against KiCads rendering, demonstrating the issue. The test fails without the fix, indicating a relevant regression case. |
+
+</details>
+
+### [tscircuit/circuit-to-canvas](https://github.com/tscircuit/circuit-to-canvas)
+
+
+<details>
+<summary>🐌 Tiny Contributions (4)</summary>
+
+| PR # | Impact | Contributor | Description |
+|------|--------|-------------|-------------|
+| [#383](https://github.com/tscircuit/circuit-to-canvas/pull/383) | 🐌 Tiny | Abse2001 | This PR reproduces a bug where the solder paste ignores the corner radius when drawn on the canvas. The test includes a focused assertion using toMatchPngSnapshot, demonstrating the issue with a visual snapshot of the output. The snapshot shows sharp paste instead of rounded, confirming the reproduction of the bug. |
+| [#382](https://github.com/tscircuit/circuit-to-canvas/pull/382) | 🐌 Tiny | Abse2001 | This PR updates the circuit-json dependency to version 0.0.565, which introduces a new feature for solder paste rendering. However, there are no code changes or new implementations in this repository. The update does not provide any runtime benefits or fixes. |
+| [#384](https://github.com/tscircuit/circuit-to-canvas/pull/384) | 🐌 Tiny | Abse2001 | This PR enhances the rendering of solder paste by incorporating a corner_radius parameter, allowing for rounded paste shapes that align with rounded pads. This change improves visual fidelity in PCB designs. |
+| [#385](https://github.com/tscircuit/circuit-to-canvas/pull/385) | 🐌 Tiny | tscircuitbot | Automated version bump with no implementation changes or new features introduced. |
 
 </details>
 
@@ -218,9 +369,9 @@ pie
 
 | PR # | Impact | Contributor | Description |
 |------|--------|-------------|-------------|
+| [#6181](https://github.com/tscircuit/tscircuit.com/pull/6181) | 🐌 Tiny | tscircuitbot | Automated package update with no new implementation or runtime changes. |
 | [#6183](https://github.com/tscircuit/tscircuit.com/pull/6183) | 🐌 Tiny | tscircuitbot | Automated package update for tscircuitrunframe. |
 | [#6182](https://github.com/tscircuit/tscircuit.com/pull/6182) | 🐌 Tiny | tscircuitbot | Automated package update for tscircuitrunframe version 0.0.3369. |
-| [#6181](https://github.com/tscircuit/tscircuit.com/pull/6181) | 🐌 Tiny | tscircuitbot | Automated package update with no new implementation or runtime changes. |
 | [#6178](https://github.com/tscircuit/tscircuit.com/pull/6178) | 🐌 Tiny | tscircuitbot | Automated package update for tscircuitrunframe version 0.0.3368. |
 | [#6177](https://github.com/tscircuit/tscircuit.com/pull/6177) | 🐌 Tiny | tscircuitbot | Automated package update with no new implementation or runtime changes. |
 | [#6170](https://github.com/tscircuit/tscircuit.com/pull/6170) | 🐌 Tiny | tscircuitbot | Automated package update for tscircuitrunframe version 0.0.3365. |
@@ -287,31 +438,6 @@ pie
 
 </details>
 
-### [tscircuit/cli](https://github.com/tscircuit/cli)
-
-| PR # | Impact | Rating | Contributor | Description |
-|------|--------|--------|-------------|-------------|
-| [#5920](https://github.com/tscircuit/cli/pull/5920) | 🐙 Minor | ⭐⭐ | Abse2001 | This PR introduces an offline estimation feature for CircuitHubs assembled-board prices, allowing users to obtain quotes without needing an account or internet access. It provides detailed pricing for various board configurations and quantities, enhancing user experience significantly. |
-| [#5963](https://github.com/tscircuit/cli/pull/5963) | 🐙 Minor | ⭐⭐ | 0hmX | This PR enhances autorouter diagnostics by printing the hardest connections during long-running autorouter runs, improving visibility into performance issues. It includes tests that validate the new logging behavior for both long-running and quick runs. |
-
-<details>
-<summary>🐌 Tiny Contributions (10)</summary>
-
-| PR # | Impact | Contributor | Description |
-|------|--------|-------------|-------------|
-| [#5972](https://github.com/tscircuit/cli/pull/5972) | 🐌 Tiny | tscircuitbot | Automated version bump with no implementation changes or new features introduced. |
-| [#5969](https://github.com/tscircuit/cli/pull/5969) | 🐌 Tiny | tscircuitbot | Automated version bump for the package without any implementation changes or new features. |
-| [#5968](https://github.com/tscircuit/cli/pull/5968) | 🐌 Tiny | tscircuitbot | Automated version bump with no implementation changes or new features introduced. |
-| [#5964](https://github.com/tscircuit/cli/pull/5964) | 🐌 Tiny | tscircuitbot | Automated version bump with no implementation changes or new features introduced. |
-| [#5975](https://github.com/tscircuit/cli/pull/5975) | 🐌 Tiny | Abse2001 | This PR updates the help text for the tsci quote estimate command to accurately reflect both JLCPCB and CircuitHub estimates. It includes new tests that verify the correctness of the help output and ensures that the command descriptions are clear and comprehensive. |
-| [#5957](https://github.com/tscircuit/cli/pull/5957) | 🐌 Tiny | rushabhcodes | This PR enhances the export functionality to write native Altium documents, improving the output paths and handling of various file types. It includes comprehensive tests that validate the new behavior, ensuring correct binary signatures and error handling for unsupported formats. |
-| [#5956](https://github.com/tscircuit/cli/pull/5956) | 🐌 Tiny | rushabhcodes | This PR reproduces a bug related to Altium ZIP output, providing a comprehensive test that captures the failure in the output container format. The snapshot records the actual output and its structure, demonstrating relevant coverage. The reproduction does not include a fix but sets the stage for future resolution. |
-| [#5965](https://github.com/tscircuit/cli/pull/5965) | 🐌 Tiny | 0hmX | This PR removes outdated signal-integrity tests that are no longer applicable due to changes in the core pipeline. The tests were failing due to the removal of the pcb_spice engine. No new functionality or fixes are introduced, only obsolete tests are deleted. |
-| [#5952](https://github.com/tscircuit/cli/pull/5952) | 🐌 Tiny | 0hmX | This PR updates dependencies for tscircuit and circuit-json, ensuring compatibility and fixing issues with TSX rendering and analog simulation. However, it does not introduce any new functionality or significant changes to runtime behavior. |
-| [#5947](https://github.com/tscircuit/cli/pull/5947) | 🐌 Tiny | 0hmX | This PR migrates the simulate command to the routed signal integrity pipeline, enhancing the simulation process by integrating new functionalities and improving error handling. It introduces significant changes to the runtime behavior of the simulation process. |
-
-</details>
-
 ### [tscircuit/svg.tscircuit.com](https://github.com/tscircuit/svg.tscircuit.com)
 
 
@@ -371,21 +497,6 @@ pie
 
 </details>
 
-### [tscircuit/circuit-to-canvas](https://github.com/tscircuit/circuit-to-canvas)
-
-
-<details>
-<summary>🐌 Tiny Contributions (4)</summary>
-
-| PR # | Impact | Contributor | Description |
-|------|--------|-------------|-------------|
-| [#385](https://github.com/tscircuit/circuit-to-canvas/pull/385) | 🐌 Tiny | tscircuitbot | Automated version bump with no implementation changes or new features introduced. |
-| [#383](https://github.com/tscircuit/circuit-to-canvas/pull/383) | 🐌 Tiny | Abse2001 | This PR reproduces a bug where the solder paste ignores the corner radius when drawn on the canvas. The test includes a focused assertion using toMatchPngSnapshot, demonstrating the issue with a visual snapshot of the output. The snapshot shows sharp paste instead of rounded, confirming the reproduction of the bug. |
-| [#382](https://github.com/tscircuit/circuit-to-canvas/pull/382) | 🐌 Tiny | Abse2001 | This PR updates the circuit-json dependency to version 0.0.565, which introduces a new feature for solder paste rendering. However, there are no code changes or new implementations in this repository. The update does not provide any runtime benefits or fixes. |
-| [#384](https://github.com/tscircuit/circuit-to-canvas/pull/384) | 🐌 Tiny | Abse2001 | This PR enhances the rendering of solder paste by incorporating a corner_radius parameter, allowing for rounded paste shapes that align with rounded pads. This change improves visual fidelity in PCB designs. |
-
-</details>
-
 ### [tscircuit/dogbone-solver](https://github.com/tscircuit/dogbone-solver)
 
 
@@ -397,102 +508,6 @@ pie
 | [#33](https://github.com/tscircuit/dogbone-solver/pull/33) | 🐌 Tiny | tscircuitbot | Automated version bump for the package without any implementation changes or new features. |
 | [#31](https://github.com/tscircuit/dogbone-solver/pull/31) | 🐌 Tiny | ShiboSoftwareDev | This PR introduces a new feature allowing pads without a legal via site to remain unassigned, enhancing the routing process. It includes tests that validate the new behavior, demonstrating relevant coverage through assertions on the output and unassigned connection names. |
 | [#30](https://github.com/tscircuit/dogbone-solver/pull/30) | 🐌 Tiny | ShiboSoftwareDev | This PR reproduces a bug where a single pad without a via site prevents the solver from generating dogbones for any pads. It includes a focused test that asserts the expected failure behavior and captures the relevant SVG snapshot. |
-
-</details>
-
-### [tscircuit/contribution-tracker](https://github.com/tscircuit/contribution-tracker)
-
-| PR # | Impact | Rating | Contributor | Description |
-|------|--------|--------|-------------|-------------|
-| [#444](https://github.com/tscircuit/contribution-tracker/pull/444) | 🐳 Major | ⭐⭐⭐ | Abse2001 | This PR updates the sponsorship payout structure based on weekly star medians, effective September 2026. It includes changes to the calculation logic and updates relevant tests and documentation. The impact is significant as it alters how contributors are compensated based on their contributions. |
-| [#442](https://github.com/tscircuit/contribution-tracker/pull/442) | 🐙 Minor | ⭐⭐ | Abse2001 | This PR enhances the API test workflow by adding a read-only preview of sponsorship payments, allowing users to see amounts before creating invoices. It includes comprehensive tests for various scenarios, ensuring accurate reporting of sponsorship statuses and amounts. |
-
-<details>
-<summary>🐌 Tiny Contributions (3)</summary>
-
-| PR # | Impact | Contributor | Description |
-|------|--------|-------------|-------------|
-| [#441](https://github.com/tscircuit/contribution-tracker/pull/441) | 🐌 Tiny | Abse2001 | Update Open Collective sponsorship profile links to resolve account verification issues in the workflow. |
-| [#431](https://github.com/tscircuit/contribution-tracker/pull/431) | 🐌 Tiny | Abse2001 | This PR refines contribution evaluation rules and updates sponsorship amounts, ensuring accurate assessments and capping monthly sponsorships. It includes tests for recalculating sponsorships and verifying contributor scores against CSV data. |
-| [#435](https://github.com/tscircuit/contribution-tracker/pull/435) | 🐌 Tiny | rushabhcodes | This PR enhances the resilience of the GitHub API integration by implementing a retry mechanism for transient 504 errors, improving reliability in contribution overview runs. It includes comprehensive tests that validate the retry logic and error handling. |
-
-</details>
-
-### [tscircuit/tscircuit-desktop](https://github.com/tscircuit/tscircuit-desktop)
-
-| PR # | Impact | Rating | Contributor | Description |
-|------|--------|--------|-------------|-------------|
-| [#52](https://github.com/tscircuit/tscircuit-desktop/pull/52) | 🐳 Major | ⭐⭐⭐ | AnasSarkiz | This PR introduces a new tab for PCB placement in the Desktop application, allowing users to edit placements without losing their progress when switching tabs. It includes tests that verify the functionality of the new tab and its interactions with the PCB and 3D views. |
-| [#43](https://github.com/tscircuit/tscircuit-desktop/pull/43) | 🐳 Major | ⭐⭐⭐ | imrishabh18 | This PR adds a Placement tab to the circuit preview, enhancing user interaction with PCB designs. It integrates the placement editor, allowing users to edit and preserve changes across tabs. The implementation includes relevant tests for the new functionality, ensuring that the addition does not break existing features. |
-| [#50](https://github.com/tscircuit/tscircuit-desktop/pull/50) | 🐙 Minor | ⭐⭐ | Abse2001 | This PR introduces a per-file build timeline feature in the PCB viewer, enhancing user interaction with build data. It includes new components for displaying timelines and integrates with existing build processes, allowing users to scrub through build history. The implementation is supported by relevant tests for functionality. |
-
-<details>
-<summary>🐌 Tiny Contributions (1)</summary>
-
-| PR # | Impact | Contributor | Description |
-|------|--------|-------------|-------------|
-| [#47](https://github.com/tscircuit/tscircuit-desktop/pull/47) | 🐌 Tiny | AnasSarkiz | This PR integrates the official Placement editor package into the tscircuit desktop application, enhancing its functionality by loading the editor on demand and removing outdated setup processes. It includes 28 script tests and passes a production build, demonstrating successful integration. |
-
-</details>
-
-### [tscircuit/circuit-to-svg](https://github.com/tscircuit/circuit-to-svg)
-
-
-<details>
-<summary>🐌 Tiny Contributions (3)</summary>
-
-| PR # | Impact | Contributor | Description |
-|------|--------|-------------|-------------|
-| [#1015](https://github.com/tscircuit/circuit-to-svg/pull/1015) | 🐌 Tiny | Abse2001 | This PR updates the circuit-json dependency to version 0.0.565, which includes previous changes but does not introduce any new functionality or code changes in the repository. The typecheck passes, and PCB tests remain unchanged, indicating no impact on runtime behavior. |
-| [#1013](https://github.com/tscircuit/circuit-to-svg/pull/1013) | 🐌 Tiny | rushabhcodes | This PR enhances the rendering of rectangular solder paste apertures by incorporating a corner_radius feature, allowing for rounded corners in SVG outputs. It converts previously failing tests into passing ones, ensuring robust regression coverage for the new functionality. |
-| [#1012](https://github.com/tscircuit/circuit-to-svg/pull/1012) | 🐌 Tiny | rushabhcodes | This PR reproduces a bug where rectangular solder paste apertures ignore the optional corner radius. It adds comprehensive tests with SVG snapshots to demonstrate the issue, but does not include a fix. The reproduction is thorough, with 12 failing tests indicating the missing functionality. |
-
-</details>
-
-### [tscircuit/circuit-json-to-gerber](https://github.com/tscircuit/circuit-json-to-gerber)
-
-
-<details>
-<summary>🐌 Tiny Contributions (3)</summary>
-
-| PR # | Impact | Contributor | Description |
-|------|--------|-------------|-------------|
-| [#300](https://github.com/tscircuit/circuit-json-to-gerber/pull/300) | 🐌 Tiny | Abse2001 | This PR enhances the solder paste export functionality by introducing rounded rectangle apertures, improving the accuracy of the Gerber output. The implementation is backed by updated snapshots that reflect the changes in the visual representation of the solder paste. |
-| [#299](https://github.com/tscircuit/circuit-json-to-gerber/pull/299) | 🐌 Tiny | Abse2001 | This PR reproduces a bug where rounded rect solder paste exports sharp stencil openings. It includes comprehensive tests that demonstrate the issue with relevant assertions and snapshots, ensuring that the behavior is correctly validated. The snapshots confirm the expected rounded openings in the Gerber output, addressing a known issue in the core repository. |
-| [#298](https://github.com/tscircuit/circuit-json-to-gerber/pull/298) | 🐌 Tiny | Abse2001 | This PR updates the circuit-json dependency to a newer version, which adds functionality for handling corner_radius in solder paste. However, there are no code changes or new implementations in this repository. The update does not provide any runtime benefits or fixes, and is purely a dependency bump. |
-
-</details>
-
-### [tscircuit/kicad-to-circuit-json](https://github.com/tscircuit/kicad-to-circuit-json)
-
-| PR # | Impact | Rating | Contributor | Description |
-|------|--------|--------|-------------|-------------|
-| [#384](https://github.com/tscircuit/kicad-to-circuit-json/pull/384) | 🐙 Minor | ⭐⭐ | MustafaMulla29 | This PR fixes the rendering of KiCad pin graphic styles during schematic import, ensuring that pins are drawn with the correct marks (e.g., inverted bubbles, clock triangles). |
-
-<details>
-<summary>🐌 Tiny Contributions (19)</summary>
-
-| PR # | Impact | Contributor | Description |
-|------|--------|-------------|-------------|
-| [#360](https://github.com/tscircuit/kicad-to-circuit-json/pull/360) | 🐌 Tiny | Abse2001 | This PR only updates the circuit-json dependency to version 0.0.565 without any code changes or runtime impact. The typecheck is clean, and the test suite fails the same tests as before, indicating no new functionality or fixes were introduced. |
-| [#389](https://github.com/tscircuit/kicad-to-circuit-json/pull/389) | 🐌 Tiny | rushabhcodes | This PR fixes the handling of KiCad roundrect paste apertures, ensuring they retain their corner radius during conversion. It includes relevant tests that validate the changes, including a visual snapshot update and checks for specific aperture shapes. |
-| [#388](https://github.com/tscircuit/kicad-to-circuit-json/pull/388) | 🐌 Tiny | rushabhcodes | This PR reproduces a bug where KiCad roundrect solder paste loses its corner radius, providing a comprehensive test that asserts the expected behavior. The test includes a labeled SVG snapshot and demonstrates the existing failure without requiring a fix. The relevant assertions include a failing test and a snapshot for visual verification. |
-| [#378](https://github.com/tscircuit/kicad-to-circuit-json/pull/378) | 🐌 Tiny | MustafaMulla29 | This PR fixes how KiCad sheet fields are written and colored to match KiCads output, enhancing the accuracy of the import process. It includes new utility functions and tests to ensure the correct rendering of sheet properties. |
-| [#370](https://github.com/tscircuit/kicad-to-circuit-json/pull/370) | 🐌 Tiny | MustafaMulla29 | This PR reproduces a bug where KiCad sheet file names are imported without the File:  prefix. It includes a comprehensive test that compares the imported fields against KiCads output, demonstrating the differences in text and color. The test uses toMatchSvgSnapshot for visual verification, but the implementation fix is not included in this PR. |
-| [#391](https://github.com/tscircuit/kicad-to-circuit-json/pull/391) | 🐌 Tiny | MustafaMulla29 | This PR redraws the repro18 snapshot to include the pin graphic style marks, specifically adding a bubble to the inverted enable pin as per KiCads representation. The change is visual and does not alter runtime behavior or introduce new functionality. |
-| [#374](https://github.com/tscircuit/kicad-to-circuit-json/pull/374) | 🐌 Tiny | MustafaMulla29 | This PR enhances the import functionality by ensuring that all visible KiCad symbol fields are drawn correctly, matching KiCads rendering. It introduces a new utility for determining text color based on visibility and user-defined settings, improving the accuracy of symbol representation in the import process. |
-| [#369](https://github.com/tscircuit/kicad-to-circuit-json/pull/369) | 🐌 Tiny | MustafaMulla29 | This PR reproduces a bug where visible KiCad symbol fields are missing from the schematic import. It adds a test that demonstrates the issue without providing a fix. The test includes assertions to check for the presence of specific fields and their colors, but no implementation changes are made in this PR. |
-| [#376](https://github.com/tscircuit/kicad-to-circuit-json/pull/376) | 🐌 Tiny | MustafaMulla29 | This PR fixes the import of centered KiCad text by correcting the anchor name from center_center to center, ensuring proper alignment in Circuit JSON. It introduces a new utility function for anchor determination and updates tests to reflect these changes, enhancing the accuracy of text rendering in schematic imports. |
-| [#368](https://github.com/tscircuit/kicad-to-circuit-json/pull/368) | 🐌 Tiny | MustafaMulla29 | This PR reproduces a bug where a centered KiCad note is incorrectly imported due to an unsupported anchor name in Circuit JSON. It includes a snapshot test comparing the KiCad drawing with the import, demonstrating the issue clearly. |
-| [#373](https://github.com/tscircuit/kicad-to-circuit-json/pull/373) | 🐌 Tiny | MustafaMulla29 | This PR reproduces a bug where KiCad pin graphic styles are drawn incorrectly as plain lines instead of their respective styles. It includes a comprehensive test that compares the imported schematic with KiCads output, demonstrating the issue clearly. The test uses toMatchSvgSnapshot and test.failing to highlight the discrepancies, ensuring relevant regression coverage. |
-| [#380](https://github.com/tscircuit/kicad-to-circuit-json/pull/380) | 🐌 Tiny | MustafaMulla29 | This PR fixes the symbol drawing issue in KiCad by allowing the converter to look up symbols by their nickname (lib_name) first, improving the accuracy of symbol representation in the import process. It updates the relevant test to reflect this change. |
-| [#371](https://github.com/tscircuit/kicad-to-circuit-json/pull/371) | 🐌 Tiny | MustafaMulla29 | This PR reproduces a bug where KiCad symbols with a lib_name are incorrectly rendered as boxes or not at all during import. It adds a test that captures this issue with a side-by-side snapshot of the expected vs actual rendering, demonstrating the failure without providing a fix. |
-| [#356](https://github.com/tscircuit/kicad-to-circuit-json/pull/356) | 🐌 Tiny | MustafaMulla29 | This PR adds functionality to import silkscreen rectangles and polygons from KiCad into Circuit JSON, enhancing the representation of boards like the Arduino Uno. It includes tests that verify the correct number of shapes are imported and displayed, demonstrating a significant improvement in the import process. |
-| [#354](https://github.com/tscircuit/kicad-to-circuit-json/pull/354) | 🐌 Tiny | MustafaMulla29 | This PR fixes the font size of imported KiCad schematic text to match the size drawn by KiCad, improving text visibility and consistency. It includes tests that confirm the correct font size is applied, ensuring that all schematic texts are rendered accurately. |
-| [#350](https://github.com/tscircuit/kicad-to-circuit-json/pull/350) | 🐌 Tiny | MustafaMulla29 | This PR reproduces a bug where KiCad schematic text is imported smaller than intended. It includes a snapshot test comparing the imported text sizes against KiCads rendering, demonstrating the issue. The test fails on 11 of 12 texts, indicating a significant discrepancy in font sizes. The snapshot provides visual evidence of the problem. |
-| [#349](https://github.com/tscircuit/kicad-to-circuit-json/pull/349) | 🐌 Tiny | MustafaMulla29 | This PR reproduces a bug where KiCad board silkscreen rectangles and polygons are not imported. It includes a comprehensive test that compares the imported shapes against the expected shapes from KiCad, demonstrating the existing failure. The test uses test.failing to keep the PR green, indicating the issue is known but not yet fixed. |
-| [#352](https://github.com/tscircuit/kicad-to-circuit-json/pull/352) | 🐌 Tiny | MustafaMulla29 | This PR fixes the import of multi-unit symbols in KiCad by ensuring that the unit letter is correctly displayed behind the reference on sub-sheets, aligning the output with KiCads behavior. It includes tests that validate this functionality. |
-| [#351](https://github.com/tscircuit/kicad-to-circuit-json/pull/351) | 🐌 Tiny | MustafaMulla29 | This PR reproduces a bug where multi-unit symbols in KiCad are not correctly referenced on sub-sheets. It includes a snapshot test comparing the output of the import against KiCads rendering, demonstrating the issue. The test fails without the fix, indicating a relevant regression case. |
 
 </details>
 
@@ -518,8 +533,8 @@ pie
 
 | PR # | Impact | Contributor | Description |
 |------|--------|-------------|-------------|
-| [#237](https://github.com/tscircuit/circuit-json-to-altium/pull/237) | 🐌 Tiny | rushabhcodes | This PR fixes the export of standalone imported PCB annotations for the TI PMP22712 board, addressing a critical issue where reserved owner IDs were treated as missing components. It includes implementation changes and updates to expected snapshots, ensuring proper handling of annotations without creating dummy components. |
 | [#236](https://github.com/tscircuit/circuit-json-to-altium/pull/236) | 🐌 Tiny | rushabhcodes | This PR reproduces a failure in exporting PCB annotations for the TI PMP22712 board due to a missing component reference. It introduces comprehensive tests that assert the expected behavior and captures the failure in a snapshot. The production code remains unchanged, and the regression tests verify the existing functionality without introducing new implementation. |
+| [#237](https://github.com/tscircuit/circuit-json-to-altium/pull/237) | 🐌 Tiny | rushabhcodes | This PR fixes the export of standalone imported PCB annotations for the TI PMP22712 board, addressing a critical issue where reserved owner IDs were treated as missing components. It includes implementation changes and updates to expected snapshots, ensuring proper handling of annotations without creating dummy components. |
 
 </details>
 
@@ -615,6 +630,35 @@ pie
 
 ## Changes by Contributor
 
+### [Abse2001](https://github.com/Abse2001)
+
+| PRs # | Impact | Rating | Description |
+|------|--------|--------|-------------|
+| [#444](https://github.com/tscircuit/contribution-tracker/pull/444) | 🐳 Major | ⭐⭐⭐ | This PR updates the sponsorship payout structure based on weekly star medians, effective September 2026. It includes changes to the calculation logic and updates relevant tests and documentation. The impact is significant as it alters how contributors are compensated based on their contributions. |
+| [#442](https://github.com/tscircuit/contribution-tracker/pull/442) | 🐙 Minor | ⭐⭐ | This PR enhances the API test workflow by adding a read-only preview of sponsorship payments, allowing users to see amounts before creating invoices. It includes comprehensive tests for various scenarios, ensuring accurate reporting of sponsorship statuses and amounts. |
+| [#5920](https://github.com/tscircuit/cli/pull/5920) | 🐙 Minor | ⭐⭐ | This PR introduces an offline estimation feature for CircuitHubs assembled-board prices, allowing users to obtain quotes without needing an account or internet access. It provides detailed pricing for various board configurations and quantities, enhancing user experience significantly. |
+| [#50](https://github.com/tscircuit/tscircuit-desktop/pull/50) | 🐙 Minor | ⭐⭐ | This PR introduces a per-file build timeline feature in the PCB viewer, enhancing user interaction with build data. It includes new components for displaying timelines and integrates with existing build processes, allowing users to scrub through build history. The implementation is supported by relevant tests for functionality. |
+
+<details>
+<summary>🐌 Tiny Contributions (12)</summary>
+
+| PR # | Impact | Description |
+|------|--------|-------------|
+| [#6679](https://github.com/tscircuit/tscircuit/pull/6679) | 🐌 Tiny | This PR updates the circuit-to-svg dependency to version 0.0.475, which includes enhancements for rendering solder paste under rounded pads. However, it does not introduce any new functionality or changes to the core implementation of the project itself. |
+| [#441](https://github.com/tscircuit/contribution-tracker/pull/441) | 🐌 Tiny | Update Open Collective sponsorship profile links to resolve account verification issues in the workflow. |
+| [#431](https://github.com/tscircuit/contribution-tracker/pull/431) | 🐌 Tiny | This PR refines contribution evaluation rules and updates sponsorship amounts, ensuring accurate assessments and capping monthly sponsorships. It includes tests for recalculating sponsorships and verifying contributor scores against CSV data. |
+| [#1015](https://github.com/tscircuit/circuit-to-svg/pull/1015) | 🐌 Tiny | This PR updates the circuit-json dependency to version 0.0.565, which includes previous changes but does not introduce any new functionality or code changes in the repository. The typecheck passes, and PCB tests remain unchanged, indicating no impact on runtime behavior. |
+| [#300](https://github.com/tscircuit/circuit-json-to-gerber/pull/300) | 🐌 Tiny | This PR enhances the solder paste export functionality by introducing rounded rectangle apertures, improving the accuracy of the Gerber output. The implementation is backed by updated snapshots that reflect the changes in the visual representation of the solder paste. |
+| [#299](https://github.com/tscircuit/circuit-json-to-gerber/pull/299) | 🐌 Tiny | This PR reproduces a bug where rounded rect solder paste exports sharp stencil openings. It includes comprehensive tests that demonstrate the issue with relevant assertions and snapshots, ensuring that the behavior is correctly validated. The snapshots confirm the expected rounded openings in the Gerber output, addressing a known issue in the core repository. |
+| [#298](https://github.com/tscircuit/circuit-json-to-gerber/pull/298) | 🐌 Tiny | This PR updates the circuit-json dependency to a newer version, which adds functionality for handling corner_radius in solder paste. However, there are no code changes or new implementations in this repository. The update does not provide any runtime benefits or fixes, and is purely a dependency bump. |
+| [#5975](https://github.com/tscircuit/cli/pull/5975) | 🐌 Tiny | This PR updates the help text for the tsci quote estimate command to accurately reflect both JLCPCB and CircuitHub estimates. It includes new tests that verify the correctness of the help output and ensures that the command descriptions are clear and comprehensive. |
+| [#360](https://github.com/tscircuit/kicad-to-circuit-json/pull/360) | 🐌 Tiny | This PR only updates the circuit-json dependency to version 0.0.565 without any code changes or runtime impact. The typecheck is clean, and the test suite fails the same tests as before, indicating no new functionality or fixes were introduced. |
+| [#383](https://github.com/tscircuit/circuit-to-canvas/pull/383) | 🐌 Tiny | This PR reproduces a bug where the solder paste ignores the corner radius when drawn on the canvas. The test includes a focused assertion using toMatchPngSnapshot, demonstrating the issue with a visual snapshot of the output. The snapshot shows sharp paste instead of rounded, confirming the reproduction of the bug. |
+| [#382](https://github.com/tscircuit/circuit-to-canvas/pull/382) | 🐌 Tiny | This PR updates the circuit-json dependency to version 0.0.565, which introduces a new feature for solder paste rendering. However, there are no code changes or new implementations in this repository. The update does not provide any runtime benefits or fixes. |
+| [#384](https://github.com/tscircuit/circuit-to-canvas/pull/384) | 🐌 Tiny | This PR enhances the rendering of solder paste by incorporating a corner_radius parameter, allowing for rounded paste shapes that align with rounded pads. This change improves visual fidelity in PCB designs. |
+
+</details>
+
 ### [tscircuitbot](https://github.com/tscircuitbot)
 
 
@@ -639,9 +683,9 @@ pie
 | [#6664](https://github.com/tscircuit/tscircuit/pull/6664) | 🐌 Tiny | Automated package update with no new implementation or runtime changes. |
 | [#6042](https://github.com/tscircuit/core/pull/6042) | 🐌 Tiny | Automated package update with no changes to runtime behavior or functionality. |
 | [#6029](https://github.com/tscircuit/core/pull/6029) | 🐌 Tiny | Automated package update with no new implementation or runtime changes. |
+| [#6181](https://github.com/tscircuit/tscircuit.com/pull/6181) | 🐌 Tiny | Automated package update with no new implementation or runtime changes. |
 | [#6183](https://github.com/tscircuit/tscircuit.com/pull/6183) | 🐌 Tiny | Automated package update for tscircuitrunframe. |
 | [#6182](https://github.com/tscircuit/tscircuit.com/pull/6182) | 🐌 Tiny | Automated package update for tscircuitrunframe version 0.0.3369. |
-| [#6181](https://github.com/tscircuit/tscircuit.com/pull/6181) | 🐌 Tiny | Automated package update with no new implementation or runtime changes. |
 | [#6178](https://github.com/tscircuit/tscircuit.com/pull/6178) | 🐌 Tiny | Automated package update for tscircuitrunframe version 0.0.3368. |
 | [#6177](https://github.com/tscircuit/tscircuit.com/pull/6177) | 🐌 Tiny | Automated package update with no new implementation or runtime changes. |
 | [#6170](https://github.com/tscircuit/tscircuit.com/pull/6170) | 🐌 Tiny | Automated package update for tscircuitrunframe version 0.0.3365. |
@@ -700,35 +744,6 @@ pie
 
 </details>
 
-### [Abse2001](https://github.com/Abse2001)
-
-| PRs # | Impact | Rating | Description |
-|------|--------|--------|-------------|
-| [#444](https://github.com/tscircuit/contribution-tracker/pull/444) | 🐳 Major | ⭐⭐⭐ | This PR updates the sponsorship payout structure based on weekly star medians, effective September 2026. It includes changes to the calculation logic and updates relevant tests and documentation. The impact is significant as it alters how contributors are compensated based on their contributions. |
-| [#442](https://github.com/tscircuit/contribution-tracker/pull/442) | 🐙 Minor | ⭐⭐ | This PR enhances the API test workflow by adding a read-only preview of sponsorship payments, allowing users to see amounts before creating invoices. It includes comprehensive tests for various scenarios, ensuring accurate reporting of sponsorship statuses and amounts. |
-| [#5920](https://github.com/tscircuit/cli/pull/5920) | 🐙 Minor | ⭐⭐ | This PR introduces an offline estimation feature for CircuitHubs assembled-board prices, allowing users to obtain quotes without needing an account or internet access. It provides detailed pricing for various board configurations and quantities, enhancing user experience significantly. |
-| [#50](https://github.com/tscircuit/tscircuit-desktop/pull/50) | 🐙 Minor | ⭐⭐ | This PR introduces a per-file build timeline feature in the PCB viewer, enhancing user interaction with build data. It includes new components for displaying timelines and integrates with existing build processes, allowing users to scrub through build history. The implementation is supported by relevant tests for functionality. |
-
-<details>
-<summary>🐌 Tiny Contributions (12)</summary>
-
-| PR # | Impact | Description |
-|------|--------|-------------|
-| [#6679](https://github.com/tscircuit/tscircuit/pull/6679) | 🐌 Tiny | This PR updates the circuit-to-svg dependency to version 0.0.475, which includes enhancements for rendering solder paste under rounded pads. However, it does not introduce any new functionality or changes to the core implementation of the project itself. |
-| [#441](https://github.com/tscircuit/contribution-tracker/pull/441) | 🐌 Tiny | Update Open Collective sponsorship profile links to resolve account verification issues in the workflow. |
-| [#431](https://github.com/tscircuit/contribution-tracker/pull/431) | 🐌 Tiny | This PR refines contribution evaluation rules and updates sponsorship amounts, ensuring accurate assessments and capping monthly sponsorships. It includes tests for recalculating sponsorships and verifying contributor scores against CSV data. |
-| [#1015](https://github.com/tscircuit/circuit-to-svg/pull/1015) | 🐌 Tiny | This PR updates the circuit-json dependency to version 0.0.565, which includes previous changes but does not introduce any new functionality or code changes in the repository. The typecheck passes, and PCB tests remain unchanged, indicating no impact on runtime behavior. |
-| [#300](https://github.com/tscircuit/circuit-json-to-gerber/pull/300) | 🐌 Tiny | This PR enhances the solder paste export functionality by introducing rounded rectangle apertures, improving the accuracy of the Gerber output. The implementation is backed by updated snapshots that reflect the changes in the visual representation of the solder paste. |
-| [#299](https://github.com/tscircuit/circuit-json-to-gerber/pull/299) | 🐌 Tiny | This PR reproduces a bug where rounded rect solder paste exports sharp stencil openings. It includes comprehensive tests that demonstrate the issue with relevant assertions and snapshots, ensuring that the behavior is correctly validated. The snapshots confirm the expected rounded openings in the Gerber output, addressing a known issue in the core repository. |
-| [#298](https://github.com/tscircuit/circuit-json-to-gerber/pull/298) | 🐌 Tiny | This PR updates the circuit-json dependency to a newer version, which adds functionality for handling corner_radius in solder paste. However, there are no code changes or new implementations in this repository. The update does not provide any runtime benefits or fixes, and is purely a dependency bump. |
-| [#5975](https://github.com/tscircuit/cli/pull/5975) | 🐌 Tiny | This PR updates the help text for the tsci quote estimate command to accurately reflect both JLCPCB and CircuitHub estimates. It includes new tests that verify the correctness of the help output and ensures that the command descriptions are clear and comprehensive. |
-| [#360](https://github.com/tscircuit/kicad-to-circuit-json/pull/360) | 🐌 Tiny | This PR only updates the circuit-json dependency to version 0.0.565 without any code changes or runtime impact. The typecheck is clean, and the test suite fails the same tests as before, indicating no new functionality or fixes were introduced. |
-| [#383](https://github.com/tscircuit/circuit-to-canvas/pull/383) | 🐌 Tiny | This PR reproduces a bug where the solder paste ignores the corner radius when drawn on the canvas. The test includes a focused assertion using toMatchPngSnapshot, demonstrating the issue with a visual snapshot of the output. The snapshot shows sharp paste instead of rounded, confirming the reproduction of the bug. |
-| [#382](https://github.com/tscircuit/circuit-to-canvas/pull/382) | 🐌 Tiny | This PR updates the circuit-json dependency to version 0.0.565, which introduces a new feature for solder paste rendering. However, there are no code changes or new implementations in this repository. The update does not provide any runtime benefits or fixes. |
-| [#384](https://github.com/tscircuit/circuit-to-canvas/pull/384) | 🐌 Tiny | This PR enhances the rendering of solder paste by incorporating a corner_radius parameter, allowing for rounded paste shapes that align with rounded pads. This change improves visual fidelity in PCB designs. |
-
-</details>
-
 ### [rushabhcodes](https://github.com/rushabhcodes)
 
 | PRs # | Impact | Rating | Description |
@@ -750,10 +765,10 @@ pie
 | [#5956](https://github.com/tscircuit/cli/pull/5956) | 🐌 Tiny | This PR reproduces a bug related to Altium ZIP output, providing a comprehensive test that captures the failure in the output container format. The snapshot records the actual output and its structure, demonstrating relevant coverage. The reproduction does not include a fix but sets the stage for future resolution. |
 | [#983](https://github.com/tscircuit/circuit-json-to-kicad/pull/983) | 🐌 Tiny | This PR enhances the solder paste library by including corner radius in the naming convention, preventing potential collisions with square apertures. It introduces a focused test that validates the naming distinction between rounded and sharp geometries, ensuring accurate library links. |
 | [#982](https://github.com/tscircuit/circuit-json-to-kicad/pull/982) | 🐌 Tiny | This PR reproduces a bug where rounded and square solder paste apertures with identical dimensions receive the same KiCad library link. It adds a failing regression test and a labeled SVG snapshot to demonstrate the issue. The snapshot validates the rendering of the KiCad output, but the actual fix is not included in this PR. |
-| [#389](https://github.com/tscircuit/kicad-to-circuit-json/pull/389) | 🐌 Tiny | This PR fixes the handling of KiCad roundrect paste apertures, ensuring they retain their corner radius during conversion. It includes relevant tests that validate the changes, including a visual snapshot update and checks for specific aperture shapes. |
 | [#388](https://github.com/tscircuit/kicad-to-circuit-json/pull/388) | 🐌 Tiny | This PR reproduces a bug where KiCad roundrect solder paste loses its corner radius, providing a comprehensive test that asserts the expected behavior. The test includes a labeled SVG snapshot and demonstrates the existing failure without requiring a fix. The relevant assertions include a failing test and a snapshot for visual verification. |
-| [#237](https://github.com/tscircuit/circuit-json-to-altium/pull/237) | 🐌 Tiny | This PR fixes the export of standalone imported PCB annotations for the TI PMP22712 board, addressing a critical issue where reserved owner IDs were treated as missing components. It includes implementation changes and updates to expected snapshots, ensuring proper handling of annotations without creating dummy components. |
+| [#389](https://github.com/tscircuit/kicad-to-circuit-json/pull/389) | 🐌 Tiny | This PR fixes the handling of KiCad roundrect paste apertures, ensuring they retain their corner radius during conversion. It includes relevant tests that validate the changes, including a visual snapshot update and checks for specific aperture shapes. |
 | [#236](https://github.com/tscircuit/circuit-json-to-altium/pull/236) | 🐌 Tiny | This PR reproduces a failure in exporting PCB annotations for the TI PMP22712 board due to a missing component reference. It introduces comprehensive tests that assert the expected behavior and captures the failure in a snapshot. The production code remains unchanged, and the regression tests verify the existing functionality without introducing new implementation. |
+| [#237](https://github.com/tscircuit/circuit-json-to-altium/pull/237) | 🐌 Tiny | This PR fixes the export of standalone imported PCB annotations for the TI PMP22712 board, addressing a critical issue where reserved owner IDs were treated as missing components. It includes implementation changes and updates to expected snapshots, ensuring proper handling of annotations without creating dummy components. |
 
 </details>
 
@@ -824,15 +839,15 @@ pie
 | [#1494](https://github.com/tscircuit/schematic-trace-solver/pull/1494) | 🐌 Tiny | This PR introduces a new candidate phase for net label positioning, allowing labels to turn around beside pins instead of crossing other nets. It improves the routing logic, ensuring that labels do not interfere with existing traces, which enhances the overall functionality of the schematic solver. |
 | [#1493](https://github.com/tscircuit/schematic-trace-solver/pull/1493) | 🐌 Tiny | This PR reproduces the USB-PD motherboard power input sheet with a comprehensive test that checks solver completion and snapshots the result. However, it does not assert on specific routing defects, limiting its impact. The relevant assertion is toMatchSolverSnapshot, but the absence of specific defect assertions means it lacks full regression coverage. |
 | [#378](https://github.com/tscircuit/kicad-to-circuit-json/pull/378) | 🐌 Tiny | This PR fixes how KiCad sheet fields are written and colored to match KiCads output, enhancing the accuracy of the import process. It includes new utility functions and tests to ensure the correct rendering of sheet properties. |
-| [#370](https://github.com/tscircuit/kicad-to-circuit-json/pull/370) | 🐌 Tiny | This PR reproduces a bug where KiCad sheet file names are imported without the File:  prefix. It includes a comprehensive test that compares the imported fields against KiCads output, demonstrating the differences in text and color. The test uses toMatchSvgSnapshot for visual verification, but the implementation fix is not included in this PR. |
-| [#391](https://github.com/tscircuit/kicad-to-circuit-json/pull/391) | 🐌 Tiny | This PR redraws the repro18 snapshot to include the pin graphic style marks, specifically adding a bubble to the inverted enable pin as per KiCads representation. The change is visual and does not alter runtime behavior or introduce new functionality. |
-| [#374](https://github.com/tscircuit/kicad-to-circuit-json/pull/374) | 🐌 Tiny | This PR enhances the import functionality by ensuring that all visible KiCad symbol fields are drawn correctly, matching KiCads rendering. It introduces a new utility for determining text color based on visibility and user-defined settings, improving the accuracy of symbol representation in the import process. |
 | [#369](https://github.com/tscircuit/kicad-to-circuit-json/pull/369) | 🐌 Tiny | This PR reproduces a bug where visible KiCad symbol fields are missing from the schematic import. It adds a test that demonstrates the issue without providing a fix. The test includes assertions to check for the presence of specific fields and their colors, but no implementation changes are made in this PR. |
-| [#376](https://github.com/tscircuit/kicad-to-circuit-json/pull/376) | 🐌 Tiny | This PR fixes the import of centered KiCad text by correcting the anchor name from center_center to center, ensuring proper alignment in Circuit JSON. It introduces a new utility function for anchor determination and updates tests to reflect these changes, enhancing the accuracy of text rendering in schematic imports. |
-| [#368](https://github.com/tscircuit/kicad-to-circuit-json/pull/368) | 🐌 Tiny | This PR reproduces a bug where a centered KiCad note is incorrectly imported due to an unsupported anchor name in Circuit JSON. It includes a snapshot test comparing the KiCad drawing with the import, demonstrating the issue clearly. |
-| [#373](https://github.com/tscircuit/kicad-to-circuit-json/pull/373) | 🐌 Tiny | This PR reproduces a bug where KiCad pin graphic styles are drawn incorrectly as plain lines instead of their respective styles. It includes a comprehensive test that compares the imported schematic with KiCads output, demonstrating the issue clearly. The test uses toMatchSvgSnapshot and test.failing to highlight the discrepancies, ensuring relevant regression coverage. |
+| [#391](https://github.com/tscircuit/kicad-to-circuit-json/pull/391) | 🐌 Tiny | This PR redraws the repro18 snapshot to include the pin graphic style marks, specifically adding a bubble to the inverted enable pin as per KiCads representation. The change is visual and does not alter runtime behavior or introduce new functionality. |
 | [#380](https://github.com/tscircuit/kicad-to-circuit-json/pull/380) | 🐌 Tiny | This PR fixes the symbol drawing issue in KiCad by allowing the converter to look up symbols by their nickname (lib_name) first, improving the accuracy of symbol representation in the import process. It updates the relevant test to reflect this change. |
+| [#376](https://github.com/tscircuit/kicad-to-circuit-json/pull/376) | 🐌 Tiny | This PR fixes the import of centered KiCad text by correcting the anchor name from center_center to center, ensuring proper alignment in Circuit JSON. It introduces a new utility function for anchor determination and updates tests to reflect these changes, enhancing the accuracy of text rendering in schematic imports. |
+| [#374](https://github.com/tscircuit/kicad-to-circuit-json/pull/374) | 🐌 Tiny | This PR enhances the import functionality by ensuring that all visible KiCad symbol fields are drawn correctly, matching KiCads rendering. It introduces a new utility for determining text color based on visibility and user-defined settings, improving the accuracy of symbol representation in the import process. |
 | [#371](https://github.com/tscircuit/kicad-to-circuit-json/pull/371) | 🐌 Tiny | This PR reproduces a bug where KiCad symbols with a lib_name are incorrectly rendered as boxes or not at all during import. It adds a test that captures this issue with a side-by-side snapshot of the expected vs actual rendering, demonstrating the failure without providing a fix. |
+| [#368](https://github.com/tscircuit/kicad-to-circuit-json/pull/368) | 🐌 Tiny | This PR reproduces a bug where a centered KiCad note is incorrectly imported due to an unsupported anchor name in Circuit JSON. It includes a snapshot test comparing the KiCad drawing with the import, demonstrating the issue clearly. |
+| [#370](https://github.com/tscircuit/kicad-to-circuit-json/pull/370) | 🐌 Tiny | This PR reproduces a bug where KiCad sheet file names are imported without the File:  prefix. It includes a comprehensive test that compares the imported fields against KiCads output, demonstrating the differences in text and color. The test uses toMatchSvgSnapshot for visual verification, but the implementation fix is not included in this PR. |
+| [#373](https://github.com/tscircuit/kicad-to-circuit-json/pull/373) | 🐌 Tiny | This PR reproduces a bug where KiCad pin graphic styles are drawn incorrectly as plain lines instead of their respective styles. It includes a comprehensive test that compares the imported schematic with KiCads output, demonstrating the issue clearly. The test uses toMatchSvgSnapshot and test.failing to highlight the discrepancies, ensuring relevant regression coverage. |
 | [#356](https://github.com/tscircuit/kicad-to-circuit-json/pull/356) | 🐌 Tiny | This PR adds functionality to import silkscreen rectangles and polygons from KiCad into Circuit JSON, enhancing the representation of boards like the Arduino Uno. It includes tests that verify the correct number of shapes are imported and displayed, demonstrating a significant improvement in the import process. |
 | [#354](https://github.com/tscircuit/kicad-to-circuit-json/pull/354) | 🐌 Tiny | This PR fixes the font size of imported KiCad schematic text to match the size drawn by KiCad, improving text visibility and consistency. It includes tests that confirm the correct font size is applied, ensuring that all schematic texts are rendered accurately. |
 | [#350](https://github.com/tscircuit/kicad-to-circuit-json/pull/350) | 🐌 Tiny | This PR reproduces a bug where KiCad schematic text is imported smaller than intended. It includes a snapshot test comparing the imported text sizes against KiCads rendering, demonstrating the issue. The test fails on 11 of 12 texts, indicating a significant discrepancy in font sizes. The snapshot provides visual evidence of the problem. |
