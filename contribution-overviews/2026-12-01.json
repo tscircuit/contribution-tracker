@@ -157,6 +157,26 @@
     "distinctPrsReviewedNonCodeOwner": 0,
     "distinctPrsReviewedAsCodeOwner": 0
   },
+  "Burapa-J": {
+    "githubId": 182407341,
+    "githubLogin": "Burapa-J",
+    "reviewsReceived": 0,
+    "rejectionsReceived": 0,
+    "approvalsReceived": 0,
+    "staffReviewedPrs": 0,
+    "staffRejectionsReceived": 0,
+    "staffApprovalsReceived": 0,
+    "staffReviewedPrLinks": [],
+    "approvalsGiven": 0,
+    "rejectionsGiven": 0,
+    "prsOpened": 1,
+    "prsMerged": 0,
+    "issuesCreated": 0,
+    "bountiedIssuesCount": 0,
+    "bountiedIssuesTotal": 0,
+    "distinctPrsReviewedNonCodeOwner": 0,
+    "distinctPrsReviewedAsCodeOwner": 0
+  },
   "CraftCamp1": {
     "githubId": 93895629,
     "githubLogin": "CraftCamp1",
@@ -169,7 +189,7 @@
     "staffReviewedPrLinks": [],
     "approvalsGiven": 0,
     "rejectionsGiven": 0,
-    "prsOpened": 60,
+    "prsOpened": 112,
     "prsMerged": 0,
     "issuesCreated": 0,
     "bountiedIssuesCount": 0,
@@ -180,7 +200,7 @@
   "Darshanpawar7": {
     "githubId": 170450039,
     "githubLogin": "Darshanpawar7",
-    "reviewsReceived": 2,
+    "reviewsReceived": 6,
     "rejectionsReceived": 0,
     "approvalsReceived": 0,
     "staffReviewedPrs": 0,
@@ -189,7 +209,7 @@
     "staffReviewedPrLinks": [],
     "approvalsGiven": 0,
     "rejectionsGiven": 0,
-    "prsOpened": 2,
+    "prsOpened": 6,
     "prsMerged": 0,
     "issuesCreated": 0,
     "bountiedIssuesCount": 0,
@@ -290,7 +310,7 @@
   "ShiboSoftwareDev": {
     "githubId": 144173452,
     "githubLogin": "ShiboSoftwareDev",
-    "reviewsReceived": 16,
+    "reviewsReceived": 12,
     "rejectionsReceived": 0,
     "approvalsReceived": 12,
     "staffReviewedPrs": 1,
@@ -307,8 +327,8 @@
     ],
     "approvalsGiven": 8,
     "rejectionsGiven": 0,
-    "prsOpened": 63,
-    "prsMerged": 16,
+    "prsOpened": 70,
+    "prsMerged": 18,
     "issuesCreated": 0,
     "bountiedIssuesCount": 0,
     "bountiedIssuesTotal": 0,
@@ -400,7 +420,7 @@
     "staffReviewedPrLinks": [],
     "approvalsGiven": 0,
     "rejectionsGiven": 0,
-    "prsOpened": 3,
+    "prsOpened": 4,
     "prsMerged": 0,
     "issuesCreated": 0,
     "bountiedIssuesCount": 0,
@@ -480,7 +500,7 @@
     "staffReviewedPrLinks": [],
     "approvalsGiven": 0,
     "rejectionsGiven": 0,
-    "prsOpened": 12,
+    "prsOpened": 19,
     "prsMerged": 0,
     "issuesCreated": 0,
     "bountiedIssuesCount": 0,
@@ -525,7 +545,7 @@
     "staffReviewedPrLinks": [],
     "approvalsGiven": 0,
     "rejectionsGiven": 0,
-    "prsOpened": 9,
+    "prsOpened": 10,
     "prsMerged": 0,
     "issuesCreated": 0,
     "bountiedIssuesCount": 0,
@@ -679,6 +699,13 @@
     "staffApprovalsReceived": 3,
     "staffReviewedPrLinks": [
       {
+        "number": 6034,
+        "url": "https://github.com/tscircuit/core/pull/6034",
+        "title": "fix: make schematic outline colors portable across SVG renderers",
+        "staffApprovals": 1,
+        "staffRejections": 0
+      },
+      {
         "number": 6041,
         "url": "https://github.com/tscircuit/core/pull/6041",
         "title": "chore: bump kicad-to-circuit-json to 0.0.164",
@@ -691,19 +718,12 @@
         "title": "fix: initialize via layer ports after board attachment",
         "staffApprovals": 1,
         "staffRejections": 0
-      },
-      {
-        "number": 6034,
-        "url": "https://github.com/tscircuit/core/pull/6034",
-        "title": "fix: make schematic outline colors portable across SVG renderers",
-        "staffApprovals": 1,
-        "staffRejections": 0
       }
     ],
     "approvalsGiven": 3,
     "rejectionsGiven": 0,
     "prsOpened": 45,
-    "prsMerged": 15,
+    "prsMerged": 16,
     "issuesCreated": 0,
     "bountiedIssuesCount": 0,
     "bountiedIssuesTotal": 0,
@@ -718,7 +738,7 @@
   "seveibar": {
     "githubId": 1910070,
     "githubLogin": "seveibar",
-    "reviewsReceived": 0,
+    "reviewsReceived": 1,
     "rejectionsReceived": 0,
     "approvalsReceived": 0,
     "staffReviewedPrs": 0,
@@ -727,14 +747,20 @@
     "staffReviewedPrLinks": [],
     "approvalsGiven": 12,
     "rejectionsGiven": 0,
-    "prsOpened": 17,
-    "prsMerged": 9,
+    "prsOpened": 26,
+    "prsMerged": 12,
     "issuesCreated": 0,
     "bountiedIssuesCount": 0,
     "bountiedIssuesTotal": 0,
-    "distinctPrsReviewedNonCodeOwner": 7,
+    "distinctPrsReviewedNonCodeOwner": 9,
     "distinctPrsReviewedAsCodeOwner": 1,
     "reposOwned": [
+      {
+        "repo": "tscircuit/jscad-electronics",
+        "paths": [
+          "*"
+        ]
+      },
       {
         "repo": "tscircuit/schematic-symbols",
         "paths": [
@@ -820,8 +846,8 @@
     "staffReviewedPrLinks": [],
     "approvalsGiven": 0,
     "rejectionsGiven": 0,
-    "prsOpened": 111,
-    "prsMerged": 90,
+    "prsOpened": 125,
+    "prsMerged": 102,
     "issuesCreated": 0,
     "bountiedIssuesCount": 0,
     "bountiedIssuesTotal": 0,
