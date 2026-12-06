@@ -1,13 +1,12 @@
 import fs from "fs"
 import path from "path"
-import { Client, Role, WebhookClient } from "discord.js"
+import { Client, type Role, WebhookClient } from "discord.js"
 
 // ----- Role definitions ----- //
 
 // All-Time roles (by score)
-// These roles are cumulative: if a user qualifies for a higher tier, they should have
-// all lower-tier roles as well. However, WE DO NOT REMOVE ANY ALL-TIME ROLES ONCE ASSIGNED.
-const ALL_TIME_ROLE_NAMES = [
+// Keep only the single highest permanent tier ever reached; remove any lower-tier duplicates.
+export const ALL_TIME_ROLE_NAMES = [
   "New Contributor",
   "Contributor",
   "Try Hard",
@@ -15,17 +14,18 @@ const ALL_TIME_ROLE_NAMES = [
   "King",
   "Legend",
 ] as const
-type AllTimeRoleName = (typeof ALL_TIME_ROLE_NAMES)[number]
+export type AllTimeRoleName = (typeof ALL_TIME_ROLE_NAMES)[number]
 
 // Weekly roles (by stars)
-// These roles are fully synced each week: only the cumulative weekly roles based on the current
-// stars value should be present.
-const WEEKLY_ROLE_NAMES = ["⭐", "⭐⭐", "⭐⭐⭐", "👑", "👑👑"] as const
-type WeeklyRoleName = (typeof WEEKLY_ROLE_NAMES)[number]
+// Fully synced each week: only the single highest weekly role for the current stars value.
+export const WEEKLY_ROLE_NAMES = ["⭐", "⭐⭐", "⭐⭐⭐", "👑", "👑👑"] as const
+export type WeeklyRoleName = (typeof WEEKLY_ROLE_NAMES)[number]
+
+export type DiscordRoleRef = Pick<Role, "id" | "name">
 
 // ----- Helper function for All-Time roles ----- //
 
-function getAllTimeRoleName(score: number): AllTimeRoleName | null {
+export function getAllTimeRoleName(score: number): AllTimeRoleName | null {
   if (score >= 100) return "Legend"
   if (score >= 75) return "King"
   if (score >= 50) return "Hero"
@@ -33,6 +33,87 @@ function getAllTimeRoleName(score: number): AllTimeRoleName | null {
   if (score >= 10) return "Contributor"
   if (score >= 3) return "New Contributor"
   return null
+}
+
+export function planDiscordRoleChanges<TRole extends DiscordRoleRef>({
+  score,
+  stars,
+  currentRoles,
+  allTimeRoles,
+  weeklyRoles,
+}: {
+  score: unknown
+  stars: unknown
+  currentRoles: TRole[]
+  allTimeRoles: Partial<Record<AllTimeRoleName, TRole>>
+  weeklyRoles: Partial<Record<WeeklyRoleName, TRole>>
+}): {
+  allTimeRolesToAdd: TRole[]
+  allTimeRolesToRemove: TRole[]
+  weeklyRolesToAdd: TRole[]
+  weeklyRolesToRemove: TRole[]
+} {
+  const currentAllTimeRoles = currentRoles.filter((role) =>
+    ALL_TIME_ROLE_NAMES.includes(role.name as AllTimeRoleName),
+  )
+  const currentAllTimeRoleIds = new Set(currentAllTimeRoles.map((r) => r.id))
+
+  let highestCurrentAllTimeRole: TRole | undefined
+  let highestCurrentAllTimeIndex = -1
+  for (const role of currentAllTimeRoles) {
+    const idx = ALL_TIME_ROLE_NAMES.indexOf(role.name as AllTimeRoleName)
+    if (idx > highestCurrentAllTimeIndex) {
+      highestCurrentAllTimeIndex = idx
+      highestCurrentAllTimeRole = role
+    }
+  }
+
+  const scoreRoleName =
+    typeof score === "number" ? getAllTimeRoleName(score) : null
+  const scoreRoleIndex = scoreRoleName
+    ? ALL_TIME_ROLE_NAMES.indexOf(scoreRoleName)
+    : -1
+  const scoreRole = scoreRoleName ? allTimeRoles[scoreRoleName] : undefined
+
+  // Never downgrade permanent all-time tier; fall back to existing highest if guild lacks the new role.
+  const targetAllTimeRole =
+    scoreRoleIndex > highestCurrentAllTimeIndex && scoreRole
+      ? scoreRole
+      : highestCurrentAllTimeRole
+
+  const allTimeRolesToAdd =
+    targetAllTimeRole && !currentAllTimeRoleIds.has(targetAllTimeRole.id)
+      ? [targetAllTimeRole]
+      : []
+  const allTimeRolesToRemove = targetAllTimeRole
+    ? currentAllTimeRoles.filter((role) => role.id !== targetAllTimeRole.id)
+    : []
+
+  const targetWeeklyRole =
+    typeof stars === "string" &&
+    WEEKLY_ROLE_NAMES.includes(stars as WeeklyRoleName)
+      ? weeklyRoles[stars as WeeklyRoleName]
+      : undefined
+  const desiredWeeklyRoles = targetWeeklyRole ? [targetWeeklyRole] : []
+
+  const currentWeeklyRoles = currentRoles.filter((role) =>
+    WEEKLY_ROLE_NAMES.includes(role.name as WeeklyRoleName),
+  )
+  const currentWeeklyRoleIds = new Set(currentWeeklyRoles.map((r) => r.id))
+  const desiredWeeklyRoleIds = new Set(desiredWeeklyRoles.map((r) => r.id))
+  const weeklyRolesToRemove = currentWeeklyRoles.filter(
+    (role) => !desiredWeeklyRoleIds.has(role.id),
+  )
+  const weeklyRolesToAdd = desiredWeeklyRoles.filter(
+    (role) => !currentWeeklyRoleIds.has(role.id),
+  )
+
+  return {
+    allTimeRolesToAdd,
+    allTimeRolesToRemove,
+    weeklyRolesToAdd,
+    weeklyRolesToRemove,
+  }
 }
 
 // ----- Crown notification function ----- //
@@ -139,39 +220,6 @@ async function syncRoles(client: Client, guildId: string) {
     // Use 'score' for all-time roles and 'stars' for weekly roles.
     const { score, stars } = contributorDetails
 
-    // Compute desired cumulative all-time roles (only add missing; do not remove any)
-    const desiredAllTimeRoles: Role[] = []
-    if (typeof score === "number") {
-      const targetAllTimeRoleName = getAllTimeRoleName(score)
-      if (targetAllTimeRoleName) {
-        const targetIndex = ALL_TIME_ROLE_NAMES.indexOf(targetAllTimeRoleName)
-        for (let i = 0; i <= targetIndex; i++) {
-          const roleName = ALL_TIME_ROLE_NAMES[i]
-          const role = allTimeRoles[roleName]
-          if (role) {
-            desiredAllTimeRoles.push(role)
-          }
-        }
-      }
-    }
-
-    // Compute desired cumulative weekly roles (fully synced)
-    const desiredWeeklyRoles: Role[] = []
-    if (
-      typeof stars === "string" &&
-      WEEKLY_ROLE_NAMES.includes(stars as WeeklyRoleName)
-    ) {
-      const targetWeeklyRoleName = stars as WeeklyRoleName
-      const targetIndex = WEEKLY_ROLE_NAMES.indexOf(targetWeeklyRoleName)
-      for (let i = 0; i <= targetIndex; i++) {
-        const roleName = WEEKLY_ROLE_NAMES[i]
-        const role = weeklyRoles[roleName]
-        if (role) {
-          desiredWeeklyRoles.push(role)
-        }
-      }
-    }
-
     // Find the Discord user by GitHub username using the userMappings
     const discordId = Object.keys(userMappings).find(
       (id) => userMappings[id].toLowerCase() === githubUsername.toLowerCase(),
@@ -187,14 +235,33 @@ async function syncRoles(client: Client, guildId: string) {
       continue
     }
 
-    // --- Sync All-Time Roles (Addition Only) ---
-    const currentAllTimeRoles = discordUser.roles.cache.filter((role) =>
-      ALL_TIME_ROLE_NAMES.includes(role.name as AllTimeRoleName),
-    )
-    const currentAllTimeRoleIds = new Set(currentAllTimeRoles.map((r) => r.id))
-    const allTimeRolesToAdd = desiredAllTimeRoles.filter(
-      (role) => !currentAllTimeRoleIds.has(role.id),
-    )
+    const {
+      allTimeRolesToAdd,
+      allTimeRolesToRemove,
+      weeklyRolesToAdd,
+      weeklyRolesToRemove,
+    } = planDiscordRoleChanges({
+      score,
+      stars,
+      currentRoles: Array.from(discordUser.roles.cache.values()),
+      allTimeRoles,
+      weeklyRoles,
+    })
+
+    // --- Sync All-Time Roles (Keep single highest permanent role) ---
+    if (allTimeRolesToRemove.length > 0) {
+      await discordUser.roles
+        .remove(allTimeRolesToRemove.map((r) => r.id))
+        .catch((e) => {
+          console.warn(
+            `Error removing all-time roles from ${githubUsername} (${discordId}): ${e.message}`,
+          )
+        })
+      console.log(
+        `Removed all-time roles [${allTimeRolesToRemove.map((r) => r.name).join(", ")}] from ${githubUsername} (${discordId}).`,
+      )
+      await Bun.sleep(1000)
+    }
     if (allTimeRolesToAdd.length > 0) {
       await discordUser.roles
         .add(allTimeRolesToAdd.map((r) => r.id))
@@ -209,34 +276,20 @@ async function syncRoles(client: Client, guildId: string) {
       await Bun.sleep(1000)
     }
 
-    // --- Sync Weekly Roles (Remove & Add) ---
-    // Only weekly roles are removed if they are not part of the desired set.
-    const currentWeeklyRoles = discordUser.roles.cache.filter((role) =>
-      WEEKLY_ROLE_NAMES.includes(role.name as WeeklyRoleName),
-    )
-    const currentWeeklyRoleIds = new Set(currentWeeklyRoles.map((r) => r.id))
-    const desiredWeeklyRoleIds = new Set(desiredWeeklyRoles.map((r) => r.id))
-    // Remove weekly roles that are not desired
-    const weeklyRolesToRemove = currentWeeklyRoles.filter(
-      (role) => !desiredWeeklyRoleIds.has(role.id),
-    )
-    if (weeklyRolesToRemove.size > 0) {
-      await discordUser.roles.remove(weeklyRolesToRemove).catch((e) => {
-        console.warn(
-          `Error removing weekly roles from ${githubUsername} (${discordId}): ${e.message}`,
-        )
-      })
+    // --- Sync Weekly Roles (Keep single highest weekly role) ---
+    if (weeklyRolesToRemove.length > 0) {
+      await discordUser.roles
+        .remove(weeklyRolesToRemove.map((r) => r.id))
+        .catch((e) => {
+          console.warn(
+            `Error removing weekly roles from ${githubUsername} (${discordId}): ${e.message}`,
+          )
+        })
       console.log(
-        `Removed weekly roles [${Array.from(weeklyRolesToRemove.values())
-          .map((r) => r.name)
-          .join(", ")}] from ${githubUsername} (${discordId}).`,
+        `Removed weekly roles [${weeklyRolesToRemove.map((r) => r.name).join(", ")}] from ${githubUsername} (${discordId}).`,
       )
       await Bun.sleep(1000)
     }
-    // Add any missing weekly roles
-    const weeklyRolesToAdd = desiredWeeklyRoles.filter(
-      (role) => !currentWeeklyRoleIds.has(role.id),
-    )
     if (weeklyRolesToAdd.length > 0) {
       await discordUser.roles
         .add(weeklyRolesToAdd.map((r) => r.id))
@@ -299,9 +352,11 @@ async function main() {
   client.login(discordToken)
 }
 
-main().catch((err) => {
-  console.error("An error occurred:", err)
-})
+if (import.meta.main) {
+  main().catch((err) => {
+    console.error("An error occurred:", err)
+  })
+}
 
 /**
 Weekly Role Thresholds:
