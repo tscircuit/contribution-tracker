@@ -86,20 +86,22 @@ pie
 
 | Contributor | Reviewed PRs | Rejections | Approvals | SPR |
 |-------------|--------------|------------|-----------|-----|
-| [0hmX](#0hmX) | 6 | 3 | 3 | 50.0% |
+| [0hmX](#0hmX) | 7 | 3 | 5 | 57.1% |
 | [rushabhcodes](#rushabhcodes) | 4 | 0 | 4 | 100.0% |
 | [mohan-bee](#mohan-bee) | 2 | 1 | 2 | 50.0% |
+| [MustafaMulla29](#MustafaMulla29) | 2 | 0 | 2 | 100.0% |
 | [ShiboSoftwareDev](#ShiboSoftwareDev) | 2 | 0 | 2 | 100.0% |
 | [imrishabh18](#imrishabh18) | 1 | 0 | 1 | 100.0% |
 
 <details>
-<summary>0hmX SPR PRs (6)</summary>
+<summary>0hmX SPR PRs (7)</summary>
 
 - [#1074](https://github.com/tscircuit/circuit-json/pull/1074) Add nearby copper distance to transient channel simulations
-- [#1106](https://github.com/tscircuit/props/pull/1106) Accept hosted and local IBIS model URLs
+- [#1106](https://github.com/tscircuit/props/pull/1106) Replace ibisModelAsset with ibisModelUrl
 - [#1094](https://github.com/tscircuit/props/pull/1094) Add nearby copper distance to transient channel simulation props
-- [#35](https://github.com/tscircuit/format-si-unit/pull/35) test: reproduce stacked SI prefixes and leftover unit text being accepted
+- [#6109](https://github.com/tscircuit/core/pull/6109) Use ibisModelUrl for Core IBIS declarations
 - [#36](https://github.com/tscircuit/format-si-unit/pull/36) fix: parse SI values with a strict grammar instead of suffix matching
+- [#35](https://github.com/tscircuit/format-si-unit/pull/35) test: reproduce stacked SI prefixes and leftover unit text being accepted
 - [#5963](https://github.com/tscircuit/cli/pull/5963) feat: print hardest connections when an autorouter run becomes long-running
 
 </details>
@@ -119,6 +121,14 @@ pie
 
 - [#6054](https://github.com/tscircuit/core/pull/6054) Use wire widths when checking saved route connections
 - [#6053](https://github.com/tscircuit/core/pull/6053) Reproduce saved routing rejecting overlapping wires
+
+</details>
+
+<details>
+<summary>MustafaMulla29 SPR PRs (2)</summary>
+
+- [#6119](https://github.com/tscircuit/core/pull/6119) fix: treat relatively positioned groups as static during packing
+- [#6122](https://github.com/tscircuit/core/pull/6122) chore: pin @flatten-js/core to 1.7.0
 
 </details>
 
@@ -149,11 +159,13 @@ pie
 
 | Contributor | Reviews Received | Approvals Received | Rejections Received | Approvals | Rejections Given | PRs Opened | PRs Merged | Issues Created |
 |---|---|---|---|---|---|---|---|---|
-| [0hmX](#0hmX) | 18 | 7 | 4 | 10 | 1 | 51 | 19 | 0 |
+| [0hmX](#0hmX) | 19 | 10 | 2 | 22 | 1 | 58 | 28 | 0 |
 | [287523023qq-hue](#287523023qq-hue) | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 |
-| [Abse2001](#Abse2001) | 7 | 7 | 0 | 8 | 0 | 22 | 16 | 0 |
+| [5ym](#5ym) | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
+| [Abse2001](#Abse2001) | 8 | 7 | 0 | 8 | 0 | 22 | 16 | 0 |
 | [AJ0070](#AJ0070) | 0 | 0 | 0 | 0 | 0 | 16 | 0 | 0 |
-| [AnasSarkiz](#AnasSarkiz) | 7 | 7 | 0 | 2 | 0 | 14 | 9 | 0 |
+| [AnasSarkiz](#AnasSarkiz) | 9 | 9 | 0 | 2 | 0 | 18 | 12 | 0 |
+| [angeldev-tech](#angeldev-tech) | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
 | [asad-0-11](#asad-0-11) | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 |
 | [aspiring0](#aspiring0) | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
 | [aswadi](#aswadi) | 0 | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
@@ -167,27 +179,33 @@ pie
 | [GokulPandi-M](#GokulPandi-M) | 3 | 1 | 0 | 0 | 0 | 3 | 1 | 0 |
 | [halthinks](#halthinks) | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 |
 | [holok1815-S-04](#holok1815-S-04) | 0 | 0 | 0 | 0 | 0 | 19 | 0 | 0 |
-| [imrishabh18](#imrishabh18) | 1 | 1 | 0 | 2 | 2 | 10 | 8 | 0 |
+| [imrishabh18](#imrishabh18) | 2 | 2 | 0 | 8 | 2 | 16 | 13 | 0 |
 | [instinct-ai-assistant-tech](#instinct-ai-assistant-tech) | 0 | 0 | 0 | 0 | 0 | 10 | 0 | 0 |
+| [Jimmyjonny1028](#Jimmyjonny1028) | 0 | 0 | 0 | 0 | 0 | 18 | 0 | 0 |
 | [kamranali1010](#kamranali1010) | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 |
+| [mahdikarray](#mahdikarray) | 0 | 0 | 0 | 0 | 0 | 9 | 0 | 0 |
 | [mkantautas](#mkantautas) | 1 | 1 | 0 | 0 | 0 | 2 | 0 | 0 |
 | [MoAccelerator](#MoAccelerator) | 0 | 0 | 0 | 0 | 0 | 44 | 0 | 0 |
-| [mohan-bee](#mohan-bee) | 2 | 2 | 0 | 1 | 0 | 13 | 2 | 0 |
-| [MustafaMulla29](#MustafaMulla29) | 13 | 6 | 1 | 4 | 0 | 46 | 28 | 0 |
+| [mohan-bee](#mohan-bee) | 2 | 2 | 0 | 1 | 0 | 15 | 2 | 0 |
+| [MustafaMulla29](#MustafaMulla29) | 20 | 11 | 2 | 4 | 0 | 58 | 33 | 0 |
 | [ngocsontran208-cyber](#ngocsontran208-cyber) | 0 | 0 | 0 | 0 | 0 | 15 | 0 | 0 |
-| [nitina-ariveguru](#nitina-ariveguru) | 0 | 0 | 0 | 0 | 0 | 7 | 0 | 0 |
+| [nitina-ariveguru](#nitina-ariveguru) | 0 | 0 | 0 | 0 | 0 | 10 | 0 | 0 |
 | [ookamitai](#ookamitai) | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 0 |
-| [rushabhcodes](#rushabhcodes) | 21 | 15 | 1 | 3 | 0 | 45 | 22 | 0 |
-| [seveibar](#seveibar) | 1 | 0 | 0 | 16 | 3 | 31 | 15 | 0 |
-| [ShiboSoftwareDev](#ShiboSoftwareDev) | 14 | 13 | 0 | 13 | 0 | 75 | 18 | 0 |
+| [Rishet11](#Rishet11) | 3 | 0 | 0 | 0 | 0 | 3 | 0 | 0 |
+| [rushabhcodes](#rushabhcodes) | 22 | 16 | 1 | 3 | 0 | 47 | 25 | 0 |
+| [seveibar](#seveibar) | 1 | 0 | 0 | 20 | 2 | 35 | 18 | 0 |
+| [ShiboSoftwareDev](#ShiboSoftwareDev) | 30 | 26 | 0 | 16 | 0 | 89 | 31 | 0 |
 | [siribi007-del](#siribi007-del) | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 |
+| [spmvoss](#spmvoss) | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
 | [sqa2022](#sqa2022) | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 0 |
 | [tranhoangtu-it](#tranhoangtu-it) | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 |
 | [tranvantri170399](#tranvantri170399) | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 |
-| [tscircuitbot](#tscircuitbot) | 0 | 0 | 0 | 0 | 0 | 135 | 111 | 0 |
+| [tscircuitbot](#tscircuitbot) | 0 | 0 | 0 | 0 | 0 | 165 | 136 | 0 |
+| [tsik2011-dev](#tsik2011-dev) | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 |
 | [YK-03](#YK-03) | 0 | 0 | 0 | 1 | 0 | 3 | 0 | 0 |
 | [yufulove](#yufulove) | 0 | 0 | 0 | 0 | 0 | 14 | 0 | 0 |
 | [zhitongblog](#zhitongblog) | 0 | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| [zk16k123-svg](#zk16k123-svg) | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 |
 
 ## Changes by Repository
 
