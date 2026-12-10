@@ -50,20 +50,22 @@ pie
 
 | Contributor | Reviewed PRs | Rejections | Approvals | SPR |
 |-------------|--------------|------------|-----------|-----|
+| [ShiboSoftwareDev](#ShiboSoftwareDev) | 3 | 0 | 3 | 100.0% |
 | [0hmX](#0hmX) | 1 | 0 | 1 | 100.0% |
-| [ShiboSoftwareDev](#ShiboSoftwareDev) | 1 | 0 | 1 | 100.0% |
+
+<details>
+<summary>ShiboSoftwareDev SPR PRs (3)</summary>
+
+- [#6180](https://github.com/tscircuit/tscircuit.com/pull/6180) Show power reference TSX and open selected configurations
+- [#5977](https://github.com/tscircuit/cli/pull/5977) Add tsci tools power-design to download matching reference circuits
+- [#2](https://github.com/tscircuit/simulation-charts-viewer/pull/2) Add eye diagram and channel waveform views
+
+</details>
 
 <details>
 <summary>0hmX SPR PRs (1)</summary>
 
 - [#6686](https://github.com/tscircuit/tscircuit/pull/6686) ci: open an auto-merging PR from the daily dependency update
-
-</details>
-
-<details>
-<summary>ShiboSoftwareDev SPR PRs (1)</summary>
-
-- [#2](https://github.com/tscircuit/simulation-charts-viewer/pull/2) Add eye diagram and channel waveform views
 
 </details>
 
@@ -79,25 +81,30 @@ pie
 
 | Contributor | Reviews Received | Approvals Received | Rejections Received | Approvals | Rejections Given | PRs Opened | PRs Merged | Issues Created |
 |---|---|---|---|---|---|---|---|---|
-| [0hmX](#0hmX) | 1 | 1 | 0 | 5 | 0 | 20 | 17 | 0 |
-| [Abse2001](#Abse2001) | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
+| [0hmX](#0hmX) | 5 | 5 | 0 | 19 | 0 | 37 | 31 | 0 |
+| [Abse2001](#Abse2001) | 0 | 0 | 0 | 0 | 0 | 2 | 1 | 0 |
+| [alic3mai10ve6dec-ops](#alic3mai10ve6dec-ops) | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 |
+| [amustapha](#amustapha) | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 |
 | [areycruzer](#areycruzer) | 4 | 0 | 0 | 0 | 0 | 4 | 0 | 0 |
 | [arqiumplatform-cmd](#arqiumplatform-cmd) | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
+| [aswadi](#aswadi) | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 |
 | [bhatipoglu](#bhatipoglu) | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
-| [imrishabh18](#imrishabh18) | 0 | 0 | 0 | 2 | 0 | 2 | 0 | 0 |
+| [FranprzDev](#FranprzDev) | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
+| [GokulPandi-M](#GokulPandi-M) | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
+| [imrishabh18](#imrishabh18) | 0 | 0 | 0 | 6 | 0 | 7 | 5 | 0 |
 | [Jimmyjonny1028](#Jimmyjonny1028) | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 |
 | [mohan-bee](#mohan-bee) | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 |
-| [MustafaMulla29](#MustafaMulla29) | 0 | 0 | 0 | 0 | 0 | 8 | 2 | 0 |
-| [nitina-ariveguru](#nitina-ariveguru) | 0 | 0 | 0 | 0 | 0 | 8 | 0 | 0 |
+| [MustafaMulla29](#MustafaMulla29) | 15 | 3 | 0 | 0 | 0 | 14 | 4 | 0 |
+| [nitina-ariveguru](#nitina-ariveguru) | 0 | 0 | 0 | 0 | 0 | 17 | 0 | 0 |
 | [pjrpjr](#pjrpjr) | 0 | 0 | 0 | 0 | 0 | 9 | 0 | 0 |
-| [Rishet11](#Rishet11) | 5 | 0 | 0 | 0 | 0 | 5 | 0 | 0 |
+| [Rishet11](#Rishet11) | 14 | 0 | 0 | 0 | 0 | 14 | 0 | 0 |
 | [rushabhcodes](#rushabhcodes) | 4 | 2 | 0 | 0 | 0 | 7 | 4 | 0 |
-| [seveibar](#seveibar) | 0 | 0 | 0 | 2 | 0 | 6 | 2 | 0 |
-| [ShiboSoftwareDev](#ShiboSoftwareDev) | 6 | 6 | 0 | 0 | 0 | 14 | 8 | 0 |
-| [singhaditya21](#singhaditya21) | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 |
+| [seveibar](#seveibar) | 0 | 0 | 0 | 4 | 0 | 7 | 2 | 0 |
+| [ShiboSoftwareDev](#ShiboSoftwareDev) | 25 | 23 | 0 | 4 | 0 | 38 | 23 | 0 |
+| [singhaditya21](#singhaditya21) | 0 | 0 | 0 | 0 | 0 | 7 | 0 | 0 |
 | [Technical-coder46](#Technical-coder46) | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
-| [tscircuitbot](#tscircuitbot) | 0 | 0 | 0 | 0 | 0 | 28 | 24 | 0 |
-| [tsik2011-dev](#tsik2011-dev) | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
+| [tscircuitbot](#tscircuitbot) | 0 | 0 | 0 | 0 | 0 | 98 | 85 | 0 |
+| [tsik2011-dev](#tsik2011-dev) | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
 | [zxc5026779-svg](#zxc5026779-svg) | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
 
 ## Changes by Repository
