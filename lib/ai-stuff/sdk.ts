@@ -1,4 +1,4 @@
-import { generateObject } from "ai"
+import { APICallError, generateObject, RetryError } from "ai"
 import { openai } from "@ai-sdk/openai"
 import FileSystemCache from "file-system-cache"
 import ms from "ms"
@@ -6,6 +6,21 @@ import kleur from "kleur"
 
 const cache = FileSystemCache({ basePath: ".cache-ai" })
 const DEFAULT_CACHE_EXPIRY = ms("7d")
+const defaultModel = openai("gpt-6-luna", { structuredOutputs: true })
+
+export function isOpenAiQuotaExhausted(error: unknown): boolean {
+  const cause = RetryError.isInstance(error) ? error.lastError : error
+  if (!APICallError.isInstance(cause)) return false
+
+  const data = cause.data as
+    | { error?: { type?: string; code?: string } }
+    | undefined
+  return (
+    data?.error?.type === "insufficient_quota" ||
+    data?.error?.code === "insufficient_quota" ||
+    data?.error?.code === "credit_balance_exhausted"
+  )
+}
 
 function estimateTokenCount(text: string): number {
   return Math.ceil(text.length / 4)
@@ -23,18 +38,21 @@ function truncatePrompt(prompt: string, maxTokens: number = 15000): string {
   return truncated + "\n\n[Note: Content truncated due to length limit]"
 }
 
-async function getAiCacheItem(params: any): Promise<any | null> {
-  const cacheKey = JSON.stringify({
+function getAiCacheKey(params: any): string {
+  return JSON.stringify({
     model: params.model?.modelId || params.model,
     schema: params.schema?._def || params.schema,
     prompt: params.prompt,
     temperature: params.temperature,
     maxTokens: params.maxTokens,
     seed: params.seed,
+    providerOptions: params.providerOptions,
   })
+}
 
+async function getAiCacheItem(params: any): Promise<any | null> {
   try {
-    const cached = await cache.get(cacheKey)
+    const cached = await cache.get(getAiCacheKey(params))
     if (!cached) return null
 
     const { data, timestamp } = cached as { data: any; timestamp: number }
@@ -48,15 +66,7 @@ async function getAiCacheItem(params: any): Promise<any | null> {
 }
 
 async function setCached(params: any, data: any): Promise<void> {
-  const cacheKey = JSON.stringify({
-    model: params.model?.modelId || params.model,
-    schema: params.schema?._def || params.schema,
-    prompt: params.prompt,
-    temperature: params.temperature,
-    maxTokens: params.maxTokens,
-    seed: params.seed,
-  })
-  await cache.set(cacheKey, { data, timestamp: Date.now() })
+  await cache.set(getAiCacheKey(params), { data, timestamp: Date.now() })
 }
 
 export async function generateAiObjectCached(
@@ -69,9 +79,12 @@ export async function generateAiObjectCached(
   const truncatedPrompt = truncatePrompt(options.prompt)
 
   const optionsWithDefault = {
+    providerOptions: options.model
+      ? undefined
+      : { openai: { reasoningEffort: "none" } },
     ...options,
     prompt: truncatedPrompt,
-    model: options.model || openai("gpt-4o-mini"),
+    model: options.model ?? defaultModel,
   }
   const cached = await getAiCacheItem(optionsWithDefault)
   if (cached) {
