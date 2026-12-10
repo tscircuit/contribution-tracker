@@ -5,18 +5,10 @@
     "reviewsReceived": 5,
     "rejectionsReceived": 0,
     "approvalsReceived": 5,
-    "staffReviewedPrs": 1,
+    "staffReviewedPrs": 0,
     "staffRejectionsReceived": 0,
-    "staffApprovalsReceived": 1,
-    "staffReviewedPrLinks": [
-      {
-        "number": 6686,
-        "url": "https://github.com/tscircuit/tscircuit/pull/6686",
-        "title": "ci: open an auto-merging PR from the daily dependency update",
-        "staffApprovals": 1,
-        "staffRejections": 0
-      }
-    ],
+    "staffApprovalsReceived": 0,
+    "staffReviewedPrLinks": [],
     "approvalsGiven": 19,
     "rejectionsGiven": 0,
     "prsOpened": 37,
@@ -25,7 +17,12 @@
     "bountiedIssuesCount": 0,
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 15,
-    "distinctPrsReviewedAsCodeOwner": 3
+    "distinctPrsReviewedAsCodeOwner": 3,
+    "score": 16,
+    "major": 0,
+    "minor": 1,
+    "tiny": 27,
+    "stars": "⭐⭐"
   },
   "Abse2001": {
     "githubId": 54582525,
@@ -45,7 +42,12 @@
     "bountiedIssuesCount": 0,
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 0,
-    "distinctPrsReviewedAsCodeOwner": 0
+    "distinctPrsReviewedAsCodeOwner": 0,
+    "score": 1,
+    "major": 0,
+    "minor": 0,
+    "tiny": 1,
+    "stars": ""
   },
   "FranprzDev": {
     "githubId": 112534083,
@@ -125,7 +127,12 @@
     "bountiedIssuesCount": 0,
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 0,
-    "distinctPrsReviewedAsCodeOwner": 0
+    "distinctPrsReviewedAsCodeOwner": 0,
+    "score": 4,
+    "major": 0,
+    "minor": 0,
+    "tiny": 4,
+    "stars": "⭐"
   },
   "Rishet11": {
     "githubId": 154429365,
@@ -150,20 +157,13 @@
   "ShiboSoftwareDev": {
     "githubId": 144173452,
     "githubLogin": "ShiboSoftwareDev",
-    "reviewsReceived": 25,
+    "reviewsReceived": 26,
     "rejectionsReceived": 0,
-    "approvalsReceived": 23,
-    "staffReviewedPrs": 3,
+    "approvalsReceived": 24,
+    "staffReviewedPrs": 2,
     "staffRejectionsReceived": 0,
-    "staffApprovalsReceived": 3,
+    "staffApprovalsReceived": 2,
     "staffReviewedPrLinks": [
-      {
-        "number": 6180,
-        "url": "https://github.com/tscircuit/tscircuit.com/pull/6180",
-        "title": "Show power reference TSX and open selected configurations",
-        "staffApprovals": 1,
-        "staffRejections": 0
-      },
       {
         "number": 5977,
         "url": "https://github.com/tscircuit/cli/pull/5977",
@@ -172,9 +172,9 @@
         "staffRejections": 0
       },
       {
-        "number": 2,
-        "url": "https://github.com/tscircuit/simulation-charts-viewer/pull/2",
-        "title": "Add eye diagram and channel waveform views",
+        "number": 1076,
+        "url": "https://github.com/tscircuit/docs/pull/1076",
+        "title": "Document Power Designer web and CLI workflows",
         "staffApprovals": 1,
         "staffRejections": 0
       }
@@ -182,7 +182,7 @@
     "approvalsGiven": 4,
     "rejectionsGiven": 0,
     "prsOpened": 38,
-    "prsMerged": 23,
+    "prsMerged": 24,
     "issuesCreated": 0,
     "bountiedIssuesCount": 0,
     "bountiedIssuesTotal": 0,
@@ -195,7 +195,12 @@
           "*"
         ]
       }
-    ]
+    ],
+    "score": 28,
+    "major": 1,
+    "minor": 5,
+    "tiny": 15,
+    "stars": "⭐⭐"
   },
   "Technical-coder46": {
     "githubId": 89336593,
@@ -355,7 +360,12 @@
     "bountiedIssuesCount": 0,
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 4,
-    "distinctPrsReviewedAsCodeOwner": 1
+    "distinctPrsReviewedAsCodeOwner": 1,
+    "score": 5,
+    "major": 0,
+    "minor": 0,
+    "tiny": 5,
+    "stars": "⭐"
   },
   "mohan-bee": {
     "githubId": 167054270,
@@ -443,7 +453,12 @@
           "*"
         ]
       }
-    ]
+    ],
+    "score": 2,
+    "major": 0,
+    "minor": 0,
+    "tiny": 3,
+    "stars": ""
   },
   "seveibar": {
     "githubId": 1910070,
@@ -455,15 +470,20 @@
     "staffRejectionsReceived": 0,
     "staffApprovalsReceived": 0,
     "staffReviewedPrLinks": [],
-    "approvalsGiven": 4,
+    "approvalsGiven": 5,
     "rejectionsGiven": 0,
     "prsOpened": 7,
-    "prsMerged": 2,
+    "prsMerged": 3,
     "issuesCreated": 0,
     "bountiedIssuesCount": 0,
     "bountiedIssuesTotal": 0,
-    "distinctPrsReviewedNonCodeOwner": 3,
-    "distinctPrsReviewedAsCodeOwner": 1
+    "distinctPrsReviewedNonCodeOwner": 4,
+    "distinctPrsReviewedAsCodeOwner": 1,
+    "score": 3,
+    "major": 0,
+    "minor": 0,
+    "tiny": 2,
+    "stars": ""
   },
   "singhaditya21": {
     "githubId": 53948039,
@@ -503,7 +523,12 @@
     "bountiedIssuesCount": 0,
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 0,
-    "distinctPrsReviewedAsCodeOwner": 0
+    "distinctPrsReviewedAsCodeOwner": 0,
+    "score": 0,
+    "major": 0,
+    "minor": 0,
+    "tiny": 0,
+    "stars": ""
   },
   "tsik2011-dev": {
     "githubId": 237044508,
