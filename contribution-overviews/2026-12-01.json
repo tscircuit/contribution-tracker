@@ -5,38 +5,10 @@
     "reviewsReceived": 19,
     "rejectionsReceived": 2,
     "approvalsReceived": 10,
-    "staffReviewedPrs": 7,
-    "staffRejectionsReceived": 3,
-    "staffApprovalsReceived": 5,
+    "staffReviewedPrs": 3,
+    "staffRejectionsReceived": 2,
+    "staffApprovalsReceived": 1,
     "staffReviewedPrLinks": [
-      {
-        "number": 1074,
-        "url": "https://github.com/tscircuit/circuit-json/pull/1074",
-        "title": "Add nearby copper distance to transient channel simulations",
-        "staffApprovals": 1,
-        "staffRejections": 0
-      },
-      {
-        "number": 1106,
-        "url": "https://github.com/tscircuit/props/pull/1106",
-        "title": "Replace ibisModelAsset with ibisModelUrl",
-        "staffApprovals": 1,
-        "staffRejections": 1
-      },
-      {
-        "number": 1094,
-        "url": "https://github.com/tscircuit/props/pull/1094",
-        "title": "Add nearby copper distance to transient channel simulation props",
-        "staffApprovals": 1,
-        "staffRejections": 0
-      },
-      {
-        "number": 6109,
-        "url": "https://github.com/tscircuit/core/pull/6109",
-        "title": "Use ibisModelUrl for Core IBIS declarations",
-        "staffApprovals": 1,
-        "staffRejections": 0
-      },
       {
         "number": 36,
         "url": "https://github.com/tscircuit/format-si-unit/pull/36",
@@ -59,19 +31,19 @@
         "staffRejections": 0
       }
     ],
-    "approvalsGiven": 22,
+    "approvalsGiven": 23,
     "rejectionsGiven": 1,
     "prsOpened": 58,
-    "prsMerged": 28,
+    "prsMerged": 29,
     "issuesCreated": 0,
     "bountiedIssuesCount": 0,
     "bountiedIssuesTotal": 0,
-    "distinctPrsReviewedNonCodeOwner": 19,
+    "distinctPrsReviewedNonCodeOwner": 21,
     "distinctPrsReviewedAsCodeOwner": 2,
-    "score": 21,
+    "score": 23.5,
     "major": 1,
     "minor": 3,
-    "tiny": 10,
+    "tiny": 21,
     "stars": "⭐⭐"
   },
   "287523023qq-hue": {
@@ -147,7 +119,7 @@
     "approvalsGiven": 8,
     "rejectionsGiven": 0,
     "prsOpened": 22,
-    "prsMerged": 16,
+    "prsMerged": 18,
     "issuesCreated": 0,
     "bountiedIssuesCount": 0,
     "bountiedIssuesTotal": 0,
@@ -186,10 +158,10 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 1,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 13.5,
+    "score": 16.5,
     "major": 2,
     "minor": 0,
-    "tiny": 5,
+    "tiny": 8,
     "stars": "⭐⭐"
   },
   "Bfat-6z": {
@@ -360,28 +332,13 @@
   "MustafaMulla29": {
     "githubId": 97171641,
     "githubLogin": "MustafaMulla29",
-    "reviewsReceived": 20,
+    "reviewsReceived": 21,
     "rejectionsReceived": 2,
     "approvalsReceived": 11,
-    "staffReviewedPrs": 2,
+    "staffReviewedPrs": 0,
     "staffRejectionsReceived": 0,
-    "staffApprovalsReceived": 2,
-    "staffReviewedPrLinks": [
-      {
-        "number": 6119,
-        "url": "https://github.com/tscircuit/core/pull/6119",
-        "title": "fix: treat relatively positioned groups as static during packing",
-        "staffApprovals": 1,
-        "staffRejections": 0
-      },
-      {
-        "number": 6122,
-        "url": "https://github.com/tscircuit/core/pull/6122",
-        "title": "chore: pin @flatten-js/core to 1.7.0",
-        "staffApprovals": 1,
-        "staffRejections": 0
-      }
-    ],
+    "staffApprovalsReceived": 0,
+    "staffReviewedPrLinks": [],
     "approvalsGiven": 4,
     "rejectionsGiven": 0,
     "prsOpened": 58,
@@ -391,10 +348,10 @@
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 4,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 17,
+    "score": 19.5,
     "major": 0,
-    "minor": 1,
-    "tiny": 20,
+    "minor": 2,
+    "tiny": 29,
     "stars": "⭐⭐"
   },
   "Rishet11": {
@@ -420,13 +377,20 @@
   "ShiboSoftwareDev": {
     "githubId": 144173452,
     "githubLogin": "ShiboSoftwareDev",
-    "reviewsReceived": 30,
+    "reviewsReceived": 37,
     "rejectionsReceived": 0,
-    "approvalsReceived": 26,
-    "staffReviewedPrs": 2,
+    "approvalsReceived": 32,
+    "staffReviewedPrs": 6,
     "staffRejectionsReceived": 0,
-    "staffApprovalsReceived": 2,
+    "staffApprovalsReceived": 6,
     "staffReviewedPrLinks": [
+      {
+        "number": 6133,
+        "url": "https://github.com/tscircuit/core/pull/6133",
+        "title": "Warn when courtyards do not contain datasheet references",
+        "staffApprovals": 1,
+        "staffRejections": 0
+      },
       {
         "number": 6094,
         "url": "https://github.com/tscircuit/core/pull/6094",
@@ -435,9 +399,30 @@
         "staffRejections": 0
       },
       {
-        "number": 311,
-        "url": "https://github.com/tscircuit/bus-lanes-solver/pull/311",
-        "title": "Reserve escape via sites for pads that later requests connect",
+        "number": 6180,
+        "url": "https://github.com/tscircuit/tscircuit.com/pull/6180",
+        "title": "Show power reference TSX and open selected configurations",
+        "staffApprovals": 1,
+        "staffRejections": 0
+      },
+      {
+        "number": 6597,
+        "url": "https://github.com/tscircuit/runframe/pull/6597",
+        "title": "Use simulation-charts-viewer in the simulation tab",
+        "staffApprovals": 1,
+        "staffRejections": 0
+      },
+      {
+        "number": 5977,
+        "url": "https://github.com/tscircuit/cli/pull/5977",
+        "title": "Add tsci tools power-design to download matching reference circuits",
+        "staffApprovals": 1,
+        "staffRejections": 0
+      },
+      {
+        "number": 2,
+        "url": "https://github.com/tscircuit/simulation-charts-viewer/pull/2",
+        "title": "Add eye diagram and channel waveform views",
         "staffApprovals": 1,
         "staffRejections": 0
       }
@@ -445,7 +430,7 @@
     "approvalsGiven": 16,
     "rejectionsGiven": 0,
     "prsOpened": 89,
-    "prsMerged": 31,
+    "prsMerged": 37,
     "issuesCreated": 0,
     "bountiedIssuesCount": 0,
     "bountiedIssuesTotal": 0,
@@ -459,11 +444,11 @@
         ]
       }
     ],
-    "score": 9,
+    "score": 25,
     "major": 0,
-    "minor": 1,
-    "tiny": 6,
-    "stars": "⭐"
+    "minor": 5,
+    "tiny": 23,
+    "stars": "⭐⭐"
   },
   "YK-03": {
     "githubId": 144125598,
@@ -651,32 +636,24 @@
     "reviewsReceived": 2,
     "rejectionsReceived": 0,
     "approvalsReceived": 2,
-    "staffReviewedPrs": 1,
+    "staffReviewedPrs": 0,
     "staffRejectionsReceived": 0,
-    "staffApprovalsReceived": 1,
-    "staffReviewedPrLinks": [
-      {
-        "number": 677,
-        "url": "https://github.com/tscircuit/jlcsearch/pull/677",
-        "title": "Sync price along with stock",
-        "staffApprovals": 1,
-        "staffRejections": 0
-      }
-    ],
-    "approvalsGiven": 8,
+    "staffApprovalsReceived": 0,
+    "staffReviewedPrLinks": [],
+    "approvalsGiven": 9,
     "rejectionsGiven": 2,
     "prsOpened": 16,
     "prsMerged": 13,
     "issuesCreated": 0,
     "bountiedIssuesCount": 0,
     "bountiedIssuesTotal": 0,
-    "distinctPrsReviewedNonCodeOwner": 7,
-    "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 5,
+    "distinctPrsReviewedNonCodeOwner": 8,
+    "distinctPrsReviewedAsCodeOwner": 1,
+    "score": 14.5,
     "major": 1,
     "minor": 0,
-    "tiny": 0,
-    "stars": "⭐"
+    "tiny": 11,
+    "stars": "⭐⭐"
   },
   "instinct-ai-assistant-tech": {
     "githubId": 364142311,
@@ -761,28 +738,13 @@
   "mohan-bee": {
     "githubId": 167054270,
     "githubLogin": "mohan-bee",
-    "reviewsReceived": 2,
-    "rejectionsReceived": 0,
+    "reviewsReceived": 4,
+    "rejectionsReceived": 1,
     "approvalsReceived": 2,
-    "staffReviewedPrs": 2,
-    "staffRejectionsReceived": 1,
-    "staffApprovalsReceived": 2,
-    "staffReviewedPrLinks": [
-      {
-        "number": 6054,
-        "url": "https://github.com/tscircuit/core/pull/6054",
-        "title": "Use wire widths when checking saved route connections",
-        "staffApprovals": 1,
-        "staffRejections": 1
-      },
-      {
-        "number": 6053,
-        "url": "https://github.com/tscircuit/core/pull/6053",
-        "title": "Reproduce saved routing rejecting overlapping wires",
-        "staffApprovals": 1,
-        "staffRejections": 0
-      }
-    ],
+    "staffReviewedPrs": 0,
+    "staffRejectionsReceived": 0,
+    "staffApprovalsReceived": 0,
+    "staffReviewedPrLinks": [],
     "approvalsGiven": 1,
     "rejectionsGiven": 0,
     "prsOpened": 15,
@@ -791,7 +753,12 @@
     "bountiedIssuesCount": 0,
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 1,
-    "distinctPrsReviewedAsCodeOwner": 0
+    "distinctPrsReviewedAsCodeOwner": 0,
+    "score": 3,
+    "major": 0,
+    "minor": 0,
+    "tiny": 2,
+    "stars": ""
   },
   "ngocsontran208-cyber": {
     "githubId": 239176050,
@@ -856,20 +823,13 @@
   "rushabhcodes": {
     "githubId": 97875843,
     "githubLogin": "rushabhcodes",
-    "reviewsReceived": 22,
+    "reviewsReceived": 23,
     "rejectionsReceived": 1,
-    "approvalsReceived": 16,
-    "staffReviewedPrs": 4,
+    "approvalsReceived": 17,
+    "staffReviewedPrs": 2,
     "staffRejectionsReceived": 0,
-    "staffApprovalsReceived": 4,
+    "staffApprovalsReceived": 2,
     "staffReviewedPrLinks": [
-      {
-        "number": 6034,
-        "url": "https://github.com/tscircuit/core/pull/6034",
-        "title": "fix: make schematic outline colors portable across SVG renderers",
-        "staffApprovals": 1,
-        "staffRejections": 0
-      },
       {
         "number": 6041,
         "url": "https://github.com/tscircuit/core/pull/6041",
@@ -883,28 +843,29 @@
         "title": "fix: initialize via layer ports after board attachment",
         "staffApprovals": 1,
         "staffRejections": 0
-      },
-      {
-        "number": 1029,
-        "url": "https://github.com/tscircuit/circuit-to-svg/pull/1029",
-        "title": "Add Altium-style PCB stackup SVG for viewer embedding",
-        "staffApprovals": 1,
-        "staffRejections": 0
       }
     ],
     "approvalsGiven": 3,
-    "rejectionsGiven": 0,
+    "rejectionsGiven": 1,
     "prsOpened": 47,
-    "prsMerged": 25,
+    "prsMerged": 26,
     "issuesCreated": 0,
     "bountiedIssuesCount": 0,
     "bountiedIssuesTotal": 0,
     "distinctPrsReviewedNonCodeOwner": 3,
     "distinctPrsReviewedAsCodeOwner": 0,
-    "score": 14.5,
+    "reposOwned": [
+      {
+        "repo": "tscircuit/pcb-stackup-viewer",
+        "paths": [
+          "*"
+        ]
+      }
+    ],
+    "score": 15.5,
     "major": 0,
     "minor": 1,
-    "tiny": 12,
+    "tiny": 21,
     "stars": "⭐⭐"
   },
   "seveibar": {
@@ -917,15 +878,15 @@
     "staffRejectionsReceived": 0,
     "staffApprovalsReceived": 0,
     "staffReviewedPrLinks": [],
-    "approvalsGiven": 20,
+    "approvalsGiven": 25,
     "rejectionsGiven": 2,
     "prsOpened": 35,
     "prsMerged": 18,
     "issuesCreated": 0,
     "bountiedIssuesCount": 0,
     "bountiedIssuesTotal": 0,
-    "distinctPrsReviewedNonCodeOwner": 17,
-    "distinctPrsReviewedAsCodeOwner": 1,
+    "distinctPrsReviewedNonCodeOwner": 21,
+    "distinctPrsReviewedAsCodeOwner": 2,
     "reposOwned": [
       {
         "repo": "tscircuit/jscad-electronics",
@@ -940,11 +901,11 @@
         ]
       }
     ],
-    "score": 5,
+    "score": 18.5,
     "major": 0,
-    "minor": 2,
-    "tiny": 0,
-    "stars": "⭐"
+    "minor": 4,
+    "tiny": 12,
+    "stars": "⭐⭐"
   },
   "siribi007-del": {
     "githubId": 309872941,
