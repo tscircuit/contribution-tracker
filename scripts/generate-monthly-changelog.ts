@@ -2,7 +2,6 @@ import fs from "node:fs"
 import path from "node:path"
 import { z } from "zod"
 import { generateAiObjectCached } from "../lib/ai-stuff/sdk"
-import { openai } from "@ai-sdk/openai"
 
 const GUIDELINES = [
   "Ignore PRs that are vague",
@@ -52,7 +51,6 @@ async function main() {
   const { object } = await generateAiObjectCached({
     schema,
     prompt,
-    model: openai("o3"),
   })
 
   const outDir = path.join(process.cwd(), "changelogs")

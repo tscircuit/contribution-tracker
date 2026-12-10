@@ -29,7 +29,8 @@ async function getAiCacheItem(params: any): Promise<any | null> {
     schema: params.schema?._def || params.schema,
     prompt: params.prompt,
     temperature: params.temperature,
-    maxTokens: params.maxTokens,
+    maxOutputTokens: params.maxOutputTokens,
+    providerOptions: params.providerOptions,
     seed: params.seed,
   })
 
@@ -53,7 +54,8 @@ async function setCached(params: any, data: any): Promise<void> {
     schema: params.schema?._def || params.schema,
     prompt: params.prompt,
     temperature: params.temperature,
-    maxTokens: params.maxTokens,
+    maxOutputTokens: params.maxOutputTokens,
+    providerOptions: params.providerOptions,
     seed: params.seed,
   })
   await cache.set(cacheKey, { data, timestamp: Date.now() })
@@ -69,9 +71,10 @@ export async function generateAiObjectCached(
   const truncatedPrompt = truncatePrompt(options.prompt)
 
   const optionsWithDefault = {
+    providerOptions: { openai: { reasoningEffort: "low" } },
     ...options,
     prompt: truncatedPrompt,
-    model: options.model || openai("gpt-4o-mini"),
+    model: options.model || openai.responses("gpt-6-luna"),
   }
   const cached = await getAiCacheItem(optionsWithDefault)
   if (cached) {
