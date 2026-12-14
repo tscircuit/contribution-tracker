@@ -1,3 +1,4 @@
+import { MATCHING_MONTH } from "./sponsorship-profile-matching"
 import type { SendExpense } from "./sponsorship-expense-send"
 import { PAYER_SLUG } from "./sponsorship-expense-report"
 
@@ -7,16 +8,18 @@ export function auditedPaymentStatus({
   payeeId,
   amountCents,
   expenses,
+  month = MATCHING_MONTH,
 }: {
   username: string
   githubId: number
   payeeId: string
   amountCents: number
   expenses: SendExpense[]
+  month?: string
 }) {
   const references = new Set([
-    `${PAYER_SLUG}:github:${githubId}:sponsorship:2026-09`,
-    `tscircuit-2026-09-${username}`.toLowerCase(),
+    `${PAYER_SLUG}:github:${githubId}:sponsorship:${month}`,
+    `tscircuit-${month}-${username}`.toLowerCase(),
   ])
   const period = expenses.filter((expense) =>
     references.has(expense.reference?.toLowerCase() ?? ""),
@@ -26,7 +29,7 @@ export function auditedPaymentStatus({
       (expense) => expense.payeeId !== payeeId || expense.currency !== "USD",
     )
   )
-    throw new Error("September expense identity or currency mismatch")
+    throw new Error(`${month} expense identity or currency mismatch`)
   const paidCents = period
     .filter((expense) => expense.status === "PAID")
     .reduce((sum, expense) => sum + expense.amountCents, 0)

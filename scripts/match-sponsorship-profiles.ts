@@ -3,6 +3,7 @@ import path from "node:path"
 import { createHash } from "node:crypto"
 import {
   MATCHING_MONTH,
+  MATCHING_WEEK_STARTS,
   parseProfiles,
   parseSponsorshipCsv,
   historicalGithubId,
@@ -18,7 +19,7 @@ import {
 import type { VisibleExpense } from "../lib/sponsorship-expense-report"
 
 // Scan all visible received expenses, not expenses created in the payout month.
-// This allows September work to be paid in November or later.
+// This allows October work to be paid in November or later.
 export async function fetchVisibleExpenses(): Promise<VisibleExpense[]> {
   const expenses: VisibleExpense[] = []
   let expectedCount: number | undefined
@@ -139,16 +140,16 @@ export async function requestJson(url: string, options: RequestInit = {}) {
 async function main() {
   if (process.argv.length > 2)
     throw new Error(
-      "This script is locked to September 2026 and takes no arguments",
+      "This script is locked to October 2026 and takes no arguments",
     )
   const source = fs.readFileSync(`sponsorships/${MATCHING_MONTH}.csv`, "utf8")
   const profileSource = fs.readFileSync("sponsorship-profiles.json", "utf8")
   const sponsorships = parseSponsorshipCsv(source)
   if (!sponsorships.length) throw new Error("No sponsorships found")
   const profiles = parseProfiles(profileSource)
-  const overviews = ["01", "08", "15", "22"].map((day) =>
+  const overviews = MATCHING_WEEK_STARTS.map((weekStart) =>
     JSON.parse(
-      fs.readFileSync(`contribution-overviews/2026-09-${day}.json`, "utf8"),
+      fs.readFileSync(`contribution-overviews/${weekStart}.json`, "utf8"),
     ),
   )
   const recipients = new Set<string>()

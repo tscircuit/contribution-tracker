@@ -283,6 +283,11 @@ test("PR allocation preserves star weighting, exact cents, and the real Septembe
 })
 
 test("invitation API requests notification for the saved account without a new email secret", async () => {
+  const activePlan = {
+    ...plan,
+    month: "2026-10",
+    reference: plan.reference.replace("2026-09", "2026-10"),
+  }
   const originalFetch = globalThis.fetch
   globalThis.fetch = (async (_url, options) => {
     const request = JSON.parse(options!.body as string)
@@ -292,31 +297,28 @@ test("invitation API requests notification for the saved account without a new e
     })
     expect(request.variables.expense.payee.email).toBeUndefined()
     expect(request.variables.expense.items[0].amountV2.valueInCents).toBe(700)
-    expect(request.variables.expense.reference).toBe(plan.reference)
+    expect(request.variables.expense.reference).toBe(activePlan.reference)
     return Response.json({
       data: {
         draftExpenseAndInviteUser: {
           ...expense,
+          reference: activePlan.reference,
           amountV2: { valueInCents: 700, currency: "USD" },
           payee: { id: "sender" },
-          draft: { payee: { slug: "mohan" }, reference: plan.reference },
+          draft: { payee: { slug: "mohan" }, reference: activePlan.reference },
         },
       },
     })
   }) as typeof fetch
   try {
-    expect(
-      (
-        await createSponsorshipInvitation({
-          plan,
-        })
-      ).payeeId,
-    ).toBe(plan.payeeId)
+    const created = await createSponsorshipInvitation({ plan: activePlan })
+    expect(created.payeeId).toBe(plan.payeeId)
+    expect(created.reference).toBe(activePlan.reference)
     await expect(
       createSponsorshipInvitation({
-        plan: { ...plan, month: "2026-10" },
+        plan: { ...activePlan, month: "2026-09" },
       }),
-    ).rejects.toThrow("Only September")
+    ).rejects.toThrow("Only October")
   } finally {
     globalThis.fetch = originalFetch
   }
@@ -327,7 +329,9 @@ test("GitHub ledger uses an atomic create and SHA-conditional confirmation on a 
   const savedRepository = process.env.GITHUB_REPOSITORY
   process.env.GITHUB_REPOSITORY = "tscircuit/contribution-tracker"
   const writes: Array<Record<string, unknown>> = []
+  const requests: string[] = []
   globalThis.fetch = (async (url, options) => {
+    requests.push(String(url))
     if (String(url).includes("/git/ref/"))
       return Response.json({ object: { sha: "base" } })
     if (options?.method !== "PUT") return new Response(null, { status: 404 })
@@ -345,6 +349,16 @@ test("GitHub ledger uses an atomic create and SHA-conditional confirmation on a 
     }
     await store.write(record)
     await store.write({ ...record, state: "confirmed", expenseId: expense.id })
+    expect(
+      requests.some((url) =>
+        url.includes("sponsorship-expense-ledger/2026-10/github-123.json"),
+      ),
+    ).toBe(true)
+    expect(
+      requests.some((url) =>
+        url.includes("sponsorship-expense-ledger/2026-09/"),
+      ),
+    ).toBe(false)
     expect(writes[0].branch).toBe("opencollective-expense-ledger")
     expect(writes[0].sha).toBeUndefined()
     expect(writes[1].sha).toBe("revision-1")
@@ -382,11 +396,12 @@ test("invoice invitation uses the selected contributor rather than a fixed recip
   const selectedPlan: SendPlan = {
     ...plan,
     username: "another-contributor",
+    month: "2026-10",
     githubId: 999,
     payeeId: "another-payee",
     payeeLegacyId: 999,
     payeeSlug: "another-account",
-    reference: "tscircuit-contributors:github:999:sponsorship:2026-09",
+    reference: "tscircuit-contributors:github:999:sponsorship:2026-10",
   }
   globalThis.fetch = (async (_url, options) => {
     const request = JSON.parse(options!.body as string)
@@ -434,4 +449,50 @@ test("missing and invalid recipient inputs fail before reading a report or calli
     expect(result.exitCode).toBe(1)
     expect(result.stderr.toString()).toContain("Choose a valid GitHub username")
   }
+})
+
+test("October creates once despite an existing September payment, then reconciles on rerun", async () => {
+  const octoberPlan = {
+    ...plan,
+    month: "2026-10",
+    reference: plan.reference.replace("2026-09", "2026-10"),
+  }
+  const ledger = new MemoryLedger()
+  const expenses: SendExpense[] = [{ ...expense, status: "PAID" }]
+  let creates = 0
+  const remote: SendRemote = {
+    list: async () => expenses,
+    create: async () => {
+      creates++
+      const created = {
+        ...expense,
+        id: "october-expense",
+        reference: octoberPlan.reference,
+      }
+      expenses.push(created)
+      return created
+    },
+  }
+  expect(
+    (
+      await sendExpenseOnce({
+        plan: octoberPlan,
+        ledger,
+        remote,
+        excludedIds: new Set(),
+      })
+    ).outcome,
+  ).toBe("created")
+  expect(
+    (
+      await sendExpenseOnce({
+        plan: octoberPlan,
+        ledger,
+        remote,
+        excludedIds: new Set(),
+      })
+    ).outcome,
+  ).toBe("existing")
+  expect(creates).toBe(1)
+  expect(ledger.record?.reference).toBe(octoberPlan.reference)
 })

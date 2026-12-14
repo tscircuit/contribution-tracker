@@ -1,4 +1,11 @@
-export const MATCHING_MONTH = "2026-09"
+export const MATCHING_MONTH = "2026-10"
+
+export const MATCHING_WEEK_STARTS = [
+  "2026-09-29",
+  "2026-10-06",
+  "2026-10-13",
+  "2026-10-20",
+] as const
 
 export type GithubUsername = string
 

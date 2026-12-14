@@ -33,7 +33,7 @@ GitHub identity handling and Discord registration in `users.json` are unchanged.
 ## Open Collective Sponsorships (manual only)
 
 Open **Actions → Open Collective Sponsorships → Run workflow**, selecting **main**.
-The same workflow remains manual-only and restricted to September 2026.
+The same workflow remains manual-only and restricted to October 2026.
 
 This existing Action remains report-only. It never creates expenses or sends
 invitations. Use the existing test workflow below when you explicitly want to
@@ -41,8 +41,8 @@ create an invoice for a selected recipient.
 
 ### Reporting
 
-The Action reads `sponsorships/2026-09.csv` and `sponsorship-profiles.json`, verifies
-GitHub numeric IDs against the September overviews, and resolves public Open
+The Action reads `sponsorships/2026-10.csv` and `sponsorship-profiles.json`, verifies
+GitHub numeric IDs against the October overviews, and resolves public Open
 Collective account IDs. It rejects duplicate JSON keys before parsing discards
 them, duplicate recipients, invalid URLs/amounts, changed identities, and failed
 profile lookups. It never matches display names or assumes usernames match across
@@ -58,18 +58,18 @@ pending, partial, unknown payments and ownership still require review.
 The public expense scan covers all creation dates. Recipient ID plus exact
 references identify contribution months, regardless of when payment happens:
 
-- `tscircuit-contributors:github:<numeric-id>:sponsorship:2026-09`
-- `tscircuit-2026-09-<github-username>` (legacy reference)
+- `tscircuit-contributors:github:<numeric-id>:sponsorship:2026-10`
+- `tscircuit-2026-10-<github-username>` (legacy reference)
 
 Expense links show their own status, currency, and amount. An unassigned
-`PAID: USD 10.00 (contribution month unverified)` does not mean the full September
+`PAID: USD 10.00 (contribution month unverified)` does not mean the full October
 sponsorship was paid. Unknown periods, partial amounts, and multiple matching
 expenses need review. Public visibility can hide drafts/references; missing
 visible evidence is **unknown**, not proof of nonpayment. Incomplete public scans
 are discarded and marked unavailable. The sender uses a separate authenticated
 scan and does not rely on this public payment evidence to authorize creation.
 
-Download `sponsorship-profile-matches-2026-09` from the run's Artifacts section.
+Download `sponsorship-profile-matches-2026-10` from the run's Artifacts section.
 The normal table is a pre-send snapshot. Sending appends an explicit result and
 expense link to the summary and records `sendResult` in JSON.
 
@@ -78,9 +78,9 @@ expense link to the summary and records `sendResult` in JSON.
 The existing API test workflow is now named **Open Collective Sponsorship Test**.
 It has two manual operations:
 
-- `check_api` (default): authenticate and preview all September sponsorships, without creating anything. The job summary lists each linked contributor's CSV amount, confirmed September payment, remaining amount, status, and existing expense links. Download `sponsorship-preview-2026-09` for the JSON report and summary.
+- `check_api` (default): authenticate and preview all October sponsorships, without creating anything. The job summary lists each linked contributor's CSV amount, confirmed October payment, remaining amount, status, and existing expense links. Download `sponsorship-preview-2026-10` for the JSON report and summary.
 - `create_invoice`: enter a contributor's GitHub username in **recipient** to
-  create one invoice for that contributor's September 2026 sponsorship. The input
+  create one invoice for that contributor's October 2026 sponsorship. The input
   must match a sponsorship CSV row and registered profile. There is no default
   recipient or named recipient hardcoded in the sender.
 
@@ -97,7 +97,7 @@ The saved Open Collective account is used as-is. Incognito profiles may not have
 email recipients, so notification delivery is not guaranteed; the expense link
 is reported for manual follow-up. No email addresses are collected.
 
-The amount comes from the selected contributor's September CSV row, not a coded
+The amount comes from the selected contributor's October CSV row, not a coded
 price. Each merged PR from the same payout weeks gets a line item weighted by
 `2 ** (stars - 1)`, with exact cent allocation to the CSV total.
 
@@ -116,16 +116,12 @@ Do not delete the ledger branch or reset its records.
 
 The permanent key combines payer, immutable GitHub contributor ID, sponsorship
 purpose, and contribution month. A full authenticated scan checks drafts and
-submitted expenses before creating anything. An existing September invoice blocks
-a second September invoice even when paid in November. Another contribution month
+submitted expenses before creating anything. An existing October invoice blocks
+a second October invoice even when paid later. Another contribution month
 is a different key. Existing rejected/canceled invoices also stop automatic
 replacement and need reconciliation.
 
-Expenses with unknown periods block sending unless explicitly reviewed. The $10
-paid test expense recorded in the sending config was confirmed by Abse2001 as
-separate from September. For that recipient, the sender verifies its ID, payee, paid status, currency,
-and amount before honoring that exception; it never assumes all $10 payments are
-tests or deducts them from sponsorships.
+Expenses with unknown periods block sending unless explicitly reviewed. The historical test-expense exclusions are scoped to September 2026 and do not apply to October. Never copy an earlier month's one-time exception into a new payment month automatically. Known September sponsorship references do not settle or block October; unassigned expenses still require review.
 
 An atomic ledger reservation is saved **before** the creation mutation. The
 confirmed expense ID is saved afterward. A timeout, failed confirmation write,
@@ -152,17 +148,17 @@ retry without credentials; rate limits and other access failures stop the lookup
 Creation mutations are never retried automatically. Error bodies, tokens, query
 strings, and private response bodies are not printed.
 
-### September payment preview
+### October payment preview
 
-Both **Open Collective Sponsorships** and the test workflow's **check_api** operation use the same read-only preview script. Amounts come from `sponsorships/2026-09.csv`, the same source used by `create_invoice`, rather than a separate historical review file. Matching reports are checked against the current CSV and profile hashes before previewing.
+Both **Open Collective Sponsorships** and the test workflow's **check_api** operation use the same read-only preview script. Amounts come from `sponsorships/2026-10.csv`, the same source used by `create_invoice`, rather than a separate historical review file. Matching reports are checked against the current CSV and profile hashes before previewing.
 
-The preview uses the existing `OPENCOLLECTIVE_TOKEN` secret with collective-admin visibility to inspect received expenses, including drafts. It checks the September contribution reference and verified recipient, regardless of creation or payment date. A confirmed September payment at least as large as the CSV amount settles the sponsorship. Unrelated test payments do not settle September.
+The preview uses the existing `OPENCOLLECTIVE_TOKEN` secret with collective-admin visibility to inspect received expenses, including drafts. It checks the October contribution reference and verified recipient, regardless of creation or payment date. A confirmed October payment at least as large as the CSV amount settles the sponsorship. Unrelated test payments do not settle October.
 
-The table includes paid contributors as well as outstanding contributors. It shows the sponsorship amount, confirmed September paid amount, remaining amount, payment status, and existing September expense links. Missing profiles are listed separately and omitted from payout totals.
+The table includes paid contributors as well as outstanding contributors. It shows the sponsorship amount, confirmed October paid amount, remaining amount, payment status, and existing October expense links. Missing profiles are listed separately and omitted from payout totals.
 
 - **Ready to invoice:** unpaid sponsorships with no conflicting expense evidence.
 - **Requires review:** existing/pending invoices, partial payments, or expenses with unverified contribution periods. These are not included in the ready total.
-- **Paid:** fully settled September sponsorships, with zero remaining amount.
+- **Paid:** fully settled October sponsorships, with zero remaining amount.
 
 A failed or incomplete authenticated lookup stops the preview; it never treats unavailable payment history as proof of nonpayment. A preview does not authorize another invoice when an existing period expense blocks sending.
 
