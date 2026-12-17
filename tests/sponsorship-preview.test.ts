@@ -13,14 +13,14 @@ import type { SendExpense } from "../lib/sponsorship-expense-send"
 
 function previewInput(missingUsernames: string[] = []) {
   const sponsorships = parseSponsorshipCsv(
-    fs.readFileSync("sponsorships/2026-09.csv", "utf8"),
+    fs.readFileSync("sponsorships/2026-10.csv", "utf8"),
   )
   return {
     sponsorships,
     sourceSha256: "csv-sha",
     profilesSha256: "profiles-sha",
     matching: {
-      month: "2026-09",
+      month: "2026-10",
       sourceSha256: "csv-sha",
       profilesSha256: "profiles-sha",
       ...summarizeMatchedSponsorships(
@@ -40,7 +40,7 @@ function previewInput(missingUsernames: string[] = []) {
             ...contributorExpenseStatus({
               contributor,
               expenses: [],
-              month: "2026-09",
+              month: "2026-10",
               lookupAvailable: true,
             }),
           }
@@ -77,9 +77,9 @@ function existingExpense(overrides: Partial<SendExpense> = {}): SendExpense {
     id: "expense",
     legacyId: 1,
     status: "PAID",
-    reference: "tscircuit-2026-09-Devesh36",
+    reference: "tscircuit-2026-10-Devesh36",
     payeeId: "account-Devesh36",
-    amountCents: 3000,
+    amountCents: 7000,
     currency: "USD",
     ...overrides,
   }
@@ -89,7 +89,7 @@ test("preview uses all current CSV amounts, including an individual amount", asy
   const input = previewInput()
   const report = await buildSponsorshipPreview(input, previewContext())
   expect(report.rows).toHaveLength(input.sponsorships.length)
-  expect(report.readyCents).toBe(55250)
+  expect(report.readyCents).toBe(58000)
   expect(report.reviewCents).toBe(0)
   expect(
     report.rows.find((row) => row.username === "mohan-bee")?.amountCents,
@@ -105,17 +105,17 @@ test("paid contributors remain visible and are not counted as ready to invoice",
   const row = report.rows.find((row) => row.username === "Devesh36")!
   expect(row.status).toBe("paid")
   expect(row.remainingCents).toBe(0)
-  expect(report.readyCents).toBe(52250)
+  expect(report.readyCents).toBe(51000)
   const summary = renderSponsorshipPreview(report)
   expect(summary).toContain("[Devesh36]")
   expect(summary).toContain("paid |")
-  expect(summary).toContain("PAID USD 30.00")
+  expect(summary).toContain("PAID USD 70.00")
   expect(summary).toContain(
     "No expenses, invoices, emails or payments are sent",
   )
 })
 
-test("pending and partial September payments require review instead of appearing ready", async () => {
+test("pending and partial October payments require review instead of appearing ready", async () => {
   for (const expense of [
     existingExpense({ status: "PENDING" }),
     existingExpense({ amountCents: 1000 }),
@@ -124,8 +124,8 @@ test("pending and partial September payments require review instead of appearing
       previewInput(),
       previewContext([expense]),
     )
-    expect(report.readyCents).toBe(52250)
-    expect(report.reviewCents).toBe(expense.status === "PENDING" ? 3000 : 2000)
+    expect(report.readyCents).toBe(51000)
+    expect(report.reviewCents).toBe(expense.status === "PENDING" ? 7000 : 6000)
     expect(report.rows.find((row) => row.username === "Devesh36")?.status).toBe(
       expense.status === "PENDING"
         ? "existing-expense-do-not-resend"
@@ -134,26 +134,26 @@ test("pending and partial September payments require review instead of appearing
   }
 })
 
-test("an unassigned test payment never marks September settled", async () => {
+test("an unassigned test payment never marks October settled", async () => {
   const report = await buildSponsorshipPreview(
     previewInput(),
     previewContext([existingExpense({ reference: null, amountCents: 1000 })]),
   )
-  expect(report.readyCents).toBe(52250)
-  expect(report.reviewCents).toBe(3000)
+  expect(report.readyCents).toBe(51000)
+  expect(report.reviewCents).toBe(7000)
   expect(report.rows.find((row) => row.username === "Devesh36")?.status).toBe(
     "unverified-period-review",
   )
 })
 
-test("another contribution month does not block this September preview", async () => {
+test("another contribution month does not block this October preview", async () => {
   const report = await buildSponsorshipPreview(
     previewInput(),
     previewContext([
-      existingExpense({ reference: "tscircuit-2026-10-Devesh36" }),
+      existingExpense({ reference: "tscircuit-2026-09-Devesh36" }),
     ]),
   )
-  expect(report.readyCents).toBe(55250)
+  expect(report.readyCents).toBe(58000)
 })
 
 test("stale CSV/profile matching and altered amounts cannot produce a preview", async () => {
@@ -180,7 +180,7 @@ test("missing profiles are listed but omitted from payout totals", async () => {
   ).toBe(false)
   const report = await buildSponsorshipPreview(input, previewContext())
   expect(report.missingProfiles).toEqual([input.sponsorships[0].username])
-  expect(report.readyCents).toBe(55250 - input.sponsorships[0].amountCents)
+  expect(report.readyCents).toBe(58000 - input.sponsorships[0].amountCents)
 })
 
 test("incomplete permissions or changed recipient identity stop the preview", async () => {
@@ -209,8 +209,8 @@ test("a paid zero-dollar expense still blocks another invoice", async () => {
   expect(report.rows.find((row) => row.username === "Devesh36")?.status).toBe(
     "existing-expense-do-not-resend",
   )
-  expect(report.readyCents).toBe(52250)
-  expect(report.reviewCents).toBe(3000)
+  expect(report.readyCents).toBe(51000)
+  expect(report.reviewCents).toBe(7000)
 })
 
 test("the producer's all-missing report yields an empty preview with zero totals", async () => {

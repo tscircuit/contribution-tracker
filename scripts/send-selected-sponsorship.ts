@@ -1,7 +1,9 @@
+import { reviewedTestExpensesForMonth } from "../lib/sponsorship-expense-exclusions"
 import fs from "node:fs"
 import { PAYER_SLUG } from "../lib/sponsorship-expense-report"
 import {
   MATCHING_MONTH,
+  MATCHING_WEEK_STARTS,
   parseProfiles,
   parseSponsorshipCsv,
 } from "../lib/sponsorship-profile-matching"
@@ -215,7 +217,7 @@ export async function createSponsorshipInvitation({
   plan,
 }: { plan: SendPlan }) {
   if (plan.month !== MATCHING_MONTH || plan.payerSlug !== PAYER_SLUG)
-    throw new Error("Only September 2026 sponsorships can be sent")
+    throw new Error("Only October 2026 sponsorships can be sent")
   const data = await collectiveQuery(
     `mutation InviteSponsorship($expense:ExpenseInviteDraftInput!,$payer:AccountReferenceInput!){draftExpenseAndInviteUser(expense:$expense,account:$payer,skipInvite:false,lockedFields:[AMOUNT]){${EXPENSE_FIELDS}}}`,
     {
@@ -243,7 +245,7 @@ export async function createSponsorshipInvitation({
 async function main() {
   if (process.argv.length > 2)
     throw new Error(
-      "Sender takes no arguments; set SPONSORSHIP_RECIPIENT to select a September contributor",
+      "Sender takes no arguments; set SPONSORSHIP_RECIPIENT to select an October contributor",
     )
   if (
     process.env.GITHUB_REPOSITORY !== "tscircuit/contribution-tracker" ||
@@ -316,16 +318,14 @@ async function main() {
     !Number.isSafeInteger(payee.legacyId)
   )
     throw new Error("Recipient identity changed; review before sending")
-  const prs = ["01", "08", "15", "22"]
-    .flatMap((day) =>
-      JSON.parse(fs.readFileSync(`pr-analysis/2026-09-${day}.json`, "utf8")),
-    )
-    .filter(
-      (pr) =>
-        (pr.contributorId ?? pr.user?.id) === row.githubId &&
-        pr.state === "merged" &&
-        pr.merged_at,
-    )
+  const prs = MATCHING_WEEK_STARTS.flatMap((weekStart) =>
+    JSON.parse(fs.readFileSync(`pr-analysis/${weekStart}.json`, "utf8")),
+  ).filter(
+    (pr) =>
+      (pr.contributorId ?? pr.user?.id) === row.githubId &&
+      pr.state === "merged" &&
+      pr.merged_at,
+  )
   const plan: SendPlan = {
     month: MATCHING_MONTH,
     githubId: row.githubId,
@@ -338,9 +338,11 @@ async function main() {
     reference: `${PAYER_SLUG}:github:${row.githubId}:sponsorship:${MATCHING_MONTH}`,
     items: allocatePrItems({ prs, amountCents: row.amountCents }),
   }
-  const reviewedExclusions = config.excludedTestExpenses.filter(
-    (entry: { payeeId: string }) => entry.payeeId === plan.payeeId,
-  )
+  const reviewedExclusions = reviewedTestExpensesForMonth({
+    entries: config.excludedTestExpenses,
+    month: MATCHING_MONTH,
+    payeeId: plan.payeeId,
+  })
   const result = await sendExpenseOnce({
     plan,
     ledger: new GithubLedgerStore(row.githubId),

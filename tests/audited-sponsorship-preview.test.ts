@@ -3,6 +3,7 @@ import { auditedPaymentStatus } from "../lib/audited-sponsorship-preview"
 import type { SendExpense } from "../lib/sponsorship-expense-send"
 const contributor = {
   username: "example",
+  month: "2026-09",
   githubId: 123,
   payeeId: "account",
   amountCents: 20000,

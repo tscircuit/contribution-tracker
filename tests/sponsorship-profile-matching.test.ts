@@ -6,6 +6,7 @@ import {
   historicalGithubId,
   requireGithubIdentity,
   MATCHING_MONTH,
+  MATCHING_WEEK_STARTS,
 } from "../lib/sponsorship-profile-matching"
 
 const profile = (url: string | null) => ({ openCollectiveProfileUrl: url })
@@ -136,19 +137,19 @@ test("historical numeric ID prevents reused or renamed GitHub usernames from mat
   expect(() => historicalGithubId("alice", [{}])).toThrow("Missing")
 })
 
-test("September fixture uses approved payouts and durable identities", () => {
-  expect(MATCHING_MONTH).toBe("2026-09")
+test("October fixture uses approved payouts and durable identities", () => {
+  expect(MATCHING_MONTH).toBe("2026-10")
   const rows = parseSponsorshipCsv(
     fs.readFileSync(`sponsorships/${MATCHING_MONTH}.csv`, "utf8"),
   )
-  const overviews = ["01", "08", "15", "22"].map((day) =>
+  const overviews = MATCHING_WEEK_STARTS.map((weekStart) =>
     JSON.parse(
-      fs.readFileSync(`contribution-overviews/2026-09-${day}.json`, "utf8"),
+      fs.readFileSync(`contribution-overviews/${weekStart}.json`, "utf8"),
     ),
   )
   expect(rows).toHaveLength(7)
   expect(rows.find((row) => row.username === "trixie010")?.amountCents).toBe(
-    1000,
+    3000,
   )
   for (const row of rows)
     expect(historicalGithubId(row.username, overviews)).toBeGreaterThan(0)

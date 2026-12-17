@@ -147,6 +147,7 @@ export async function buildSponsorshipPreview(
     })
     const payment = auditedPaymentStatus({
       ...sponsorship,
+      month: MATCHING_MONTH,
       githubId: matched.githubId!,
       payeeId: account.id,
       expenses,
@@ -208,12 +209,12 @@ Matched sponsorship total: **${formatUsd(preview.sponsorshipCents)} USD**.
 Ready to invoice: **${formatUsd(preview.readyCents)} USD**. Remaining amount requiring review: **${formatUsd(preview.reviewCents)} USD**.
 Amounts come from the current sponsorship CSV. “Ready” means no blocking expense was found; invoices still require the separate create_invoice operation.
 
-| Contributor | Sponsorship | Paid for September | Remaining | Status | Existing September expenses |
+| Contributor | Sponsorship | Paid for ${preview.month} | Remaining | Status | Existing ${preview.month} expenses |
 | --- | ---: | ---: | ---: | --- | --- |
 ${preview.rows.map((row) => `| [${row.username}](${row.profileUrl}) | ${formatUsd(row.amountCents)} | ${formatUsd(row.paidCents)} | ${formatUsd(row.remainingCents)} | ${row.status} | ${expenseLinks(row.expenses)} |`).join("\n")}
 
 Missing profiles (not included in totals): ${preview.missingProfiles.join(", ") || "none"}.
 
-Paid expenses are matched by recipient and September contribution reference, regardless of payment date. Unrelated test payments do not settle September. Pending invoices, partial payments and unassigned expenses require review and are not counted as ready to invoice.
+Paid expenses are matched by recipient and ${preview.month} contribution reference, regardless of payment date. Unrelated test payments do not settle ${preview.month}. Pending invoices, partial payments and unassigned expenses require review and are not counted as ready to invoice.
 `
 }
