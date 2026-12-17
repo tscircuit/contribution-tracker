@@ -21,9 +21,16 @@ async function main() {
   const source = fs.readFileSync(`sponsorships/${MATCHING_MONTH}.csv`, "utf8")
   const profileSource = fs.readFileSync("sponsorship-profiles.json", "utf8")
   const directory = `sponsorship-matches/${MATCHING_MONTH}`
+  const exclusions = JSON.parse(
+    fs.readFileSync("sponsorship-expense-exclusions.json", "utf8"),
+  )
   const preview = await buildSponsorshipPreview(
     {
       sponsorships: parseSponsorshipCsv(source),
+      reviewedExclusions: [
+        ...exclusions.excludedTestExpenses,
+        ...(exclusions.excludedPriorExpenses ?? []),
+      ],
       matching: JSON.parse(
         fs.readFileSync(`${directory}/matches.json`, "utf8"),
       ),

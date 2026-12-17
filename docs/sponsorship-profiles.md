@@ -121,7 +121,7 @@ a second October invoice even when paid later. Another contribution month
 is a different key. Existing rejected/canceled invoices also stop automatic
 replacement and need reconciliation.
 
-Expenses with unknown periods block sending unless explicitly reviewed. The historical test-expense exclusions are scoped to September 2026 and do not apply to October. Never copy an earlier month's one-time exception into a new payment month automatically. Known September sponsorship references do not settle or block October; unassigned expenses still require review.
+Expenses with unknown periods block sending unless explicitly reviewed. The historical test-expense exclusions are scoped to September 2026 and do not apply to October. Never copy an earlier month's one-time exception into a new payment month automatically. Known September sponsorship references do not settle or block October; unassigned expenses still require review. Explicitly reviewed prior payments can be recorded separately in `excludedPriorExpenses`, scoped to the contribution month and verified expense ID, payee, paid status, currency and amount. Both preview and sender verify the same records before excluding them. A current-month sponsorship reference can never be bypassed with a prior-payment exclusion.
 
 An atomic ledger reservation is saved **before** the creation mutation. The
 confirmed expense ID is saved afterward. A timeout, failed confirmation write,
@@ -154,7 +154,7 @@ Both **Open Collective Sponsorships** and the test workflow's **check_api** oper
 
 The preview uses the existing `OPENCOLLECTIVE_TOKEN` secret with collective-admin visibility to inspect received expenses, including drafts. It checks the October contribution reference and verified recipient, regardless of creation or payment date. A confirmed October payment at least as large as the CSV amount settles the sponsorship. Unrelated test payments do not settle October.
 
-The table includes paid contributors as well as outstanding contributors. It shows the sponsorship amount, confirmed October paid amount, remaining amount, payment status, and existing October expense links. Missing profiles are listed separately and omitted from payout totals.
+The table includes paid contributors as well as outstanding contributors. It shows the sponsorship amount, confirmed October paid amount, remaining amount, payment status, existing October expense links, and reviewed prior-payment links. Missing profiles are listed separately and omitted from payout totals.
 
 - **Ready to invoice:** unpaid sponsorships with no conflicting expense evidence.
 - **Requires review:** existing/pending invoices, partial payments, or expenses with unverified contribution periods. These are not included in the ready total.
