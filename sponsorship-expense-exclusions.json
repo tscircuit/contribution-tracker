@@ -16,5 +16,55 @@
       "reason": "Confirmed as a separate prior payment; the full September sponsorship remains payable.",
       "month": "2026-09"
     }
+  ],
+  "excludedPriorExpenses": [
+    {
+      "id": "ex_RE0hWzww43nWnHseHiBYH",
+      "amountCents": 500,
+      "currency": "USD",
+      "payeeId": "acc_h96SxJP8YI2G2cC07XQxe",
+      "month": "2026-10",
+      "reason": "Confirmed by Abse2001 as an earlier payment, not part of October 2026 sponsorship."
+    },
+    {
+      "id": "ex_gGcthHTnG7wpz9xfq3P0N",
+      "amountCents": 4500,
+      "currency": "USD",
+      "payeeId": "acc_h96SxJP8YI2G2cC07XQxe",
+      "month": "2026-10",
+      "reason": "Confirmed by Abse2001 as an earlier payment, not part of October 2026 sponsorship."
+    },
+    {
+      "id": "ex_IkMuQRGO7Efaa3CClZxbi",
+      "amountCents": 90000,
+      "currency": "USD",
+      "payeeId": "acc_9pYkhsxI17jMzmSlmeYTz",
+      "month": "2026-10",
+      "reason": "Confirmed by Abse2001 as an earlier payment, not part of October 2026 sponsorship."
+    },
+    {
+      "id": "ex_FjEgYjO8SjTJe86SKl470",
+      "amountCents": 1000,
+      "currency": "USD",
+      "payeeId": "acc_g9f1dM0dHTQ20oKBxrOld",
+      "month": "2026-10",
+      "reason": "Confirmed by Abse2001 as an earlier payment, not part of October 2026 sponsorship."
+    },
+    {
+      "id": "ex_Y7bxOXnTrZYKtym3Fl8m0",
+      "amountCents": 1000,
+      "currency": "USD",
+      "payeeId": "acc_h96SxJP8YI2G2cC07XQxe",
+      "month": "2026-10",
+      "reason": "Confirmed by Abse2001 as an earlier payment, not part of October 2026 sponsorship."
+    },
+    {
+      "id": "ex_SfHLOhmlQEf01sziHs0r5",
+      "amountCents": 1000,
+      "currency": "USD",
+      "payeeId": "acc_9pYkhsxI17jMzmSlmeYTz",
+      "month": "2026-10",
+      "reason": "Confirmed by Abse2001 as an earlier payment, not part of October 2026 sponsorship."
+    }
   ]
 }

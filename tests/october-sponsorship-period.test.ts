@@ -7,7 +7,7 @@ import {
 } from "../lib/sponsorship-profile-matching"
 import { getFullWeeksForMonth } from "../scripts/generate-sponsorship-csv"
 import { auditedPaymentStatus } from "../lib/audited-sponsorship-preview"
-import { reviewedTestExpensesForMonth } from "../lib/sponsorship-expense-exclusions"
+import { reviewedExpenseExclusionsForMonth } from "../lib/sponsorship-expense-exclusions"
 import type { SendExpense } from "../lib/sponsorship-expense-send"
 
 const contributor = {
@@ -82,14 +82,14 @@ test("the one-time September test-expense exclusions cannot carry into October",
   expect(excludedTestExpenses.length).toBeGreaterThan(0)
   for (const entry of excludedTestExpenses) {
     expect(
-      reviewedTestExpensesForMonth({
+      reviewedExpenseExclusionsForMonth({
         entries: excludedTestExpenses,
         month: "2026-09",
         payeeId: entry.payeeId,
       }),
     ).toContainEqual(entry)
     expect(
-      reviewedTestExpensesForMonth({
+      reviewedExpenseExclusionsForMonth({
         entries: excludedTestExpenses,
         month: MATCHING_MONTH,
         payeeId: entry.payeeId,

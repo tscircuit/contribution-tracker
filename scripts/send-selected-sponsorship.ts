@@ -1,4 +1,7 @@
-import { reviewedTestExpensesForMonth } from "../lib/sponsorship-expense-exclusions"
+import {
+  reviewedExpenseExclusionsForMonth,
+  verifyReviewedExpenseExclusions,
+} from "../lib/sponsorship-expense-exclusions"
 import fs from "node:fs"
 import { PAYER_SLUG } from "../lib/sponsorship-expense-report"
 import {
@@ -338,33 +341,26 @@ async function main() {
     reference: `${PAYER_SLUG}:github:${row.githubId}:sponsorship:${MATCHING_MONTH}`,
     items: allocatePrItems({ prs, amountCents: row.amountCents }),
   }
-  const reviewedExclusions = reviewedTestExpensesForMonth({
-    entries: config.excludedTestExpenses,
+  const reviewedExclusions = reviewedExpenseExclusionsForMonth({
+    entries: [
+      ...config.excludedTestExpenses,
+      ...(config.excludedPriorExpenses ?? []),
+    ],
     month: MATCHING_MONTH,
     payeeId: plan.payeeId,
   })
   const result = await sendExpenseOnce({
     plan,
     ledger: new GithubLedgerStore(row.githubId),
-    excludedIds: new Set(reviewedExclusions.map((entry: any) => entry.id)),
+    excludedIds: new Set(reviewedExclusions.map((entry) => entry.id)),
     remote: {
       list: async () => {
         const expenses = await listAuthenticatedExpenses(plan)
-        for (const excluded of reviewedExclusions) {
-          const existing = expenses.find(
-            (expense) => expense.id === excluded.id,
-          )
-          if (
-            !existing ||
-            existing.status !== "PAID" ||
-            existing.payeeId !== excluded.payeeId ||
-            existing.amountCents !== excluded.amountCents ||
-            existing.currency !== excluded.currency
-          )
-            throw new Error(
-              "Reviewed test expense changed or is hidden; reconcile before sending",
-            )
-        }
+        verifyReviewedExpenseExclusions({
+          expenses,
+          exclusions: reviewedExclusions,
+          month: MATCHING_MONTH,
+        })
         return expenses
       },
       create: () => createSponsorshipInvitation({ plan }),

@@ -1,3 +1,8 @@
+import {
+  reviewedExpenseExclusionsForMonth,
+  verifyReviewedExpenseExclusions,
+  type ReviewedExpenseExclusion,
+} from "./sponsorship-expense-exclusions"
 import { auditedPaymentStatus } from "./audited-sponsorship-preview"
 import { PAYER_SLUG } from "./sponsorship-expense-report"
 import type { SendExpense, SendPlan } from "./sponsorship-expense-send"
@@ -37,7 +42,9 @@ export async function buildSponsorshipPreview(
     matching,
     sourceSha256,
     profilesSha256,
+    reviewedExclusions = [],
   }: {
+    reviewedExclusions?: ReviewedExpenseExclusion[]
     sponsorships: SponsorshipRow[]
     matching: {
       month: string
@@ -145,17 +152,36 @@ export async function buildSponsorshipPreview(
       payeeLegacyId: account.legacyId!,
       payeeSlug: slug,
     })
+    const exclusions = reviewedExpenseExclusionsForMonth({
+      entries: reviewedExclusions,
+      month: MATCHING_MONTH,
+      payeeId: account.id,
+    })
+    verifyReviewedExpenseExclusions({
+      expenses,
+      exclusions,
+      month: MATCHING_MONTH,
+    })
+    const excludedIds = new Set(exclusions.map((entry) => entry.id))
+    const reviewedExpenses = expenses.filter((expense) =>
+      excludedIds.has(expense.id),
+    )
     const payment = auditedPaymentStatus({
       ...sponsorship,
       month: MATCHING_MONTH,
       githubId: matched.githubId!,
       payeeId: account.id,
-      expenses,
+      expenses: expenses.filter((expense) => !excludedIds.has(expense.id)),
     })
     // The sender blocks every existing period expense, even a paid zero-dollar one.
     if (payment.status === "unpaid" && payment.expenses.length > 0)
       payment.status = "existing-expense-do-not-resend"
-    rows.push({ ...sponsorship, profileUrl: matched.profileUrl, ...payment })
+    rows.push({
+      ...sponsorship,
+      profileUrl: matched.profileUrl,
+      reviewedExpenses,
+      ...payment,
+    })
   }
   const readyCents = rows
     .filter((row) => row.status === "unpaid")
@@ -209,12 +235,12 @@ Matched sponsorship total: **${formatUsd(preview.sponsorshipCents)} USD**.
 Ready to invoice: **${formatUsd(preview.readyCents)} USD**. Remaining amount requiring review: **${formatUsd(preview.reviewCents)} USD**.
 Amounts come from the current sponsorship CSV. “Ready” means no blocking expense was found; invoices still require the separate create_invoice operation.
 
-| Contributor | Sponsorship | Paid for ${preview.month} | Remaining | Status | Existing ${preview.month} expenses |
-| --- | ---: | ---: | ---: | --- | --- |
-${preview.rows.map((row) => `| [${row.username}](${row.profileUrl}) | ${formatUsd(row.amountCents)} | ${formatUsd(row.paidCents)} | ${formatUsd(row.remainingCents)} | ${row.status} | ${expenseLinks(row.expenses)} |`).join("\n")}
+| Contributor | Sponsorship | Paid for ${preview.month} | Remaining | Status | Existing ${preview.month} expenses | Reviewed prior expenses |
+| --- | ---: | ---: | ---: | --- | --- | --- |
+${preview.rows.map((row) => `| [${row.username}](${row.profileUrl}) | ${formatUsd(row.amountCents)} | ${formatUsd(row.paidCents)} | ${formatUsd(row.remainingCents)} | ${row.status} | ${expenseLinks(row.expenses)} | ${expenseLinks(row.reviewedExpenses)} |`).join("\n")}
 
 Missing profiles (not included in totals): ${preview.missingProfiles.join(", ") || "none"}.
 
-Paid expenses are matched by recipient and ${preview.month} contribution reference, regardless of payment date. Unrelated test payments do not settle ${preview.month}. Pending invoices, partial payments and unassigned expenses require review and are not counted as ready to invoice.
+Paid expenses are matched by recipient and ${preview.month} contribution reference, regardless of payment date. Reviewed prior payments are listed separately and do not settle ${preview.month}. Pending invoices, partial payments and unassigned expenses require review and are not counted as ready to invoice.
 `
 }

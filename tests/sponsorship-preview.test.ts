@@ -52,6 +52,7 @@ function previewInput(missingUsernames: string[] = []) {
 
 function previewContext(
   expenses: SendExpense[] = [],
+  input = previewInput(),
 ): Parameters<typeof buildSponsorshipPreview>[1] {
   return {
     query: async (query, variables) => {
@@ -62,7 +63,6 @@ function previewContext(
           account: { slug: "tscircuit-contributors", isAdmin: true },
         }
       const slug = String(variables.slug)
-      const input = previewInput()
       const matched = input.matching.rows.find((row) =>
         row.profileUrl?.endsWith(`/${slug}`),
       )!
@@ -245,4 +245,88 @@ test("conflicting and duplicate missing-profile declarations stop the preview", 
   await expect(
     buildSponsorshipPreview(missing, previewContext()),
   ).rejects.toThrow("Invalid missing-profile list")
+})
+
+test("the six reviewed historical payments do not block October or count as October paid", async () => {
+  const { excludedPriorExpenses } = JSON.parse(
+    fs.readFileSync("sponsorship-expense-exclusions.json", "utf8"),
+  )
+  expect(excludedPriorExpenses).toHaveLength(6)
+  const input = previewInput()
+  const payees: Record<string, string> = {
+    "mohan-bee": "acc_9pYkhsxI17jMzmSlmeYTz",
+    Devesh36: "acc_h96SxJP8YI2G2cC07XQxe",
+    trixie010: "acc_g9f1dM0dHTQ20oKBxrOld",
+  }
+  for (const row of input.matching.rows) {
+    if (payees[row.username]) row.openCollectiveId = payees[row.username]
+  }
+  const expenses: SendExpense[] = excludedPriorExpenses.map(
+    (
+      entry: {
+        id: string
+        payeeId: string
+        amountCents: number
+        currency: string
+      },
+      index: number,
+    ) =>
+      existingExpense({
+        id: entry.id,
+        legacyId: index + 1,
+        payeeId: entry.payeeId,
+        amountCents: entry.amountCents,
+        currency: entry.currency,
+        reference: null,
+      }),
+  )
+  const report = await buildSponsorshipPreview(
+    { ...input, reviewedExclusions: excludedPriorExpenses },
+    previewContext(expenses, input),
+  )
+  expect(report.readyCents).toBe(58000)
+  expect(report.reviewCents).toBe(0)
+  expect(
+    report.rows.every((row) => row.status === "unpaid" && row.paidCents === 0),
+  ).toBe(true)
+  expect(
+    report.rows.reduce((sum, row) => sum + row.reviewedExpenses.length, 0),
+  ).toBe(6)
+  const summary = renderSponsorshipPreview(report)
+  expect(summary).toContain("Reviewed prior expenses")
+  expect(summary).toContain("PAID USD 900.00")
+})
+
+test("reviewing one old expense does not bypass a new unknown or October invoice", async () => {
+  const prior = existingExpense({ reference: null })
+  const exclusions = [
+    {
+      id: prior.id,
+      payeeId: prior.payeeId,
+      amountCents: prior.amountCents,
+      currency: prior.currency,
+      month: "2026-10",
+      reason: "Confirmed prior payment",
+    },
+  ]
+  for (const [reference, expectedStatus] of [
+    [null, "unverified-period-review"],
+    ["tscircuit-2026-10-Devesh36", "existing-expense-do-not-resend"],
+  ] as const) {
+    const blocking = existingExpense({
+      id: "not-reviewed",
+      reference,
+      status: reference ? "DRAFT" : "PAID",
+      amountCents: 500,
+    })
+    const report = await buildSponsorshipPreview(
+      { ...previewInput(), reviewedExclusions: exclusions },
+      previewContext([prior, blocking]),
+    )
+    expect(report.rows.find((row) => row.username === "Devesh36")?.status).toBe(
+      expectedStatus,
+    )
+    expect(report.readyCents).toBe(51000)
+    expect(report.reviewCents).toBe(7000)
+  }
 })
