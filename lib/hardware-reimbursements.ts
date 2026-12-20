@@ -79,7 +79,10 @@ export function applyHardwareReimbursements(
   if (reimbursements.length === 0) return sponsorships
 
   const sponsorshipMap = new Map(
-    sponsorships.map((sponsorship) => [sponsorship.username, sponsorship]),
+    sponsorships.map((sponsorship) => [
+      sponsorship.username.toLowerCase(),
+      sponsorship,
+    ]),
   )
 
   reimbursements.forEach((reimbursement) => {
@@ -88,18 +91,19 @@ export function applyHardwareReimbursements(
       ? `Hardware reimbursement (${reimbursement.description}): $${hardwareAmount.toFixed(2)}`
       : `Hardware reimbursement: $${hardwareAmount.toFixed(2)}`
 
-    const existing = sponsorshipMap.get(reimbursement.username)
+    const key = reimbursement.username.toLowerCase()
+    const existing = sponsorshipMap.get(key)
 
     if (existing) {
       const updatedAmount =
         Math.round((existing.amount + hardwareAmount) * 100) / 100
-      sponsorshipMap.set(reimbursement.username, {
+      sponsorshipMap.set(key, {
         ...existing,
         amount: updatedAmount,
         remarks: `${existing.remarks} | ${hardwareRemark}`,
       })
     } else {
-      sponsorshipMap.set(reimbursement.username, {
+      sponsorshipMap.set(key, {
         username: reimbursement.username,
         amount: hardwareAmount,
         remarks: hardwareRemark,

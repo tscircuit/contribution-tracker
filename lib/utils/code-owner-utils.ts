@@ -11,10 +11,10 @@ export const parseCodeownersFile = (fileContent: string): CodeOwnerEntry[] => {
   }
 
   const result = fileContent
-    .split("\n")
-    .filter((line) => line.trim() && !line.trim().startsWith("#"))
-    .map((line) => {
-      const trimmedLine = line.trim()
+    .split(/\r?\n/)
+    .map((line) => line.replace(/#.*$/, "").trim())
+    .filter(Boolean)
+    .map((trimmedLine) => {
       const [paths, ...owners] = trimmedLine.split(/\s+/)
       return {
         paths: paths.split(" "),

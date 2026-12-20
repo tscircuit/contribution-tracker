@@ -14,15 +14,19 @@ export async function batchProcess<T, R>(
   concurrency: number = 20,
   delayMs: number = 100,
 ): Promise<R[]> {
+  if (!Number.isFinite(concurrency) || concurrency < 1) {
+    throw new RangeError("concurrency must be a positive finite number")
+  }
+  const batchSize = Math.floor(concurrency)
   const results: R[] = []
 
-  for (let i = 0; i < items.length; i += concurrency) {
-    const batch = items.slice(i, i + concurrency)
+  for (let i = 0; i < items.length; i += batchSize) {
+    const batch = items.slice(i, i + batchSize)
     const batchResults = await Promise.all(batch.map(processor))
     results.push(...batchResults)
 
     // Add delay between batches (but not after the last batch)
-    if (i + concurrency < items.length && delayMs > 0) {
+    if (i + batchSize < items.length && delayMs > 0) {
       await new Promise((resolve) => setTimeout(resolve, delayMs))
     }
   }

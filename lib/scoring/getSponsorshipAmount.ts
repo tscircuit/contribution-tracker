@@ -61,7 +61,9 @@ export function scoreToSponsorshipStarCount(
   username?: string,
 ): number {
   const maintainerLevel =
-    username && MAINTAINERS[username as keyof typeof MAINTAINERS]
+    username && Object.hasOwn(MAINTAINERS, username)
+      ? MAINTAINERS[username as keyof typeof MAINTAINERS]
+      : undefined
   const mappedMultiplier =
     maintainerLevel === undefined
       ? undefined
@@ -125,20 +127,23 @@ export function getSponsorshipAmount({
             Math.round((fullSponsorshipAmount * 100 * threshold) / 3) / 100,
         }))
       : MEDIAN_STAR_TIERS
-  // Calculate the median of stars
+  // Calculate the median, max, and min of stars
   const sortedStars = [...weeklyStars].sort((a, b) => a - b)
   const medianStars =
-    sortedStars.length % 2 === 0
-      ? (sortedStars[sortedStars.length / 2 - 1] +
-          sortedStars[sortedStars.length / 2]) /
-        2
-      : sortedStars[Math.floor(sortedStars.length / 2)]
-  const maxStarCount = Math.max(...weeklyStars)
-  const minStarCount = Math.min(...weeklyStars)
+    sortedStars.length === 0
+      ? 0
+      : sortedStars.length % 2 === 0
+        ? (sortedStars[sortedStars.length / 2 - 1] +
+            sortedStars[sortedStars.length / 2]) /
+          2
+        : sortedStars[Math.floor(sortedStars.length / 2)]
+  const maxStarCount =
+    sortedStars.length === 0 ? 0 : sortedStars[sortedStars.length - 1]
+  const minStarCount = sortedStars.length === 0 ? 0 : sortedStars[0]
 
   const maintainerBase =
     (username &&
-      MAINTAINERS[username as keyof typeof MAINTAINERS] &&
+      Object.hasOwn(MAINTAINERS, username) &&
       MAINTAINER_BASE[
         MAINTAINERS[
           username as keyof typeof MAINTAINERS
