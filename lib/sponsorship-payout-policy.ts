@@ -110,3 +110,13 @@ export function assertProtectedPayoutEnvironment({
       "Restrict the sponsorship-payouts environment to the main branch only",
     )
 }
+
+export function assertInvoiceSendingEnabled({
+  operation,
+  enabled,
+}: { operation: "preview" | "send_invoices"; enabled?: string }) {
+  if (operation === "send_invoices" && enabled !== "true")
+    throw new Error(
+      "Invoice sending is disabled. Complete a successful production preview, then ask an admin to enable SPONSORSHIP_INVOICE_SENDING_ENABLED in the protected environment",
+    )
+}

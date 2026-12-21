@@ -329,3 +329,32 @@ test("older period payments do not settle the selected month, and unassigned exp
     }),
   ).toContain("does not approve expenses or transfer money")
 })
+
+test("an overpaid period expense is blocked before being classified as paid", async () => {
+  const context = new BatchFixture()
+  context.expenses = [
+    {
+      id: "overpaid",
+      legacyId: 99,
+      status: "PAID",
+      reference: candidate(1).plan.reference,
+      payeeId: "payee-1",
+      amountCents: 15000,
+      currency: "USD",
+    },
+  ]
+  for (const operation of ["preview", "send_invoices"] as const) {
+    const rows = await runSponsorshipBatch(
+      {
+        month: "2026-12",
+        candidates: [candidate(1, 10000)],
+        operation,
+      },
+      context,
+    )
+    expect(rows[0].outcome).toBe("blocked")
+    expect(rows[0].reason).toContain("amount differs")
+  }
+  expect(context.sends).toBe(0)
+  expect(context.creates).toBe(0)
+})

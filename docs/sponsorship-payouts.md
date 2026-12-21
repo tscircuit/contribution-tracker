@@ -48,3 +48,9 @@ Invitations are processed sequentially within one workflow run. A blocked recipi
 Download the `sponsorship-payouts-YYYY-MM-RUN-ATTEMPT` artifact for `manifest.json`, `results.json` and `summary.md`. The summary distinguishes ready, created, paid, existing and blocked rows. A run with blocked rows finishes with a failure status even if other invitations were created; inspect the per-contributor results before starting another run. If sources change during processing, remaining creations stop and previous ledger records are retained.
 
 Do not delete earlier September/October ledgers or expenses when retiring the old workflows. They remain the historical duplicate-protection evidence.
+
+## Production preview before enabling sends
+
+Invoice sending defaults to disabled. After merging and configuring the environment, run `preview` successfully in production and review every contributor and amount. Only then should an admin set the environment variable `SPONSORSHIP_INVOICE_SENDING_ENABLED` to `true` in `sponsorship-payouts`. Until then, `send_invoices` fails before reading expense history or creating invitations. Remove or set the variable to `false` to disable sending again. This is an administrative rollout gate; it does not automatically certify a previous preview.
+
+Preflight fetches the collective’s paginated expense history once and normalizes that shared snapshot separately for each recipient, preserving draft-recipient matching. Sending retains a fresh scan immediately before each recipient’s reservation/reconciliation to catch expenses created since preflight. This reduces preview and preflight API calls without using stale history to authorize a creation.

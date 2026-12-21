@@ -1,3 +1,4 @@
+import { assertInvoiceSendingEnabled } from "../lib/sponsorship-payout-policy"
 import fs from "node:fs"
 import {
   assertProductionPayoutAccess,
@@ -26,6 +27,8 @@ import {
 import {
   collectiveQuery,
   listAuthenticatedExpenses,
+  readAuthenticatedExpenseHistory,
+  normalizeExpense,
   createMonthlySponsorshipInvitation,
   GithubLedgerStore,
 } from "./send-selected-sponsorship"
@@ -40,6 +43,10 @@ async function main() {
   const operation = process.env.SPONSORSHIP_OPERATION
   if (operation !== "preview" && operation !== "send_invoices")
     throw new Error("Choose preview or send_invoices")
+  assertInvoiceSendingEnabled({
+    operation,
+    enabled: process.env.SPONSORSHIP_INVOICE_SENDING_ENABLED,
+  })
   const snapshot = readPayoutSnapshot({ month: process.env.SPONSORSHIP_MONTH })
   const directory = `sponsorship-payouts/${snapshot.month}`
   const manifest = JSON.parse(
@@ -142,10 +149,12 @@ async function main() {
       })
     }
   }
+  const history = await readAuthenticatedExpenseHistory()
   const rows = await runSponsorshipBatch(
     { month: snapshot.month, candidates, blocked, operation },
     {
-      list: listAuthenticatedExpenses,
+      list: async (plan) =>
+        history.map((expense) => normalizeExpense({ expense, plan })),
       readLedger: (plan) =>
         new GithubLedgerStore(plan.githubId, {
           month: plan.month,

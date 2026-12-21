@@ -192,10 +192,8 @@ export function normalizeExpense({
 const EXPENSE_FIELDS =
   "id legacyId status reference draft payee { id } amountV2 { valueInCents currency }"
 
-export async function listAuthenticatedExpenses(
-  plan: Pick<SendPlan, "payeeId" | "payeeLegacyId" | "payeeSlug">,
-): Promise<SendExpense[]> {
-  const expenses: SendExpense[] = []
+export async function readAuthenticatedExpenseHistory(): Promise<unknown[]> {
+  const expenses: unknown[] = []
   const ids = new Set<string>()
   let count: number | undefined
   for (let offset = 0; offset < 10000; offset += 100) {
@@ -213,17 +211,25 @@ export async function listAuthenticatedExpenses(
       throw new Error("Expense scan incomplete or changed; no send allowed")
     count = collection.totalCount
     for (const raw of collection.nodes) {
-      const expense = normalizeExpense({ expense: raw, plan })
-      if (ids.has(expense.id))
+      if (!raw || typeof raw.id !== "string")
+        throw new Error("Incomplete expense data; no send allowed")
+      if (ids.has(raw.id))
         throw new Error("Expense scan repeated a record; no send allowed")
-      ids.add(expense.id)
-      expenses.push(expense)
+      ids.add(raw.id)
+      expenses.push(raw)
     }
     if (expenses.length === count) return expenses
     if (collection.nodes.length !== 100)
       throw new Error("Incomplete expense scan; no send allowed")
   }
   throw new Error("Expense scan limit exceeded; no send allowed")
+}
+
+export async function listAuthenticatedExpenses(
+  plan: Pick<SendPlan, "payeeId" | "payeeLegacyId" | "payeeSlug">,
+): Promise<SendExpense[]> {
+  const history = await readAuthenticatedExpenseHistory()
+  return history.map((expense) => normalizeExpense({ expense, plan }))
 }
 
 export async function createSponsorshipInvitation({

@@ -16,6 +16,7 @@ import {
   createMonthlySponsorshipInvitation,
   GithubLedgerStore,
   normalizeExpense,
+  readAuthenticatedExpenseHistory,
 } from "../scripts/send-selected-sponsorship"
 
 const plan: SendPlan = {
@@ -557,6 +558,55 @@ test("preview ledger reads never create a branch or write a reservation", async 
       }),
     ).rejects.toThrow("cannot be written")
     expect(writes).toBe(0)
+  } finally {
+    globalThis.fetch = originalFetch
+  }
+})
+
+test("one history scan serves multiple recipient-specific preflight normalizations", async () => {
+  const originalFetch = globalThis.fetch
+  let scans = 0
+  globalThis.fetch = (async () => {
+    scans++
+    return new Response(
+      JSON.stringify({
+        data: {
+          account: {
+            expenses: {
+              totalCount: 1,
+              nodes: [
+                {
+                  id: "shared-draft",
+                  legacyId: 789,
+                  status: "DRAFT",
+                  reference: plan.reference,
+                  payee: { id: "draft-account" },
+                  draft: { payee: { slug: plan.payeeSlug } },
+                  amountV2: { valueInCents: 700, currency: "USD" },
+                },
+              ],
+            },
+          },
+        },
+      }),
+      { status: 200 },
+    )
+  }) as typeof fetch
+  try {
+    const history = await readAuthenticatedExpenseHistory()
+    const first = history.map((expense) => normalizeExpense({ expense, plan }))
+    const otherPlan = {
+      ...plan,
+      payeeId: "other-payee",
+      payeeSlug: "other-profile",
+      payeeLegacyId: 999,
+    }
+    const second = history.map((expense) =>
+      normalizeExpense({ expense, plan: otherPlan }),
+    )
+    expect(scans).toBe(1)
+    expect(first[0].payeeId).toBe(plan.payeeId)
+    expect(second[0].payeeId).toBe("draft-account")
   } finally {
     globalThis.fetch = originalFetch
   }

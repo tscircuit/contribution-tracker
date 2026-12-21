@@ -109,11 +109,14 @@ export async function runSponsorshipBatch(
         row.expenseId = existing.id
         row.expenseLegacyId = existing.legacyId
         row.expenseStatus = existing.status
-        if (payment.status === "paid") row.outcome = "paid"
-        else if (existing.amountCents !== plan.amountCents)
+        if (
+          existing.amountCents !== plan.amountCents ||
+          existing.currency !== "USD"
+        )
           throw new Error(
             "Existing invoice amount differs from the current CSV; reconcile it before sending",
           )
+        if (payment.status === "paid") row.outcome = "paid"
         else if (payment.status === "partial-payment-review")
           throw new Error(
             "Partial payment requires review; no automatic top-up",
