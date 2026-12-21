@@ -5,10 +5,14 @@ on:
   workflow_dispatch:
     inputs:
       month:
-        description: "Contribution month (YYYY-MM), or latest for the last completed month"
-        type: string
+        description: "Contribution month — latest means the last completed month"
+        type: choice
         required: true
         default: latest
+        # BEGIN GENERATED PAYOUT MONTHS
+        options:
+          - latest
+        # END GENERATED PAYOUT MONTHS
       operation:
         description: "Preview the current CSV or send all eligible invoice invitations"
         type: choice
@@ -60,7 +64,7 @@ jobs:
   payouts:
     name: Monthly sponsorships
     needs: prepare
-    environment: sponsorship-payouts
+    environment: opencollective-payouts
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
@@ -88,7 +92,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
           OPENCOLLECTIVE_TOKEN: ${{ secrets.SPONSORSHIP_OPENCOLLECTIVE_TOKEN }}
-          SPONSORSHIP_INVOICE_SENDING_ENABLED: ${{ vars.SPONSORSHIP_INVOICE_SENDING_ENABLED }}
+          OPENCOLLECTIVE_INVOICES_ENABLED: ${{ vars.OPENCOLLECTIVE_INVOICES_ENABLED }}
           SPONSORSHIP_MONTH: ${{ needs.prepare.outputs.month }}
           SPONSORSHIP_OPERATION: ${{ inputs.operation }}
         run: bun scripts/run-sponsorship-payouts.ts

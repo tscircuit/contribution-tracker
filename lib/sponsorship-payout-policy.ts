@@ -1,4 +1,4 @@
-export const PAYOUT_ENVIRONMENT = "sponsorship-payouts"
+export const PAYOUT_ENVIRONMENT = "opencollective-payouts"
 export const PAYOUT_REPOSITORY = "tscircuit/contribution-tracker"
 export const AUTHORIZED_PAYOUT_ACTOR_IDS = ["1910070", "54582525"] as const
 export const FIRST_PRODUCTION_PAYOUT_MONTH = "2026-12"
@@ -97,7 +97,7 @@ export function assertProtectedPayoutEnvironment({
     reviewers.reviewers?.some((entry) => entry.type !== "User")
   )
     throw new Error(
-      "Configure the sponsorship-payouts environment with seveibar and Abse2001 as required reviewers and prevent self-review",
+      "Configure the opencollective-payouts environment with seveibar and Abse2001 as required reviewers and prevent self-review",
     )
   if (
     !environment.deployment_branch_policy?.custom_branch_policies ||
@@ -107,7 +107,7 @@ export function assertProtectedPayoutEnvironment({
     branches.branch_policies[0].type !== "branch"
   )
     throw new Error(
-      "Restrict the sponsorship-payouts environment to the main branch only",
+      "Restrict the opencollective-payouts environment to the main branch only",
     )
 }
 
@@ -117,6 +117,6 @@ export function assertInvoiceSendingEnabled({
 }: { operation: "preview" | "send_invoices"; enabled?: string }) {
   if (operation === "send_invoices" && enabled !== "true")
     throw new Error(
-      "Invoice sending is disabled. Complete a successful production preview, then ask an admin to enable SPONSORSHIP_INVOICE_SENDING_ENABLED in the protected environment",
+      "Invoice sending is disabled. Complete a successful production preview, then ask an admin to enable OPENCOLLECTIVE_INVOICES_ENABLED in the protected environment",
     )
 }
