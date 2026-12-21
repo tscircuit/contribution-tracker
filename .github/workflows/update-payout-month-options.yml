@@ -38,7 +38,7 @@ jobs:
       - name: Open or update dropdown PR
         uses: peter-evans/create-pull-request@v7
         with:
-          token: ${{ secrets.TSCIRCUIT_BOT_GITHUB_TOKEN }}
+          token: ${{ secrets.PAYOUT_MONTH_OPTIONS_GITHUB_TOKEN }}
           branch: automation/payout-month-options
           base: main
           add-paths: .github/workflows/sponsorship-payouts.yml

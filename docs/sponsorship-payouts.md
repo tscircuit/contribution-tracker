@@ -61,6 +61,15 @@ The dropdown offers `latest` plus up to six published, completed months from Dec
 
 **Update Payout Month Options** opens or refreshes a PR when the list changes. It runs after successful CSV-generation workflows, when CSVs are pushed to main, daily (to include a newly completed month), or manually. A staff member merges that PR to publish the new choices in GitHub’s Run workflow form. No invoice or payment token is used. CSV-generation workflows are retained because they only generate CSVs; the retired Open Collective test and matching workflows remain removed, and Sponsorship Payouts is the only invoice-sending workflow.
 
-The maintenance workflow uses the existing `TSCIRCUIT_BOT_GITHUB_TOKEN` to open a PR modifying a workflow file. That bot credential needs repository contents/PR write permissions and permission to update workflows (classic token: `workflow`; fine-grained token: Workflows write). The default `GITHUB_TOKEN` cannot push workflow-file changes. If that credential is unavailable, run `bun scripts/update-sponsorship-month-options.ts` locally and submit the resulting workflow diff through the normal PR process.
+The maintenance workflow uses a dedicated fine-grained GitHub personal access token, stored as the repository Actions secret **`PAYOUT_MONTH_OPTIONS_GITHUB_TOKEN`**. Create it with resource owner **tscircuit**, repository access limited to **contribution-tracker**, and these repository permissions:
+
+- **Contents: Read and write** — commit the dropdown change to the automation branch.
+- **Pull requests: Read and write** — open or update the dropdown PR.
+- **Workflows: Read and write** — permit changes to the payout workflow file.
+- **Metadata: Read-only** — GitHub includes this automatically.
+
+No organization permissions or other repository permissions are needed. Choose an expiration and renew the secret before it expires; organization approval may be required. Add the secret under **Settings → Secrets and variables → Actions → New repository secret**. Do not reuse this token for Bunaider or other automation, and do not expand the shared bot token’s permissions. Repository-scoped permissions cannot restrict this credential to a single workflow file; staff still review the generated PR before merging. This GitHub token is separate from the protected Open Collective payment token.
+
+The default `GITHUB_TOKEN` cannot push workflow-file changes. If the dedicated credential is unavailable, run `bun scripts/update-sponsorship-month-options.ts` locally and submit the resulting workflow diff through the normal PR process.
 
 When migrating from the previous setup, create/configure the **`opencollective-payouts`** environment with the same reviewers, prevent-self-review and main-only deployment policy. Move the token by adding a fresh `SPONSORSHIP_OPENCOLLECTIVE_TOKEN` environment secret there. The old environment is no longer used. No sending-enable variable is required; any previously configured sending-enable variables can be removed. No environment settings are changed automatically by this PR.
