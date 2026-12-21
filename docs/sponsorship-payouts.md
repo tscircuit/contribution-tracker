@@ -26,9 +26,14 @@ The workflow refuses to proceed until the protected environment is configured. R
 3. Under deployment branches and tags, choose **Selected branches and tags** and add the **branch `main` only**. Do not add a wildcard or tag rule.
 4. Create a fresh Open Collective personal token belonging to a collective admin, with the expenses scope. Store it only as the environment secret **`SPONSORSHIP_OPENCOLLECTIVE_TOKEN`**. Do not create a repository-level secret with that name.
 5. Remove the old repository-level **`OPENCOLLECTIVE_TOKEN`** and revoke its Open Collective token. Leaving an active payment token available to every repository workflow would undermine the environment protection. GitHub does not let you read back an existing secret to move it.
-6. Protect `main` and require code-owner review for changes to the payment code, workflows, CSVs and recipient configuration covered by `.github/CODEOWNERS`. Do not grant general contributors a bypass. Existing automation that pushes directly to main may need to publish pull requests under the chosen branch rules; avoid giving it a broad payment-file bypass.
 
 The allowlist uses immutable GitHub user IDs: `seveibar` (`1910070`) and `Abse2001` (`54582525`). Both the original actor and the actor initiating a rerun must be authorized. Forks, other branches and automatic events are rejected. The CSV-review job has read-only repository permissions; only the protected processing job has contents-write permission to maintain the invoice ledger.
+
+### Adding an authorized operator
+
+Staff can review and approve changes under the repository’s normal PR process; no CODEOWNERS requirement is added. To authorize another payout operator, merge a PR updating `AUTHORIZED_PAYOUT_ACTOR_IDS` in `lib/sponsorship-payout-policy.ts` and the matching actor-ID condition in `.github/workflows/sponsorship-payouts.yml`. Use their immutable GitHub user ID and update the authorization tests and this guide. A repository admin must also add that person to the `sponsorship-payouts` environment’s required reviewers. The runtime verifies that the reviewer list matches the authorized IDs, so both configurations must agree before payouts can proceed.
+
+Merging a PR does not itself authorize its author or reviewer to run payouts. Only the explicitly configured operators can initiate or rerun them.
 
 In a public repository, other people can still view the workflow and its public reports. GitHub does not offer a private individual workflow here, and other users with write access may see the Run workflow button. The allowlist prevents their runs from performing payouts. Organization/repository administrators retain control over repository settings.
 
