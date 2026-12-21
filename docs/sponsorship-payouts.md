@@ -1,0 +1,45 @@
+# Production sponsorship payouts
+
+Use **Actions → Sponsorship Payouts → Run workflow** on **main**. The previous September/October test and matching workflows are retired.
+
+- **Month:** enter `YYYY-MM`, or leave `latest` to select the last completed UTC calendar month. January resolves to the previous December. November 2026 is skipped; the first production contribution month is December 2026. During December, `latest` resolves to skipped November and stops. December becomes selectable once it is complete.
+- **Operation:** `preview` checks everyone without creating invoices. `send_invoices` creates expense invitations for all eligible CSV rows in one run. There is no recipient input.
+
+This creates Open Collective expense invitations, with notification requested. Contributors still complete their private payout details and submit their expenses; approval and money transfers happen in Open Collective.
+
+## Source amounts and approval
+
+Publish the selected month's `sponsorships/YYYY-MM.csv` first. The workflow reads the current committed CSV, including staff adjustments, and uses its USD amounts directly. It does not run the exporter, recalculate points, infer missing amounts, or fall back to another month's CSV. Registered recipient profiles and complete weekly overviews/PR analyses are also required for identity verification and invoice itemization.
+
+The first job verifies the actor and environment configuration, then lists the CSV amounts in its Summary. Review that table before approving the protected job. The second job rechecks authorization and verifies the CSV, profile mapping and reviewed-expense configuration against that snapshot. Each artifact records the source commit and file hashes. Sources are checked again before creation.
+
+If main changes while approval is pending, start a new workflow run. Rerunning an older commit is rejected so an outdated run cannot bypass a staff edit. Edits made after an invoice already exists require reconciliation; the workflow never silently replaces that invoice or sends an automatic difference.
+
+November's CSV export is skipped. The existing exporter can generate December and later CSVs normally. Payment runs only consume published CSVs.
+
+## One-time repository admin setup
+
+The workflow refuses to proceed until the protected environment is configured. Repository write access alone cannot configure this; a repository or organization admin must complete these steps.
+
+1. Open **Settings → Environments** and create **`sponsorship-payouts`**.
+2. Add **`seveibar`** and **`Abse2001`** as required reviewers. Enable **Prevent self-review**. The other authorized reviewer approves a run; the initiator cannot approve their own deployment. Disable administrator bypass where offered.
+3. Under deployment branches and tags, choose **Selected branches and tags** and add the **branch `main` only**. Do not add a wildcard or tag rule.
+4. Create a fresh Open Collective personal token belonging to a collective admin, with the expenses scope. Store it only as the environment secret **`SPONSORSHIP_OPENCOLLECTIVE_TOKEN`**. Do not create a repository-level secret with that name.
+5. Remove the old repository-level **`OPENCOLLECTIVE_TOKEN`** and revoke its Open Collective token. Leaving an active payment token available to every repository workflow would undermine the environment protection. GitHub does not let you read back an existing secret to move it.
+6. Protect `main` and require code-owner review for changes to the payment code, workflows, CSVs and recipient configuration covered by `.github/CODEOWNERS`. Do not grant general contributors a bypass. Existing automation that pushes directly to main may need to publish pull requests under the chosen branch rules; avoid giving it a broad payment-file bypass.
+
+The allowlist uses immutable GitHub user IDs: `seveibar` (`1910070`) and `Abse2001` (`54582525`). Both the original actor and the actor initiating a rerun must be authorized. Forks, other branches and automatic events are rejected. The CSV-review job has read-only repository permissions; only the protected processing job has contents-write permission to maintain the invoice ledger.
+
+In a public repository, other people can still view the workflow and its public reports. GitHub does not offer a private individual workflow here, and other users with write access may see the Run workflow button. The allowlist prevents their runs from performing payouts. Organization/repository administrators retain control over repository settings.
+
+## Duplicate protection and results
+
+Every invoice key includes the payer, immutable contributor ID and contribution month. The existing ledger records a reservation before creation and the expense ID afterward. The month is part of the ledger path, so paying one month does not settle another.
+
+The batch checks authenticated expense history for all candidates before creating anything. Paid and existing period invoices are skipped. Missing profiles, conflicting identities, edited existing plans, partial payments, hidden records, unassigned expenses and unresolved earlier attempts are reported for review. Only explicitly reviewed expense IDs scoped to this contribution month may be excluded, after their status, payee, currency and amount are verified again.
+
+Invitations are processed sequentially within one workflow run. A blocked recipient does not prevent other eligible recipients from being processed. Results are checkpointed after each creation, and an uncertain request is never blindly retried. A rerun reconciles confirmed existing invoices instead of creating or emailing them again.
+
+Download the `sponsorship-payouts-YYYY-MM-RUN-ATTEMPT` artifact for `manifest.json`, `results.json` and `summary.md`. The summary distinguishes ready, created, paid, existing and blocked rows. A run with blocked rows finishes with a failure status even if other invitations were created; inspect the per-contributor results before starting another run. If sources change during processing, remaining creations stop and previous ledger records are retained.
+
+Do not delete earlier September/October ledgers or expenses when retiring the old workflows. They remain the historical duplicate-protection evidence.

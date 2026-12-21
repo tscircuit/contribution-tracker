@@ -13,6 +13,7 @@ import type {
 } from "../lib/sponsorship-expense-send"
 import {
   createSponsorshipInvitation,
+  createMonthlySponsorshipInvitation,
   GithubLedgerStore,
   normalizeExpense,
 } from "../scripts/send-selected-sponsorship"
@@ -495,4 +496,68 @@ test("October creates once despite an existing September payment, then reconcile
   ).toBe("existing")
   expect(creates).toBe(1)
   expect(ledger.record?.reference).toBe(octoberPlan.reference)
+})
+
+test("production invitations use the selected contribution month and keep email requested", async () => {
+  const originalFetch = globalThis.fetch
+  const decemberPlan = {
+    ...plan,
+    month: "2026-12",
+    reference: plan.reference.replace("2026-09", "2026-12"),
+  }
+  globalThis.fetch = (async (_url, options) => {
+    const request = JSON.parse(options!.body as string)
+    expect(request.query).toContain("skipInvite:false")
+    expect(request.variables.expense.description).toContain("2026-12")
+    expect(request.variables.expense.reference).toBe(decemberPlan.reference)
+    return Response.json({
+      data: {
+        draftExpenseAndInviteUser: {
+          ...expense,
+          reference: decemberPlan.reference,
+          amountV2: { valueInCents: plan.amountCents, currency: "USD" },
+          payee: { id: plan.payeeId },
+          draft: {
+            payee: { slug: plan.payeeSlug },
+            reference: decemberPlan.reference,
+          },
+        },
+      },
+    })
+  }) as typeof fetch
+  try {
+    expect(
+      (await createMonthlySponsorshipInvitation({ plan: decemberPlan }))
+        .reference,
+    ).toBe(decemberPlan.reference)
+  } finally {
+    globalThis.fetch = originalFetch
+  }
+})
+
+test("preview ledger reads never create a branch or write a reservation", async () => {
+  const originalFetch = globalThis.fetch
+  let writes = 0
+  globalThis.fetch = (async (_url, options) => {
+    if (options?.method && options.method !== "GET") writes++
+    return new Response(null, { status: 404 })
+  }) as typeof fetch
+  try {
+    const store = new GithubLedgerStore(123, {
+      month: "2026-12",
+      readOnly: true,
+    })
+    expect(await store.read()).toBeNull()
+    await expect(
+      store.write({
+        reference: "test",
+        fingerprint: "test",
+        state: "reserved",
+        invitationRequested: false,
+      }),
+    ).rejects.toThrow("cannot be written")
+    expect(writes).toBe(0)
+  } finally {
+    globalThis.fetch = originalFetch
+  }
 })

@@ -55,14 +55,23 @@ async function githubRequest({
 export class GithubLedgerStore implements LedgerStore {
   private sha: string | undefined
   private path: string
-  constructor(githubId: number) {
-    this.path = `sponsorship-expense-ledger/${MATCHING_MONTH}/github-${githubId}.json`
+  private readOnly: boolean
+  constructor(
+    githubId: number,
+    {
+      month = MATCHING_MONTH,
+      readOnly = false,
+    }: { month?: string; readOnly?: boolean } = {},
+  ) {
+    this.readOnly = readOnly
+    this.path = `sponsorship-expense-ledger/${month}/github-${githubId}.json`
   }
   async read(): Promise<SendLedger | null> {
     let branch = await githubRequest({
       path: `/git/ref/heads/${LEDGER_BRANCH}`,
       allowMissing: true,
     })
+    if (!branch && this.readOnly) return null
     if (!branch)
       branch = await githubRequest({
         path: "/git/refs",
@@ -87,6 +96,7 @@ export class GithubLedgerStore implements LedgerStore {
     return JSON.parse(Buffer.from(file.content, "base64").toString("utf8"))
   }
   async write(record: SendLedger) {
+    if (this.readOnly) throw new Error("Preview ledger cannot be written")
     const result = await githubRequest({
       path: `/contents/${this.path}`,
       method: "PUT",
@@ -221,6 +231,17 @@ export async function createSponsorshipInvitation({
 }: { plan: SendPlan }) {
   if (plan.month !== MATCHING_MONTH || plan.payerSlug !== PAYER_SLUG)
     throw new Error("Only October 2026 sponsorships can be sent")
+  return createMonthlySponsorshipInvitation({ plan })
+}
+
+export async function createMonthlySponsorshipInvitation({
+  plan,
+}: { plan: SendPlan }) {
+  if (
+    !/^\d{4}-(0[1-9]|1[0-2])$/.test(plan.month) ||
+    plan.payerSlug !== PAYER_SLUG
+  )
+    throw new Error("Invalid sponsorship month or payer")
   const data = await collectiveQuery(
     `mutation InviteSponsorship($expense:ExpenseInviteDraftInput!,$payer:AccountReferenceInput!){draftExpenseAndInviteUser(expense:$expense,account:$payer,skipInvite:false,lockedFields:[AMOUNT]){${EXPENSE_FIELDS}}}`,
     {
@@ -228,10 +249,10 @@ export async function createSponsorshipInvitation({
       expense: {
         type: "INVOICE",
         currency: "USD",
-        description: `${MATCHING_MONTH} contribution sponsorship — ${plan.username}`,
+        description: `${plan.month} contribution sponsorship — ${plan.username}`,
         reference: plan.reference,
         payee: { legacyId: plan.payeeLegacyId },
-        recipientNote: `Your ${MATCHING_MONTH} sponsorship invoice is ready to review. Please complete your private payout details and submit it.`,
+        recipientNote: `Your ${plan.month} sponsorship invoice is ready to review. Please complete your private payout details and submit it.`,
         items: plan.items.map((item) => ({
           ...item,
           incurredAt: new Date().toISOString(),

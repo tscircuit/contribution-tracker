@@ -22,6 +22,12 @@ Contributions earn **one to three sponsorship stars per week**. The median ratin
 
 Read the [contribution scoring and sponsorship guide](./docs/sponsorship-calculation-explanation.md) for examples, the points table, evidence requirements, review credit, the monthly calculation. Individual assessments are recorded in [pr-analysis](./pr-analysis/), and weekly totals appear in [contribution-overviews](./contribution-overviews/) and on [the tracker](https://contributions.tscircuit.com).
 
+## Run sponsorship payouts
+
+Authorized operators can use **Actions → Sponsorship Payouts** to choose a completed month or leave `latest`, preview the current monthly CSV, and send all eligible expense invitations in one run. November 2026 is skipped; production payouts begin with December 2026.
+
+See the [production payout guide](./docs/sponsorship-payouts.md) for protected-environment setup, access restrictions and duplicate checks. The workflow requires admin setup before it can run.
+
 ## Current Week
 
 <!-- START_CURRENT_WEEK -->

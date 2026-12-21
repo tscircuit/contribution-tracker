@@ -1,0 +1,11 @@
+# Enable required CODEOWNERS review on main for these protections to apply.
+/.github/ @seveibar @Abse2001
+/lib/ @seveibar @Abse2001
+/scripts/ @seveibar @Abse2001
+/frontend/src/constants/contributors.ts @seveibar @Abse2001
+/sponsorships/ @seveibar @Abse2001
+/sponsorship-profiles.json @seveibar @Abse2001
+/sponsorship-expense-exclusions.json @seveibar @Abse2001
+/package.json @seveibar @Abse2001
+/bun.lock @seveibar @Abse2001
+/tsconfig.json @seveibar @Abse2001
