@@ -1,0 +1,102 @@
+name: Sponsorship Payouts
+run-name: Sponsorship Payouts · ${{ inputs.month }} · ${{ inputs.operation }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      month:
+        description: "Contribution month (YYYY-MM), or latest for the last completed month"
+        type: string
+        required: true
+        default: latest
+      operation:
+        description: "Preview the current CSV or send all eligible invoice invitations"
+        type: choice
+        required: true
+        default: preview
+        options:
+          - preview
+          - send_invoices
+
+permissions:
+  contents: read
+
+concurrency:
+  group: opencollective-production-payouts
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    name: Authorize and review current CSV
+    if: >-
+      github.repository == 'tscircuit/contribution-tracker' &&
+      github.ref == 'refs/heads/main' &&
+      (github.actor_id == '1910070' || github.actor_id == '54582525')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+      deployments: read
+    outputs:
+      month: ${{ steps.prepare.outputs.month }}
+      csv_sha256: ${{ steps.prepare.outputs.csv_sha256 }}
+      profiles_sha256: ${{ steps.prepare.outputs.profiles_sha256 }}
+      exclusions_sha256: ${{ steps.prepare.outputs.exclusions_sha256 }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.1
+      - name: Validate authorization, environment protection and CSV
+        id: prepare
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          SPONSORSHIP_MONTH: ${{ inputs.month }}
+          SPONSORSHIP_OPERATION: ${{ inputs.operation }}
+        run: bun scripts/prepare-sponsorship-payout.ts
+
+  payouts:
+    name: Monthly sponsorships
+    needs: prepare
+    environment: sponsorship-payouts
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      actions: read
+      deployments: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.1
+      - name: Revalidate authorization and the reviewed CSV after approval
+        id: prepare
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          SPONSORSHIP_MONTH: ${{ needs.prepare.outputs.month }}
+          SPONSORSHIP_OPERATION: ${{ inputs.operation }}
+          SPONSORSHIP_EXPECTED_CSV_SHA256: ${{ needs.prepare.outputs.csv_sha256 }}
+          SPONSORSHIP_EXPECTED_PROFILES_SHA256: ${{ needs.prepare.outputs.profiles_sha256 }}
+          SPONSORSHIP_EXPECTED_EXCLUSIONS_SHA256: ${{ needs.prepare.outputs.exclusions_sha256 }}
+        run: bun scripts/prepare-sponsorship-payout.ts
+      - name: Reconcile and process every CSV contributor
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          OPENCOLLECTIVE_TOKEN: ${{ secrets.SPONSORSHIP_OPENCOLLECTIVE_TOKEN }}
+          SPONSORSHIP_INVOICE_SENDING_ENABLED: ${{ vars.SPONSORSHIP_INVOICE_SENDING_ENABLED }}
+          SPONSORSHIP_MONTH: ${{ needs.prepare.outputs.month }}
+          SPONSORSHIP_OPERATION: ${{ inputs.operation }}
+        run: bun scripts/run-sponsorship-payouts.ts
+      - name: Upload source manifest and per-contributor results
+        if: always() && steps.prepare.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: sponsorship-payouts-${{ needs.prepare.outputs.month }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: sponsorship-payouts/${{ needs.prepare.outputs.month }}/
+          if-no-files-found: error
+          retention-days: 90

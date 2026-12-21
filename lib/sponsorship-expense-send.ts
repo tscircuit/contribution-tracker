@@ -98,6 +98,10 @@ export function allocatePrItems({
   }))
 }
 
+export function sponsorshipPlanFingerprint(plan: SendPlan): string {
+  return createHash("sha256").update(JSON.stringify(plan)).digest("hex")
+}
+
 export async function sendExpenseOnce({
   plan,
   ledger,
@@ -109,9 +113,7 @@ export async function sendExpenseOnce({
   remote: SendRemote
   excludedIds: Set<string>
 }) {
-  const fingerprint = createHash("sha256")
-    .update(JSON.stringify(plan))
-    .digest("hex")
+  const fingerprint = sponsorshipPlanFingerprint(plan)
   const prior = await ledger.read()
   if (
     prior &&
