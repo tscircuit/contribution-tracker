@@ -1,4 +1,3 @@
-import { assertInvoiceSendingEnabled } from "../lib/sponsorship-payout-policy"
 import fs from "node:fs"
 import {
   assertProductionPayoutAccess,
@@ -43,10 +42,6 @@ async function main() {
   const operation = process.env.SPONSORSHIP_OPERATION
   if (operation !== "preview" && operation !== "send_invoices")
     throw new Error("Choose preview or send_invoices")
-  assertInvoiceSendingEnabled({
-    operation,
-    enabled: process.env.OPENCOLLECTIVE_INVOICES_ENABLED,
-  })
   const snapshot = readPayoutSnapshot({ month: process.env.SPONSORSHIP_MONTH })
   const directory = `sponsorship-payouts/${snapshot.month}`
   const manifest = JSON.parse(

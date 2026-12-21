@@ -49,9 +49,9 @@ Download the `sponsorship-payouts-YYYY-MM-RUN-ATTEMPT` artifact for `manifest.js
 
 Do not delete earlier September/October ledgers or expenses when retiring the old workflows. They remain the historical duplicate-protection evidence.
 
-## Production preview before enabling sends
+## Preview before sending
 
-Invoice sending defaults to disabled. After merging and configuring the environment, run `preview` successfully in production and review every contributor and amount. Only then should an admin set the environment variable `OPENCOLLECTIVE_INVOICES_ENABLED` to `true` in `opencollective-payouts`. Until then, `send_invoices` fails before reading expense history or creating invitations. Remove or set the variable to `false` to disable sending again. This is an administrative rollout gate; it does not automatically certify a previous preview.
+Run `preview` and review the contributor amounts and reconciliation results before selecting `send_invoices`. There is no environment-variable sending switch. Both operations require an authorized original/rerun actor, main-only execution and protected-environment approval; sending also checks live main before each invitation and retains duplicate protection. Preview does not create invitations.
 
 Preflight fetches the collective’s paginated expense history once and normalizes that shared snapshot separately for each recipient, preserving draft-recipient matching. Sending retains a fresh scan immediately before each recipient’s reservation/reconciliation to catch expenses created since preflight. This reduces preview and preflight API calls without using stale history to authorize a creation.
 
@@ -63,4 +63,4 @@ The dropdown offers `latest` plus up to six published, completed months from Dec
 
 The maintenance workflow uses the existing `TSCIRCUIT_BOT_GITHUB_TOKEN` to open a PR modifying a workflow file. That bot credential needs repository contents/PR write permissions and permission to update workflows (classic token: `workflow`; fine-grained token: Workflows write). The default `GITHUB_TOKEN` cannot push workflow-file changes. If that credential is unavailable, run `bun scripts/update-sponsorship-month-options.ts` locally and submit the resulting workflow diff through the normal PR process.
 
-When migrating from the previous setup, create/configure the **`opencollective-payouts`** environment with the same reviewers, prevent-self-review and main-only deployment policy. Move the token by adding a fresh `SPONSORSHIP_OPENCOLLECTIVE_TOKEN` environment secret there. The old environment and `SPONSORSHIP_INVOICE_SENDING_ENABLED` variable are no longer used. Leave the new `OPENCOLLECTIVE_INVOICES_ENABLED` variable unset until a successful preview; this rename intentionally does not inherit an old enabled state. No environment settings are changed automatically by this PR.
+When migrating from the previous setup, create/configure the **`opencollective-payouts`** environment with the same reviewers, prevent-self-review and main-only deployment policy. Move the token by adding a fresh `SPONSORSHIP_OPENCOLLECTIVE_TOKEN` environment secret there. The old environment is no longer used. No sending-enable variable is required; any previously configured sending-enable variables can be removed. No environment settings are changed automatically by this PR.

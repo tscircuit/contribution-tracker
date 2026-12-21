@@ -92,7 +92,6 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
           OPENCOLLECTIVE_TOKEN: ${{ secrets.SPONSORSHIP_OPENCOLLECTIVE_TOKEN }}
-          OPENCOLLECTIVE_INVOICES_ENABLED: ${{ vars.OPENCOLLECTIVE_INVOICES_ENABLED }}
           SPONSORSHIP_MONTH: ${{ needs.prepare.outputs.month }}
           SPONSORSHIP_OPERATION: ${{ inputs.operation }}
         run: bun scripts/run-sponsorship-payouts.ts
