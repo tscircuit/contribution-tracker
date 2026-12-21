@@ -32,7 +32,7 @@ export interface SponsorshipBatchContext {
     expense: SendExpense
     invitationRequested: boolean | null
   }>
-  assertSnapshot: () => void
+  assertSnapshot: () => void | Promise<void>
   checkpoint: (rows: SponsorshipBatchRow[]) => Promise<void>
 }
 
@@ -141,7 +141,7 @@ export async function runSponsorshipBatch(
   }
   await context.checkpoint(rows)
   try {
-    context.assertSnapshot()
+    await context.assertSnapshot()
   } catch {
     blockReadyRows(rows, "Payout sources changed; start a fresh run")
     await context.checkpoint(rows)
@@ -158,7 +158,7 @@ export async function runSponsorshipBatch(
     )
       continue
     try {
-      context.assertSnapshot()
+      await context.assertSnapshot()
     } catch {
       blockReadyRows(
         rows,

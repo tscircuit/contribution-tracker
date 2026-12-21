@@ -1,7 +1,7 @@
 import fs from "node:fs"
 import {
   assertProductionPayoutAccess,
-  assertPayoutSnapshotCurrent,
+  assertLivePayoutSnapshotCurrent,
   readPayoutSnapshot,
 } from "../lib/sponsorship-payout-runtime"
 import {
@@ -151,7 +151,7 @@ async function main() {
           month: plan.month,
           readOnly: true,
         }).read(),
-      assertSnapshot: () => assertPayoutSnapshotCurrent(snapshot),
+      assertSnapshot: () => assertLivePayoutSnapshotCurrent({ snapshot }),
       send: async ({ plan, exclusions }) =>
         sendExpenseOnce({
           plan,
@@ -167,8 +167,8 @@ async function main() {
               })
               return expenses
             },
-            create: () => {
-              assertPayoutSnapshotCurrent(snapshot)
+            create: async () => {
+              await assertLivePayoutSnapshotCurrent({ snapshot })
               return createMonthlySponsorshipInvitation({ plan })
             },
           },

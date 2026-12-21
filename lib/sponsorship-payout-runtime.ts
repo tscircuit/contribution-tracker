@@ -151,3 +151,35 @@ export function assertPayoutSnapshotCurrent(
       "Payout sources changed during this run; start a fresh run and reconcile any recorded results",
     )
 }
+
+async function readLiveMainSha() {
+  const main = await requestJson(
+    `https://api.github.com/repos/${PAYOUT_REPOSITORY}/git/ref/heads/main`,
+    {
+      headers: {
+        Accept: "application/vnd.github+json",
+        Authorization: `Bearer ${process.env.GITHUB_TOKEN}`,
+        "Cache-Control": "no-cache",
+      },
+      cache: "no-store",
+    },
+  )
+  return main.object?.sha
+}
+
+export async function assertLivePayoutSnapshotCurrent({
+  snapshot,
+  expectedSha = process.env.GITHUB_SHA,
+  readMainSha = readLiveMainSha,
+}: {
+  snapshot: ReturnType<typeof readPayoutSnapshot>
+  expectedSha?: string
+  readMainSha?: () => Promise<string | undefined>
+}) {
+  assertPayoutSnapshotCurrent(snapshot)
+  const mainSha = await readMainSha()
+  if (!expectedSha || !mainSha || mainSha !== expectedSha)
+    throw new Error(
+      "Live main changed or could not be verified; stop invitations and start a fresh run to review current payout sources",
+    )
+}

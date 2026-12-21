@@ -4,6 +4,7 @@ import os from "node:os"
 import path from "node:path"
 import {
   readPayoutSnapshot,
+  assertLivePayoutSnapshotCurrent,
   assertPayoutSnapshotCurrent,
 } from "../lib/sponsorship-payout-runtime"
 
@@ -102,6 +103,40 @@ test("profile edits invalidate a previously loaded payout snapshot", () => {
     expect(() => assertPayoutSnapshotCurrent(snapshot)).toThrow(
       "sources changed",
     )
+  } finally {
+    process.chdir(previous)
+    fs.rmSync(directory, { recursive: true, force: true })
+  }
+})
+
+test("a remote main change blocks later invitations with unchanged local sources", async () => {
+  const directory = fixture(),
+    previous = process.cwd()
+  try {
+    process.chdir(directory)
+    const snapshot = readPayoutSnapshot({ month: "2026-12", now })
+    let mainSha = "approved-commit"
+    let created = 0
+    const create = async () => {
+      await assertLivePayoutSnapshotCurrent({
+        snapshot,
+        expectedSha: "approved-commit",
+        readMainSha: async () => mainSha,
+      })
+      created++
+    }
+    await create()
+    mainSha = "staff-correction-merged"
+    await expect(create()).rejects.toThrow("Live main changed")
+    expect(created).toBe(1)
+    expect(() => assertPayoutSnapshotCurrent(snapshot)).not.toThrow()
+    await expect(
+      assertLivePayoutSnapshotCurrent({
+        snapshot,
+        expectedSha: "approved-commit",
+        readMainSha: async () => undefined,
+      }),
+    ).rejects.toThrow("could not be verified")
   } finally {
     process.chdir(previous)
     fs.rmSync(directory, { recursive: true, force: true })
