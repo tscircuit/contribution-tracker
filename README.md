@@ -46,47 +46,50 @@ The current week is shown below. There are 3 major sections:
 ```mermaid
 pie
     "tscircuit/krt-wasm" : 5
-    "tscircuit/core" : 17
-    "tscircuit/tscircuit-autorouter" : 10
-    "tscircuit/bus-lanes-solver" : 69
+    "tscircuit/core" : 21
+    "tscircuit/tscircuit-autorouter" : 17
+    "tscircuit/bus-lanes-solver" : 80
     "tscircuit/rfc" : 3
-    "tscircuit/tscircuit.com" : 3
-    "tscircuit/eval" : 4
-    "tscircuit/docs" : 3
-    "tscircuit/solver-utils" : 1
+    "tscircuit/tscircuit.com" : 6
+    "tscircuit/eval" : 8
+    "tscircuit/svg.tscircuit.com" : 19
+    "tscircuit/docs" : 5
+    "tscircuit/solver-utils" : 2
+    "tscircuit/trace-simplification-solver" : 2
     "tscircuit/bga-escape-routing-solver" : 3
     "tscircuit/signal-integrity-pipeline" : 9
-    "tscircuit/tscircuit" : 36
-    "tscircuit/circuit-json" : 3
-    "tscircuit/runframe" : 2
+    "tscircuit/tscircuit" : 38
+    "tscircuit/circuit-json" : 5
+    "tscircuit/runframe" : 7
     "tscircuit/cli" : 6
-    "tscircuit/svg.tscircuit.com" : 17
     "tscircuit/circuit-json-to-kicad" : 9
     "tscircuit/circuit-json-to-jlcpcb-quote" : 3
+    "tscircuit/motorcontrol" : 14
+    "tscircuit/props" : 2
+    "tscircuit/circuit-to-svg" : 1
+    "tscircuit/devices.tscircuit.com" : 8
     "tscircuit/jlcpcb-manufacturing-specs" : 4
     "tscircuit/tscircuit-pullrequest-deterministic-checks" : 1
-    "tscircuit/motorcontrol" : 10
-    "tscircuit/props" : 1
-    "tscircuit/circuit-to-svg" : 1
-    "tscircuit/devices.tscircuit.com" : 6
-    "tscircuit/contribution-tracker" : 2
-    "tscircuit/tscircuit-desktop" : 4
+    "tscircuit/length-matching-solver" : 3
+    "tscircuit/contribution-tracker" : 3
+    "tscircuit/tscircuit-desktop" : 5
     "tscircuit/checks" : 1
+    "tscircuit/jlcsearch" : 2
+    "tscircuit/models.tscircuit.com" : 1
     "tscircuit/product-handbook" : 1
-    "tscircuit/length-matching-solver" : 2
 ```
 
 ## Contributor Overview
 
 | Contributor | 🐳 Major | 🐙 Minor | 🐌 Tiny | Score | ⭐ |
 |-------------|---------|---------|---------|-------|-----|
-| [ShiboSoftwareDev](#ShiboSoftwareDev) | 1 | 8 | 84 | 49 | ⭐⭐ |
-| [seveibar](#seveibar) | 0 | 1 | 20 | 18 | ⭐⭐ |
+| [ShiboSoftwareDev](#ShiboSoftwareDev) | 1 | 10 | 102 | 58 | ⭐⭐⭐ |
+| [seveibar](#seveibar) | 0 | 2 | 30 | 22 | ⭐⭐ |
 | [0hmX](#0hmX) | 0 | 0 | 12 | 12 | ⭐⭐ |
+| [Abse2001](#Abse2001) | 0 | 1 | 8 | 9.5 | ⭐ |
 | [MustafaMulla29](#MustafaMulla29) | 0 | 0 | 8 | 9 | ⭐ |
-| [Abse2001](#Abse2001) | 0 | 1 | 7 | 8.5 | ⭐ |
-| [imrishabh18](#imrishabh18) | 0 | 0 | 2 | 3 |  |
-| [AnasSarkiz](#AnasSarkiz) | 0 | 0 | 2 | 2.5 |  |
+| [imrishabh18](#imrishabh18) | 0 | 0 | 6 | 5.5 | ⭐ |
+| [AnasSarkiz](#AnasSarkiz) | 0 | 1 | 2 | 4.5 | ⭐ |
 | [Titas-Ghosh](#Titas-Ghosh) | 0 | 0 | 1 | 1 |  |
 | [GokulPandi-M](#GokulPandi-M) | 0 | 0 | 1 | 1 |  |
 | [tscircuitbot](#tscircuitbot) | 0 | 0 | 0 | 0 |  |
@@ -116,51 +119,54 @@ pie
 
 | Contributor | Reviews Received | Approvals Received | Rejections Received | Approvals | Rejections Given | PRs Opened | PRs Merged | Issues Created |
 |---|---|---|---|---|---|---|---|---|
-| [0hmX](#0hmX) | 7 | 5 | 0 | 55 | 0 | 66 | 15 | 0 |
+| [0hmX](#0hmX) | 7 | 5 | 0 | 56 | 0 | 66 | 15 | 0 |
+| [2k5shubham](#2k5shubham) | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
 | [3more102](#3more102) | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
 | [850236771wl-source](#850236771wl-source) | 0 | 0 | 0 | 0 | 0 | 14 | 0 | 0 |
 | [aakanshajagga14](#aakanshajagga14) | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
-| [Abse2001](#Abse2001) | 10 | 7 | 0 | 26 | 0 | 18 | 10 | 0 |
+| [Abse2001](#Abse2001) | 10 | 8 | 0 | 45 | 0 | 20 | 12 | 0 |
 | [Aleph1-9012](#Aleph1-9012) | 0 | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
 | [alext512](#alext512) | 2 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
 | [Aman4563](#Aman4563) | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 0 |
-| [AnasSarkiz](#AnasSarkiz) | 1 | 1 | 0 | 1 | 0 | 6 | 2 | 0 |
-| [aswadi](#aswadi) | 0 | 0 | 0 | 0 | 0 | 13 | 0 | 0 |
+| [AnasSarkiz](#AnasSarkiz) | 4 | 4 | 0 | 1 | 0 | 12 | 5 | 0 |
+| [aswadi](#aswadi) | 0 | 0 | 0 | 0 | 0 | 14 | 0 | 0 |
 | [bekazuro](#bekazuro) | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
 | [brainportagency040-tech](#brainportagency040-tech) | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
-| [dhruvmakhija2006-tech](#dhruvmakhija2006-tech) | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
+| [dhruvmakhija2006-tech](#dhruvmakhija2006-tech) | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 |
 | [FarazGolshahii](#FarazGolshahii) | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
 | [FranprzDev](#FranprzDev) | 0 | 0 | 0 | 0 | 0 | 12 | 0 | 0 |
 | [fukabori233](#fukabori233) | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 |
 | [gaoyangwolf-star](#gaoyangwolf-star) | 0 | 0 | 0 | 0 | 0 | 14 | 0 | 0 |
 | [GokulPandi-M](#GokulPandi-M) | 4 | 2 | 0 | 0 | 0 | 3 | 1 | 0 |
 | [HuppoTa](#HuppoTa) | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 |
-| [imrishabh18](#imrishabh18) | 1 | 0 | 0 | 5 | 1 | 18 | 2 | 0 |
+| [imrishabh18](#imrishabh18) | 1 | 0 | 0 | 6 | 1 | 26 | 6 | 0 |
+| [kcodweb](#kcodweb) | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 |
 | [kholid749](#kholid749) | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 |
 | [krishna-bairagi](#krishna-bairagi) | 1 | 0 | 0 | 0 | 0 | 244 | 0 | 0 |
 | [medlabib](#medlabib) | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
-| [MoAccelerator](#MoAccelerator) | 0 | 0 | 0 | 0 | 0 | 8 | 0 | 0 |
+| [MoAccelerator](#MoAccelerator) | 0 | 0 | 0 | 0 | 0 | 10 | 0 | 0 |
 | [Mohamed-elgypaly](#Mohamed-elgypaly) | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
-| [MoshiSam](#MoshiSam) | 0 | 0 | 0 | 0 | 0 | 8 | 0 | 0 |
-| [mukesh-dev-git](#mukesh-dev-git) | 3 | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
+| [MoshiSam](#MoshiSam) | 0 | 0 | 0 | 0 | 0 | 10 | 0 | 0 |
+| [mukesh-dev-git](#mukesh-dev-git) | 5 | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
 | [musestudio-ops](#musestudio-ops) | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
-| [MustafaMulla29](#MustafaMulla29) | 2 | 2 | 0 | 2 | 0 | 13 | 8 | 0 |
+| [MustafaMulla29](#MustafaMulla29) | 2 | 2 | 0 | 2 | 0 | 20 | 8 | 0 |
 | [mutizumi-netizen](#mutizumi-netizen) | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 |
 | [naveen-010](#naveen-010) | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
 | [peteruithoven](#peteruithoven) | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
 | [PohpeDJH](#PohpeDJH) | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
 | [potatameister](#potatameister) | 0 | 0 | 0 | 0 | 0 | 12 | 0 | 0 |
 | [Pt-KiteretsuShastri](#Pt-KiteretsuShastri) | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
-| [seveibar](#seveibar) | 2 | 2 | 0 | 6 | 0 | 26 | 21 | 0 |
-| [ShiboSoftwareDev](#ShiboSoftwareDev) | 83 | 82 | 0 | 8 | 0 | 222 | 106 | 0 |
-| [Titas-Ghosh](#Titas-Ghosh) | 2 | 1 | 1 | 0 | 0 | 3 | 1 | 0 |
-| [tscircuitbot](#tscircuitbot) | 1 | 1 | 0 | 0 | 0 | 126 | 74 | 0 |
+| [seveibar](#seveibar) | 2 | 2 | 0 | 6 | 0 | 55 | 33 | 0 |
+| [ShiboSoftwareDev](#ShiboSoftwareDev) | 103 | 102 | 0 | 11 | 0 | 250 | 127 | 0 |
+| [Titas-Ghosh](#Titas-Ghosh) | 3 | 1 | 1 | 0 | 0 | 3 | 1 | 0 |
+| [tscircuitbot](#tscircuitbot) | 1 | 1 | 0 | 0 | 0 | 151 | 90 | 0 |
 | [xieluyao60-coder](#xieluyao60-coder) | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 0 |
 | [yangyyangg](#yangyyangg) | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
 | [yasirusman85](#yasirusman85) | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
 | [yy3350008-lgtm](#yy3350008-lgtm) | 0 | 0 | 0 | 0 | 0 | 9 | 0 | 0 |
 | [zhitongblog](#zhitongblog) | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
 | [ZhouJunCheng99](#ZhouJunCheng99) | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
+| [ZiJW](#ZiJW) | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 0 |
 
 ## Changes by Repository
 
@@ -186,17 +192,20 @@ pie
 
 | PR # | Impact | Rating | Contributor | Description |
 |------|--------|--------|-------------|-------------|
+| [#6331](https://github.com/tscircuit/core/pull/6331) | 🐙 Minor | ⭐⭐ | ShiboSoftwareDev | Passes copper-layer center depths from the board stackup into routing data and uses known via spans when calculating trace lengths, retaining the existing fallback when depths are unavailable. This supports more accurate bus length matching on stacked boards. |
 | [#6259](https://github.com/tscircuit/core/pull/6259) | 🐙 Minor | ⭐⭐ | ShiboSoftwareDev | Corrects inversion of bottom-side PCB placement transforms during pin-1 frame recovery, fixing fabrication rotation output while leaving PCB geometry and native CAD poses unchanged. Adds focused orientation and fabrication regression coverage. |
+| [#6100](https://github.com/tscircuit/core/pull/6100) | 🐙 Minor | ⭐⭐ | seveibar | Adds a datasheet JSX namespace to author datasheet documents and compiles its blocks, references, tables, plots, and embedded schematics into Circuit JSON, with datasheet SVG rendering support. Includes a TPS2117 datasheet example and focused tests for record generation, references, validation, and schematic behavior. |
 
 <details>
-<summary>🐌 Tiny Contributions (16)</summary>
+<summary>🐌 Tiny Contributions (18)</summary>
 
 | PR # | Impact | Contributor | Description |
 |------|--------|-------------|-------------|
-| [#6328](https://github.com/tscircuit/core/pull/6328) | 🐌 Tiny | ShiboSoftwareDev | Updates three solver dependency pins to published versions containing upstream bus-routing and Pipeline9 fixes. No production implementation changes are included in this PR. |
+| [#6335](https://github.com/tscircuit/core/pull/6335) | 🐌 Tiny | ShiboSoftwareDev | Updates bus-lane routing to reserve access for connections in the next phase and aligns via-length tuning with Cores default estimate when stackup depths are unavailable. Also adopts published autorouter, Bus Lanes, and Solver Utils versions. |
 | [#6329](https://github.com/tscircuit/core/pull/6329) | 🐌 Tiny | ShiboSoftwareDev | Adds ten SRJ13 autorouting benchmark board fixtures and documents their bus groups and routing-request counts; it does not change production implementation. |
-| [#6327](https://github.com/tscircuit/core/pull/6327) | 🐌 Tiny | ShiboSoftwareDev | Adds five runnable SRJ13 board examples and a local runnerverifier for exercising mixed bus-lane and ordinary routing. No production routing implementation is changed; the examples are outside the regular test suite. |
 | [#6324](https://github.com/tscircuit/core/pull/6324) | 🐌 Tiny | ShiboSoftwareDev | Updates the pinned tscircuitbus-lanes-solver package from 0.0.96 to 0.0.97. The PR reports upstream routing fixes and performance gains, but this repository change contains only a dependency update. |
+| [#6328](https://github.com/tscircuit/core/pull/6328) | 🐌 Tiny | ShiboSoftwareDev | Updates three solver dependency pins to published versions containing upstream bus-routing and Pipeline9 fixes. No production implementation changes are included in this PR. |
+| [#6327](https://github.com/tscircuit/core/pull/6327) | 🐌 Tiny | ShiboSoftwareDev | Adds five runnable SRJ13 board examples and a local runnerverifier for exercising mixed bus-lane and ordinary routing. No production routing implementation is changed; the examples are outside the regular test suite. |
 | [#6306](https://github.com/tscircuit/core/pull/6306) | 🐌 Tiny | ShiboSoftwareDev | Pins tscircuitbus-lanes-solver to version 0.0.96; the PR contains no in-repository implementation changes. |
 | [#6293](https://github.com/tscircuit/core/pull/6293) | 🐌 Tiny | ShiboSoftwareDev | Updates the pinned bus-lanes-solver package from 0.0.91 to 0.0.92. The PR reports improved bus routing behavior from the published package, but makes no implementation changes in this repository. |
 | [#6305](https://github.com/tscircuit/core/pull/6305) | 🐌 Tiny | ShiboSoftwareDev | Updates only the pinned tscircuitbus-lanes-solver dependency from 0.0.93 to 0.0.94. The reported routing improvements come from the dependency; this PR changes no Core implementation, fixtures, snapshots, or assertions. |
@@ -208,6 +217,7 @@ pie
 | [#6290](https://github.com/tscircuit/core/pull/6290) | 🐌 Tiny | tscircuitbot | Updates the tscircuitkrt-wasm dependency from 0.1.10 to 0.1.11; no implementation changes are shown. |
 | [#6287](https://github.com/tscircuit/core/pull/6287) | 🐌 Tiny | 0hmX | Updates the JLCPCB manufacturing-specs and circuit-json dependency pins, with stackup expectations updated for added dielectric-loss and copper-roughness data. No production implementation changes are shown. |
 | [#6273](https://github.com/tscircuit/core/pull/6273) | 🐌 Tiny | 0hmX | Updates the circuit-json dependency from 0.0.572 to 0.0.573 for DatasheetDocument compatibility with Recordstring, unknown. This is dependency adoption only; it adds no implementation in this repository. |
+| [#6348](https://github.com/tscircuit/core/pull/6348) | 🐌 Tiny | AnasSarkiz | Updates Cores development dependency on tscircuitcapacity-autorouter from 0.0.1186 to 0.0.1187; the peer dependency is unchanged. The reported length-matching optimization is in the upstream package, not implemented in this repository. |
 | [#6312](https://github.com/tscircuit/core/pull/6312) | 🐌 Tiny | Titas-Ghosh | Adds a focused reproduction for op-amp supply traces causing inconsistent pin numbering and missing schematic supply wiring. It does not change runtime behavior. |
 
 </details>
@@ -219,18 +229,25 @@ pie
 | [#4300](https://github.com/tscircuit/tscircuit-autorouter/pull/4300) | 🐙 Minor | ⭐⭐ | ShiboSoftwareDev | Fixes DRC conversion of imported circular SRJ pads so their copper geometry remains circular instead of being treated as a square. Adds focused clearance checks and a visual snapshot for the corner case. |
 
 <details>
-<summary>🐌 Tiny Contributions (9)</summary>
+<summary>🐌 Tiny Contributions (16)</summary>
 
 | PR # | Impact | Contributor | Description |
 |------|--------|-------------|-------------|
+| [#4324](https://github.com/tscircuit/tscircuit-autorouter/pull/4324) | 🐌 Tiny | ShiboSoftwareDev | Adds a preloaded-trace tap planner to Pipeline 9, allowing remaining pads to connect to fixed bus traces across multiple copper layers. It validates port identities and physical endpoints, preserves the existing two-layer planners priority, and falls back when routing-grid requirements are not met. |
+| [#4322](https://github.com/tscircuit/tscircuit-autorouter/pull/4322) | 🐌 Tiny | ShiboSoftwareDev | Adds a final chamfering pass after Pipeline 9 repair and width refinement, keeping chamfers disabled during repair search. It validates the finished routes and tightens the RP2040 motor-controller route-length assertion. |
+| [#4319](https://github.com/tscircuit/tscircuit-autorouter/pull/4319) | 🐌 Tiny | ShiboSoftwareDev | Adds post-via-removal shortcutting for doubled-back routes, accepting a shorter path only if board validation passes. Also preserves connection IDs for preloaded copper checks. |
 | [#4317](https://github.com/tscircuit/tscircuit-autorouter/pull/4317) | 🐌 Tiny | ShiboSoftwareDev | Adds Pipeline9 routing for remaining branches that attach to either endpoint of fixed copper, while preserving existing traces and validating clearance. Also registers the region-distance solver in both worker runtimes and updates the solver-utils dependency. |
 | [#4299](https://github.com/tscircuit/tscircuit-autorouter/pull/4299) | 🐌 Tiny | ShiboSoftwareDev | Separates legacy KRT short stitches into individual traces and validates them against existing board geometry before publishing routed output. Unsafe overlaps now fail the solve without exposing stitched traces; legal interior-terminal stitches are retained. |
 | [#4289](https://github.com/tscircuit/tscircuit-autorouter/pull/4289) | 🐌 Tiny | ShiboSoftwareDev | Updates BGA escape-input construction to account for pads already connected by fixed copper, calculate only remaining routing branches, and use surface-start routing when via access is unavailable. Also updates the BGA solver dependency. |
 | [#4288](https://github.com/tscircuit/tscircuit-autorouter/pull/4288) | 🐌 Tiny | ShiboSoftwareDev | Adds a runnable H616 remaining-routing reproduction using captured Core input, asserting five new clock branches and snapshotting the resulting routing. No autorouter implementation changes are included; the full-board timeout remains unresolved. |
+| [#4329](https://github.com/tscircuit/tscircuit-autorouter/pull/4329) | 🐌 Tiny | tscircuitbot | Updates the package version from 0.0.1186 to 0.0.1187; no implementation changes are included. |
+| [#4326](https://github.com/tscircuit/tscircuit-autorouter/pull/4326) | 🐌 Tiny | tscircuitbot | Updates the package version from 0.0.1185 to 0.0.1186; no runtime implementation changes are shown. |
+| [#4321](https://github.com/tscircuit/tscircuit-autorouter/pull/4321) | 🐌 Tiny | tscircuitbot | Updates the package version from 0.0.1184 to 0.0.1185; no implementation changes are included. |
 | [#4318](https://github.com/tscircuit/tscircuit-autorouter/pull/4318) | 🐌 Tiny | tscircuitbot | Updates the package version from 0.0.1183 to 0.0.1184; no runtime implementation changes. |
 | [#4308](https://github.com/tscircuit/tscircuit-autorouter/pull/4308) | 🐌 Tiny | tscircuitbot | Updates the package version from 0.0.1182 to 0.0.1183; no implementation changes are shown. |
 | [#4292](https://github.com/tscircuit/tscircuit-autorouter/pull/4292) | 🐌 Tiny | tscircuitbot | Bumps the package version from 0.0.1181 to 0.0.1182; no implementation changes are included. |
 | [#4290](https://github.com/tscircuit/tscircuit-autorouter/pull/4290) | 🐌 Tiny | tscircuitbot | Bumps the package version from 0.0.1180 to 0.0.1181; no implementation changes are included. |
+| [#4327](https://github.com/tscircuit/tscircuit-autorouter/pull/4327) | 🐌 Tiny | AnasSarkiz | Updates the pinned tscircuitlength-matching-solver revision. The PR reports substantial DDR length-matching speedups, but the diff contains only a dependency pin change, not implementation changes in this repository. |
 | [#4287](https://github.com/tscircuit/tscircuit-autorouter/pull/4287) | 🐌 Tiny | imrishabh18 | Adds a focused reproduction of Pipeline 9 port-point iteration exhaustion on the original six-layer scanner board, with a compressed input fixture and CI full-board test grouping. It does not change the solver or fix the routing failure. |
 
 </details>
@@ -239,33 +256,44 @@ pie
 
 | PR # | Impact | Rating | Contributor | Description |
 |------|--------|--------|-------------|-------------|
-| [#451](https://github.com/tscircuit/bus-lanes-solver/pull/451) | 🐙 Minor | ⭐⭐ | ShiboSoftwareDev | Adds coordinated BGA bus landing and local package-exit planning: neighboring banks are placed together, bus copper is checked against remaining pad escapes, and a finer package-local grid handles large boards that exceed the full-board subdivision budget. Includes a fix for cropped-grid cell aliasing. |
+| [#455](https://github.com/tscircuit/bus-lanes-solver/pull/455) | 🐙 Minor | ⭐⭐ | ShiboSoftwareDev | Adds via-aware trace length accounting to envelope compaction and surface-bus shortcuts, plus post-negotiation passes to recover outer-layer detours and preserve achieved timing compensation. The PR reports improved iCEPi DDR3 length matching and comparable AM3352 routing results. |
 | [#449](https://github.com/tscircuit/bus-lanes-solver/pull/449) | 🐙 Minor | ⭐⭐ | ShiboSoftwareDev | Fixes branch routing so reached pads remain trace endpoints, branches can connect through existing same-net drills, and congestion checks distinguish a trees own copper from other trees. The changes address three focused autorouting cases and include tests for each. |
+| [#451](https://github.com/tscircuit/bus-lanes-solver/pull/451) | 🐙 Minor | ⭐⭐ | ShiboSoftwareDev | Adds coordinated BGA bus landing and local package-exit planning: neighboring banks are placed together, bus copper is checked against remaining pad escapes, and a finer package-local grid handles large boards that exceed the full-board subdivision budget. Includes a fix for cropped-grid cell aliasing. |
 | [#448](https://github.com/tscircuit/bus-lanes-solver/pull/448) | 🐙 Minor | ⭐⭐ | ShiboSoftwareDev | Improves bus-lane planning and surface-access preservation: landing selection considers total escape distance, compaction leaves planned pad escapes fixed, and access negotiation protects nearby pad exits, including surface pads with plated peers. Adds focused regression cases for long escapes and plated-peer access. |
 | [#447](https://github.com/tscircuit/bus-lanes-solver/pull/447) | 🐙 Minor | ⭐⭐ | ShiboSoftwareDev | Improves fine-grid branch routing by checking diagonal segments against pad and via clearances, preserving legal tangents, sharing bidirectional-search queue storage, and counting both search fronts against the expansion budget. |
 | [#391](https://github.com/tscircuit/bus-lanes-solver/pull/391) | 🐙 Minor | ⭐⭐ | ShiboSoftwareDev | Fixes bus-lane ordering when a bus wraps around both package corners, allowing the 17 J2-to-U1 signals in the SRJ13 example to route. Adds a focused routing regression test and SVG snapshot. |
 
 <details>
-<summary>🐌 Tiny Contributions (64)</summary>
+<summary>🐌 Tiny Contributions (74)</summary>
 
 | PR # | Impact | Contributor | Description |
 |------|--------|-------------|-------------|
+| [#467](https://github.com/tscircuit/bus-lanes-solver/pull/467) | 🐌 Tiny | ShiboSoftwareDev | Improves smooth length tuning by preferring wider return loops where space permits, retrying at the original pitch when wider loops block neighboring lanes, and allowing a constrained retry that omits estimated via travel when that estimate prevents tuning. Adds focused tuning tests for return spacing, crowded lanes, and via-travel fallback. |
+| [#466](https://github.com/tscircuit/bus-lanes-solver/pull/466) | 🐌 Tiny | ShiboSoftwareDev | Adds a bounded post-matching search that tries to shorten one bus lanes detour while preserving its via count, neighboring traces, length constraints, geometry, and surface-timing validity. The PR reports a shorter H616 address trace and recovered reference checks, with other DDR boards unchanged. |
+| [#465](https://github.com/tscircuit/bus-lanes-solver/pull/465) | 🐌 Tiny | ShiboSoftwareDev | Adds differential-pair routing improvements: reserves adjacent lanes for skew-only pairs, aligns surface escape launches, and adjusts eligible bends to reduce pair skew while preserving routing constraints. |
+| [#464](https://github.com/tscircuit/bus-lanes-solver/pull/464) | 🐌 Tiny | ShiboSoftwareDev | Adds estimated via travel to bus-length target matching when stackup depths are unavailable, while retaining planar constraints and explicit-depth precedence. Also adjusts carrier-layer retry ordering and smooth-length tuning behavior. The PR reports eliminating three H616 bus-skew errors without changing its via count. |
+| [#462](https://github.com/tscircuit/bus-lanes-solver/pull/462) | 🐌 Tiny | ShiboSoftwareDev | Adds a timing-finishing pass that first attempts to equalize differential-pair lengths, then falls back to the configured tolerance if exact matching cannot be achieved. Used for fresh surface routes and branch-channel pair matching; board constraints remain unchanged. |
+| [#461](https://github.com/tscircuit/bus-lanes-solver/pull/461) | 🐌 Tiny | ShiboSoftwareDev | Adds branch-access reservations and coordinated signal-layer and pair-transition planning so branched bus routing can preserve access for later taps without emitting extra traces. The PR reports improved end-to-end completion on several DDR samples and paired AM3352 benchmark results. |
+| [#459](https://github.com/tscircuit/bus-lanes-solver/pull/459) | 🐌 Tiny | ShiboSoftwareDev | Adds matched differential-pair balancing and paired-detour trimming to surface-channel routing, tightens control-route refinement acceptance, and uses a single shallow lobe for small independent length corrections. Focused tests assert pair skew reduction, preservation of coupled sections and endpoints, paired trimming, and the small-correction target length. |
+| [#458](https://github.com/tscircuit/bus-lanes-solver/pull/458) | 🐌 Tiny | ShiboSoftwareDev | Adds surface-channel negotiation for matched buses: it reserves paired crossings, routes data and control channels together, permits a lane to leave and return to another layer once, and falls back when the plan fails. The PR reports improved iCEPi routing metrics and successful AM3352 comparisons. |
+| [#457](https://github.com/tscircuit/bus-lanes-solver/pull/457) | 🐌 Tiny | ShiboSoftwareDev | Adds pad-layer routing shortcuts for eligible bus signals and uses available through-via barrel span to reduce layer changes while respecting bus length and layer constraints. Also limits generated-escape tuning to explicitly permitted layers. |
+| [#454](https://github.com/tscircuit/bus-lanes-solver/pull/454) | 🐌 Tiny | ShiboSoftwareDev | Adds stackup-aware via travel to signal-length measurement and length matching. Via distance is measured between the copper layers actually traversed; without layer depths, existing planar measurement remains unchanged. |
+| [#445](https://github.com/tscircuit/bus-lanes-solver/pull/445) | 🐌 Tiny | ShiboSoftwareDev | Adds bidirectional branch search and local conflict repair for congested routes around fixed copper, with clearance certification and branch-bend shortening. The PR reports improved results on SRJ13 sample 25 and an AM3352 comparison, but the shown test diff does not establish focused routing-regression coverage. |
 | [#453](https://github.com/tscircuit/bus-lanes-solver/pull/453) | 🐌 Tiny | ShiboSoftwareDev | Replaces the local branch-routing implementation with exports from the published tscircuitsolver-utils package, retaining Bus Lanes board selection and ownershipclearance responsibilities. The PR describes routing validation, but the final AM3352 comparison is pending. |
+| [#444](https://github.com/tscircuit/bus-lanes-solver/pull/444) | 🐌 Tiny | ShiboSoftwareDev | Adds runtime support for untimed bus-lane terminal references, preserves terminal ordering, and searches for surface access around nearby pads. Also exposes branch routing for use with existing pad-to-pad copper. |
+| [#442](https://github.com/tscircuit/bus-lanes-solver/pull/442) | 🐌 Tiny | ShiboSoftwareDev | Replaces the grid searchs heap queue with an indexed tournament tree, updating winners along a cells path and reusing freed slots. The PR reports faster queue-only workloads, with mixed end-to-end benchmark results and an acknowledged memory tradeoff. |
+| [#433](https://github.com/tscircuit/bus-lanes-solver/pull/433) | 🐌 Tiny | ShiboSoftwareDev | Reworks dense-field bus planning to detect BGA pitch from pad locations, support rotatedreflected package coordinates and mixed trace widths, and restore requested widths and terminal order before validating the routed copper. |
 | [#450](https://github.com/tscircuit/bus-lanes-solver/pull/450) | 🐌 Tiny | ShiboSoftwareDev | Fixes branch routing behavior in the bus-lanes solver: chamfered branch taps stay aligned with their original segment, short tap-to-via wires can be reconnected, fixed-terminal ordering is stabilized, and surface-access planning can handle shared exits. The PR reports substantially improved routing on two SRJ13 boards, with no DRC violations. |
 | [#446](https://github.com/tscircuit/bus-lanes-solver/pull/446) | 🐌 Tiny | ShiboSoftwareDev | Improves bus-lane routing around crowded pad arrays by refining the grid when needed, reserving a pads sole reachable drill exit, and negotiating surface access while keeping temporary escape paths out of the bus output. |
-| [#445](https://github.com/tscircuit/bus-lanes-solver/pull/445) | 🐌 Tiny | ShiboSoftwareDev | Adds bidirectional branch search and local conflict repair for congested routes around fixed copper, with clearance certification and branch-bend shortening. The PR reports improved results on SRJ13 sample 25 and an AM3352 comparison, but the shown test diff does not establish focused routing-regression coverage. |
-| [#444](https://github.com/tscircuit/bus-lanes-solver/pull/444) | 🐌 Tiny | ShiboSoftwareDev | Adds runtime support for untimed bus-lane terminal references, preserves terminal ordering, and searches for surface access around nearby pads. Also exposes branch routing for use with existing pad-to-pad copper. |
-| [#443](https://github.com/tscircuit/bus-lanes-solver/pull/443) | 🐌 Tiny | ShiboSoftwareDev | Updates parallel-span scanning to classify each cross section once for both pin orders, distinguishing wire blockage that interrupts a span from drill keepouts that only prohibit launch or landing sites. Adds focused regression coverage for both cases. |
-| [#442](https://github.com/tscircuit/bus-lanes-solver/pull/442) | 🐌 Tiny | ShiboSoftwareDev | Replaces the grid searchs heap queue with an indexed tournament tree, updating winners along a cells path and reusing freed slots. The PR reports faster queue-only workloads, with mixed end-to-end benchmark results and an acknowledged memory tradeoff. |
-| [#441](https://github.com/tscircuit/bus-lanes-solver/pull/441) | 🐌 Tiny | ShiboSoftwareDev | Adds solve-local caching of failed surface escape searches, keyed by gridlayout and occupancy, to avoid repeating negotiations across bank orders. The cache is bounded to one grids worth of cells and only records failures when both search directions fail before negotiation; successful candidates still undergo current geometry checks. |
 | [#440](https://github.com/tscircuit/bus-lanes-solver/pull/440) | 🐌 Tiny | ShiboSoftwareDev | Optimizes bus-lane planning by stopping corridor expansion at the first invalid lane, caching first-plan attempts across bank orders, and avoiding a redundant span retry. The reported benchmark results are mixed: some SRJ13 samples improve, one regresses, and AM3352 timings are essentially unchanged. |
 | [#438](https://github.com/tscircuit/bus-lanes-solver/pull/438) | 🐌 Tiny | ShiboSoftwareDev | Fixes dense-field routing when a side bus is omitted: return taps are identified from connector direction and folded using return depth, keeping the six affected vias in one column. Adds a focused regression test for the omission case. |
-| [#437](https://github.com/tscircuit/bus-lanes-solver/pull/437) | 🐌 Tiny | ShiboSoftwareDev | Adds a BGA bridge-landing strategy that turns the via row as a group when ordinary landing routing fails, then reuses feasible landings across launch columns. The PR reports improved completion for two SRJ13 selections without DRC findings and no material regression in the AM3352 comparison. |
+| [#443](https://github.com/tscircuit/bus-lanes-solver/pull/443) | 🐌 Tiny | ShiboSoftwareDev | Updates parallel-span scanning to classify each cross section once for both pin orders, distinguishing wire blockage that interrupts a span from drill keepouts that only prohibit launch or landing sites. Adds focused regression coverage for both cases. |
 | [#436](https://github.com/tscircuit/bus-lanes-solver/pull/436) | 🐌 Tiny | ShiboSoftwareDev | Updates dense-field routing to plan folded rows from the selected branches, support selections with fewer branches or no shared tap, and finish tap connections before routing the crossing. The PR reports successful routing and zero DRC findings for three SRJ13-07 selections; it also reports no matched performance change for the AM3352 cases. |
-| [#435](https://github.com/tscircuit/bus-lanes-solver/pull/435) | 🐌 Tiny | ShiboSoftwareDev | Fixes dense-field pad-array detection for large, rotated grids by using consistent coordinate rounding, enlarges packed cut-coordinate stride, rejects impossible perimeter capacities before flow search, and indexes bank leads while validating missing or duplicate pins. |
+| [#441](https://github.com/tscircuit/bus-lanes-solver/pull/441) | 🐌 Tiny | ShiboSoftwareDev | Adds solve-local caching of failed surface escape searches, keyed by gridlayout and occupancy, to avoid repeating negotiations across bank orders. The cache is bounded to one grids worth of cells and only records failures when both search directions fail before negotiation; successful candidates still undergo current geometry checks. |
 | [#434](https://github.com/tscircuit/bus-lanes-solver/pull/434) | 🐌 Tiny | ShiboSoftwareDev | Replaces fixed-coordinate side-row detours with shared-window routing that routes the side rows and crossing return tracks together, reconnecting on a common straight section without extra vias. Also adjusts dense-row routing order and a ramp bank-size guard. |
-| [#433](https://github.com/tscircuit/bus-lanes-solver/pull/433) | 🐌 Tiny | ShiboSoftwareDev | Reworks dense-field bus planning to detect BGA pitch from pad locations, support rotatedreflected package coordinates and mixed trace widths, and restore requested widths and terminal order before validating the routed copper. |
 | [#432](https://github.com/tscircuit/bus-lanes-solver/pull/432) | 🐌 Tiny | ShiboSoftwareDev | Changes dense-field escape planning so each shared BGA bridge receives one unit of flow and the solver can choose among interchangeable contacts; also rejects incompatible through-row placements before graph construction. The change updates production routing logic and adds a focused dense-bridge test. |
+| [#437](https://github.com/tscircuit/bus-lanes-solver/pull/437) | 🐌 Tiny | ShiboSoftwareDev | Adds a BGA bridge-landing strategy that turns the via row as a group when ordinary landing routing fails, then reuses feasible landings across launch columns. The PR reports improved completion for two SRJ13 selections without DRC findings and no material regression in the AM3352 comparison. |
+| [#435](https://github.com/tscircuit/bus-lanes-solver/pull/435) | 🐌 Tiny | ShiboSoftwareDev | Fixes dense-field pad-array detection for large, rotated grids by using consistent coordinate rounding, enlarges packed cut-coordinate stride, rejects impossible perimeter capacities before flow search, and indexes bank leads while validating missing or duplicate pins. |
 | [#430](https://github.com/tscircuit/bus-lanes-solver/pull/430) | 🐌 Tiny | ShiboSoftwareDev | Adds coordinated routing for facing connector banks in dense BGA layouts, reserving the perpendicular connector approach during the joint search. The reported SRJ13 case improves selected-bus coverage from 5960 to 6060; the changes are in bus-lanes-solver, not tscircuitcore. |
 | [#428](https://github.com/tscircuit/bus-lanes-solver/pull/428) | 🐌 Tiny | ShiboSoftwareDev | Adds a specialized interlocking-column routing path for neighboring ball-grid escapes, allowing selected buses in SRJ13 example 22 to route through shared row openings. The PR reports 1313 buses and 105105 signals connected with zero DRC findings; it also adds an executable reproduction case. |
 | [#419](https://github.com/tscircuit/bus-lanes-solver/pull/419) | 🐌 Tiny | ShiboSoftwareDev | Adds blocked-edge replanning for bus routing: it completes affected package-edge escapes before planning neighboring banks, while preserving unaffected buses and rejecting incomplete retries. The SRJ13-09 case routes all 15 requested buses (140140 signals, zero reported DRC findings); the described AM3352 comparison reports no routing-quality change and a 7.1 P50 solve-time increase. |
@@ -335,13 +363,16 @@ pie
 
 
 <details>
-<summary>🐌 Tiny Contributions (3)</summary>
+<summary>🐌 Tiny Contributions (6)</summary>
 
 | PR # | Impact | Contributor | Description |
 |------|--------|-------------|-------------|
 | [#6237](https://github.com/tscircuit/tscircuit.com/pull/6237) | 🐌 Tiny | ShiboSoftwareDev | Renames the Power Designer page to Power Design with a redirect that preserves URL state, and adds four bundled, editable regulator circuit examples with PCB previews. Updates the reference catalog and adds browser tests for navigation, filtering, registry failure handling, and rendered circuit data. |
+| [#6252](https://github.com/tscircuit/tscircuit.com/pull/6252) | 🐌 Tiny | tscircuitbot | Updates the tscircuiteval dependency from 0.0.1898 to 0.0.1899; no repository implementation changes are shown. |
+| [#6249](https://github.com/tscircuit/tscircuit.com/pull/6249) | 🐌 Tiny | tscircuitbot | Updates the tscircuiteval dependency from 0.0.1897 to 0.0.1898; no implementation change is included. |
 | [#6247](https://github.com/tscircuit/tscircuit.com/pull/6247) | 🐌 Tiny | tscircuitbot | Updates the tscircuiteval dependency from 0.0.1896 to 0.0.1897; no implementation changes are shown. |
 | [#6238](https://github.com/tscircuit/tscircuit.com/pull/6238) | 🐌 Tiny | tscircuitbot | Updates the tscircuiteval dependency from 0.0.1895 to 0.0.1896; no implementation changes are shown. |
+| [#6251](https://github.com/tscircuit/tscircuit.com/pull/6251) | 🐌 Tiny | imrishabh18 | Updates package cards to fall back from an unavailable 3D preview to the PCB preview, and to show the circuit icon if neither image loads. Explicit PCB and schematic selections remain unchanged. This is a minor user-facing fix, not a core-library change. |
 
 </details>
 
@@ -349,14 +380,48 @@ pie
 
 
 <details>
-<summary>🐌 Tiny Contributions (4)</summary>
+<summary>🐌 Tiny Contributions (8)</summary>
 
 | PR # | Impact | Contributor | Description |
 |------|--------|-------------|-------------|
 | [#6330](https://github.com/tscircuit/eval/pull/6330) | 🐌 Tiny | ShiboSoftwareDev | Updates Evals direct tscircuitkrt-wasm dependency from 0.1.11 to 0.1.12; no implementation changes are shown. |
 | [#6316](https://github.com/tscircuit/eval/pull/6316) | 🐌 Tiny | ShiboSoftwareDev | Pins tscircuitkrt-wasm to version 0.1.11; the PR also includes a refreshed routing SVG snapshot. It does not change production implementation in this repository. |
+| [#6351](https://github.com/tscircuit/eval/pull/6351) | 🐌 Tiny | tscircuitbot | Updates the package version from 0.0.1899 to 0.0.1900; no implementation changes are included. |
+| [#6350](https://github.com/tscircuit/eval/pull/6350) | 🐌 Tiny | tscircuitbot | Updates versions of five tscircuit packages; no repository implementation changes are shown. |
+| [#6347](https://github.com/tscircuit/eval/pull/6347) | 🐌 Tiny | tscircuitbot | Automated package version bump from 0.0.1898 to 0.0.1899; no implementation changes. |
 | [#6337](https://github.com/tscircuit/eval/pull/6337) | 🐌 Tiny | tscircuitbot | Automated package version bump from 0.0.1897 to 0.0.1898; no implementation changes. |
 | [#6317](https://github.com/tscircuit/eval/pull/6317) | 🐌 Tiny | tscircuitbot | Updates the package version from 0.0.1896 to 0.0.1897; no implementation changes are included. |
+| [#6346](https://github.com/tscircuit/eval/pull/6346) | 🐌 Tiny | seveibar | Updates project dependencies, including Core to 0.0.2551, and refreshes the expected C11337 supplier-warning snapshot. No production implementation changes are shown. |
+
+</details>
+
+### [tscircuit/svg.tscircuit.com](https://github.com/tscircuit/svg.tscircuit.com)
+
+
+<details>
+<summary>🐌 Tiny Contributions (19)</summary>
+
+| PR # | Impact | Contributor | Description |
+|------|--------|-------------|-------------|
+| [#3123](https://github.com/tscircuit/svg.tscircuit.com/pull/3123) | 🐌 Tiny | ShiboSoftwareDev | Updates Core and related rendering dependencies, refreshes two system-diagram snapshots, and adjusts the Biscuit Board test fixture to allow the edge-mounted USB-C connector shell to extend beyond the board outline. No production implementation is changed in this repository. |
+| [#3122](https://github.com/tscircuit/svg.tscircuit.com/pull/3122) | 🐌 Tiny | tscircuitbot | Updates the tscircuit dependency from 0.0.3382 to 0.0.3383; no implementation changes are shown. |
+| [#3119](https://github.com/tscircuit/svg.tscircuit.com/pull/3119) | 🐌 Tiny | tscircuitbot | Updates the tscircuit dependency from 0.0.3380 to 0.0.3381; no implementation changes are included. |
+| [#3118](https://github.com/tscircuit/svg.tscircuit.com/pull/3118) | 🐌 Tiny | tscircuitbot | Updates the tscircuit dependency from 0.0.3379 to 0.0.3380. |
+| [#3117](https://github.com/tscircuit/svg.tscircuit.com/pull/3117) | 🐌 Tiny | tscircuitbot | Updates the tscircuit package dependency from 0.0.3378 to 0.0.3379; no implementation changes are shown. |
+| [#3116](https://github.com/tscircuit/svg.tscircuit.com/pull/3116) | 🐌 Tiny | tscircuitbot | Updates the pinned tscircuit dependency from 0.0.3377 to 0.0.3378; no repository implementation changes are shown. |
+| [#3115](https://github.com/tscircuit/svg.tscircuit.com/pull/3115) | 🐌 Tiny | tscircuitbot | Updates the tscircuit dependency from 0.0.3376 to 0.0.3377; no implementation changes are included. |
+| [#3114](https://github.com/tscircuit/svg.tscircuit.com/pull/3114) | 🐌 Tiny | tscircuitbot | Updates the pinned tscircuit dependency from 0.0.3375 to 0.0.3376; no implementation changes are included. |
+| [#3120](https://github.com/tscircuit/svg.tscircuit.com/pull/3120) | 🐌 Tiny | tscircuitbot | Updates the tscircuit package dependency from 0.0.3381 to 0.0.3382; no implementation changes are included. |
+| [#3111](https://github.com/tscircuit/svg.tscircuit.com/pull/3111) | 🐌 Tiny | tscircuitbot | Updates the tscircuit dependency from 0.0.3374 to 0.0.3375; no implementation changes are included. |
+| [#3110](https://github.com/tscircuit/svg.tscircuit.com/pull/3110) | 🐌 Tiny | tscircuitbot | Updates the tscircuit dependency from 0.0.3373 to 0.0.3374; no implementation changes are included. |
+| [#3109](https://github.com/tscircuit/svg.tscircuit.com/pull/3109) | 🐌 Tiny | tscircuitbot | Updates the tscircuit package from 0.0.3372 to 0.0.3373; no implementation changes are shown. |
+| [#3108](https://github.com/tscircuit/svg.tscircuit.com/pull/3108) | 🐌 Tiny | tscircuitbot | Updates the pinned tscircuit package from 0.0.3370 to 0.0.3372; no repository implementation changes are shown. |
+| [#3107](https://github.com/tscircuit/svg.tscircuit.com/pull/3107) | 🐌 Tiny | tscircuitbot | Updates the tscircuit dependency from 0.0.3369 to 0.0.3370; no implementation changes are included. |
+| [#3106](https://github.com/tscircuit/svg.tscircuit.com/pull/3106) | 🐌 Tiny | tscircuitbot | Updates the tscircuit package dependency from 0.0.3366 to 0.0.3369; no implementation changes are shown. |
+| [#3103](https://github.com/tscircuit/svg.tscircuit.com/pull/3103) | 🐌 Tiny | tscircuitbot | Updates the tscircuit dependency from 0.0.3365 to 0.0.3366; no implementation changes are shown. |
+| [#3101](https://github.com/tscircuit/svg.tscircuit.com/pull/3101) | 🐌 Tiny | tscircuitbot | Updates the tscircuit dependency from 0.0.3363 to 0.0.3364; no implementation changes are shown. |
+| [#3102](https://github.com/tscircuit/svg.tscircuit.com/pull/3102) | 🐌 Tiny | tscircuitbot | Updates the pinned tscircuit package version from 0.0.3364 to 0.0.3365; no implementation changes are included. |
+| [#3100](https://github.com/tscircuit/svg.tscircuit.com/pull/3100) | 🐌 Tiny | tscircuitbot | Updates the tscircuit dependency from 0.0.3362 to 0.0.3363; no implementation changes are shown. |
 
 </details>
 
@@ -364,13 +429,15 @@ pie
 
 
 <details>
-<summary>🐌 Tiny Contributions (3)</summary>
+<summary>🐌 Tiny Contributions (5)</summary>
 
 | PR # | Impact | Contributor | Description |
 |------|--------|-------------|-------------|
+| [#1086](https://github.com/tscircuit/docs/pull/1086) | 🐌 Tiny | ShiboSoftwareDev | Adds documentation for the krt autorouter preset, including a runnable board example and instructions for using the KRT factory directly with tscircuitcore. |
 | [#1083](https://github.com/tscircuit/docs/pull/1083) | 🐌 Tiny | ShiboSoftwareDev | Renames the Power Designer guide to Power Design, updates links to the live page, replaces the guide screenshot, and clarifies how to open built-in examples in the editor. |
-| [#1067](https://github.com/tscircuit/docs/pull/1067) | 🐌 Tiny | 0hmX | Adds documentation for PCB channel signal-integrity simulation, IBIS models, eye diagrams, and CLI usage, including a two-layout example with generated plots. Extends the existing CircuitPreview component to render different code from the code used for its hosted preview when explicitly enabled. |
+| [#1088](https://github.com/tscircuit/docs/pull/1088) | 🐌 Tiny | seveibar | Adds reference documentation for 20 datasheet elements, a fictional two-page datasheet example with downloadable source and SVGs, and a Docusaurus static-file configuration change. It documents existing functionality rather than implementing it. |
 | [#1085](https://github.com/tscircuit/docs/pull/1085) | 🐌 Tiny | seveibar | Adds an overview of tsci quote and four command-reference pages, with a NEMA17 estimate example and a linked terminal screenshot. This is documentation-only; it does not change CLI behavior. |
+| [#1067](https://github.com/tscircuit/docs/pull/1067) | 🐌 Tiny | 0hmX | Adds documentation for PCB channel signal-integrity simulation, IBIS models, eye diagrams, and CLI usage, including a two-layout example with generated plots. Extends the existing CircuitPreview component to render different code from the code used for its hosted preview when explicitly enabled. |
 
 </details>
 
@@ -378,11 +445,25 @@ pie
 
 
 <details>
-<summary>🐌 Tiny Contributions (1)</summary>
+<summary>🐌 Tiny Contributions (2)</summary>
 
 | PR # | Impact | Contributor | Description |
 |------|--------|-------------|-------------|
+| [#66](https://github.com/tscircuit/solver-utils/pull/66) | 🐌 Tiny | ShiboSoftwareDev | Adds shared surface-channel grid and congestion routing to connection-tree internals, supporting pending taps, attached copper and via-aware routing for branch searches. No board, schematic, footprint or UI change is shown. |
 | [#65](https://github.com/tscircuit/solver-utils/pull/65) | 🐌 Tiny | ShiboSoftwareDev | Extracts shared two-layer grid routing for connection-tree branches into solver-utils, allowing callers such as Pipeline9 to route around fixed copper without depending on the bus solver. Adds a focused regression test for attaching at the nearer end of a fixed trace while preserving that trace. |
+
+</details>
+
+### [tscircuit/trace-simplification-solver](https://github.com/tscircuit/trace-simplification-solver)
+
+
+<details>
+<summary>🐌 Tiny Contributions (2)</summary>
+
+| PR # | Impact | Contributor | Description |
+|------|--------|-------------|-------------|
+| [#86](https://github.com/tscircuit/trace-simplification-solver/pull/86) | 🐌 Tiny | ShiboSoftwareDev | Adds a deferred chamfer-finishing pass for repaired right-angle routes, preserving junctions and avoiding cuts blocked by existing copper. Standalone simplification retains its existing order. |
+| [#85](https://github.com/tscircuit/trace-simplification-solver/pull/85) | 🐌 Tiny | ShiboSoftwareDev | Adds a final-pass chamfer for clear right-angle joins between simplified trace paths, while avoiding corners near same-net junctions and vias. A focused test checks endpoint preservation, path validity, and turn angles near a pad. |
 
 </details>
 
@@ -424,12 +505,15 @@ pie
 
 
 <details>
-<summary>🐌 Tiny Contributions (36)</summary>
+<summary>🐌 Tiny Contributions (38)</summary>
 
 | PR # | Impact | Contributor | Description |
 |------|--------|-------------|-------------|
-| [#6834](https://github.com/tscircuit/tscircuit/pull/6834) | 🐌 Tiny | tscircuitbot | Updates the package version from 0.0.3382 to 0.0.3383; no implementation changes are included. |
+| [#6838](https://github.com/tscircuit/tscircuit/pull/6838) | 🐌 Tiny | tscircuitbot | Bumps the package version from 0.0.3383 to 0.0.3384; no implementation changes are included. |
+| [#6837](https://github.com/tscircuit/tscircuit/pull/6837) | 🐌 Tiny | tscircuitbot | Updates versions of several tscircuit packages and circuit-to-svg; no implementation changes are shown. |
 | [#6833](https://github.com/tscircuit/tscircuit/pull/6833) | 🐌 Tiny | tscircuitbot | Updates versions of tscircuitcapacity-autorouter, tscircuitcore, and tscircuitsolver-utils; no implementation changes are shown. |
+| [#6824](https://github.com/tscircuit/tscircuit/pull/6824) | 🐌 Tiny | tscircuitbot | Updates the tscircuitcli dependency from 0.1.2513 to 0.1.2514; no repository implementation changes are shown. |
+| [#6834](https://github.com/tscircuit/tscircuit/pull/6834) | 🐌 Tiny | tscircuitbot | Updates the package version from 0.0.3382 to 0.0.3383; no implementation changes are included. |
 | [#6832](https://github.com/tscircuit/tscircuit/pull/6832) | 🐌 Tiny | tscircuitbot | Updates the package version from 0.0.3381 to 0.0.3382; no runtime implementation changes are included. |
 | [#6831](https://github.com/tscircuit/tscircuit/pull/6831) | 🐌 Tiny | tscircuitbot | Updates the tscircuitcli dependency from 0.1.2514 to 0.1.2515; no implementation changes are included. |
 | [#6830](https://github.com/tscircuit/tscircuit/pull/6830) | 🐌 Tiny | tscircuitbot | Updates the package version from 0.0.3380 to 0.0.3381; no implementation changes are included. |
@@ -437,7 +521,6 @@ pie
 | [#6827](https://github.com/tscircuit/tscircuit/pull/6827) | 🐌 Tiny | tscircuitbot | Automated package version bump from 0.0.3379 to 0.0.3380; no implementation changes. |
 | [#6826](https://github.com/tscircuit/tscircuit/pull/6826) | 🐌 Tiny | tscircuitbot | Automated update of tscircuit dependencies; no implementation changes are shown. |
 | [#6825](https://github.com/tscircuit/tscircuit/pull/6825) | 🐌 Tiny | tscircuitbot | Updates the package version from 0.0.3378 to 0.0.3379; no implementation changes are shown. |
-| [#6824](https://github.com/tscircuit/tscircuit/pull/6824) | 🐌 Tiny | tscircuitbot | Updates the tscircuitcli dependency from 0.1.2513 to 0.1.2514; no repository implementation changes are shown. |
 | [#6823](https://github.com/tscircuit/tscircuit/pull/6823) | 🐌 Tiny | tscircuitbot | Bumps the package version from 0.0.3377 to 0.0.3378; no implementation changes are included. |
 | [#6822](https://github.com/tscircuit/tscircuit/pull/6822) | 🐌 Tiny | tscircuitbot | Automated update of the tscircuitcli package; no implementation changes are shown. |
 | [#6821](https://github.com/tscircuit/tscircuit/pull/6821) | 🐌 Tiny | tscircuitbot | Automated package version bump from 0.0.3376 to 0.0.3377; no implementation changes. |
@@ -471,11 +554,13 @@ pie
 
 
 <details>
-<summary>🐌 Tiny Contributions (3)</summary>
+<summary>🐌 Tiny Contributions (5)</summary>
 
 | PR # | Impact | Contributor | Description |
 |------|--------|-------------|-------------|
+| [#1118](https://github.com/tscircuit/circuit-json/pull/1118) | 🐌 Tiny | tscircuitbot | Updates the package version in package.json from 0.0.573 to 0.0.575; no implementation changes are shown. |
 | [#1110](https://github.com/tscircuit/circuit-json/pull/1110) | 🐌 Tiny | tscircuitbot | Bumps the circuit-json package version from 0.0.572 to 0.0.573; no implementation changes are included. |
+| [#1116](https://github.com/tscircuit/circuit-json/pull/1116) | 🐌 Tiny | seveibar | Adds schema support for independent nominal-voltage and charging-current limits on source nets, do_not_place on source components, and structured power-inrush warning paths. Includes focused round-trip and validation tests for partial limits, explicit zero current, and warning paths. |
 | [#1113](https://github.com/tscircuit/circuit-json/pull/1113) | 🐌 Tiny | 0hmX | Removes the obsolete dielectric measurement-frequency field from the PCB stackup schema, TypeScript interface, README, and tests. Frequency-specific measurements are represented in dielectric_characteristics instead; parsing no longer converts the removed field. |
 | [#1108](https://github.com/tscircuit/circuit-json/pull/1108) | 🐌 Tiny | 0hmX | Changes DatasheetDocument from an interface to a type alias so it is assignable to Recordstring, unknown. The schema and runtime output remain unchanged; consumers relying on declaration merging must adapt. |
 
@@ -485,12 +570,17 @@ pie
 
 
 <details>
-<summary>🐌 Tiny Contributions (2)</summary>
+<summary>🐌 Tiny Contributions (7)</summary>
 
 | PR # | Impact | Contributor | Description |
 |------|--------|-------------|-------------|
+| [#6686](https://github.com/tscircuit/runframe/pull/6686) | 🐌 Tiny | tscircuitbot | Updates the package version from 0.0.3402 to 0.0.3403; no runtime implementation changes are shown. |
+| [#6685](https://github.com/tscircuit/runframe/pull/6685) | 🐌 Tiny | tscircuitbot | Updates the tscircuiteval dependency from 0.0.1898 to 0.0.1899; no implementation changes are shown. |
+| [#6683](https://github.com/tscircuit/runframe/pull/6683) | 🐌 Tiny | tscircuitbot | Automated package version bump from 0.0.3400 to 0.0.3402; no runtime implementation changes. |
+| [#6682](https://github.com/tscircuit/runframe/pull/6682) | 🐌 Tiny | tscircuitbot | Updates the tscircuiteval dependency from 0.0.1895 to 0.0.1898; no implementation changes are included. |
 | [#6666](https://github.com/tscircuit/runframe/pull/6666) | 🐌 Tiny | tscircuitbot | Bumps the package version from 0.0.3399 to 0.0.3400; no implementation changes. |
 | [#6665](https://github.com/tscircuit/runframe/pull/6665) | 🐌 Tiny | tscircuitbot | Updates the circuit-json-to-kicad dependency from 0.0.285 to 0.0.287; no implementation changes are included. |
+| [#6680](https://github.com/tscircuit/runframe/pull/6680) | 🐌 Tiny | seveibar | Adds jsdoms EventTarget to the isolated globals in three viewer test fixtures so Radix dropdown interactions work without ERR_INVALID_THIS. No production code changes. |
 
 </details>
 
@@ -510,34 +600,6 @@ pie
 | [#6082](https://github.com/tscircuit/cli/pull/6082) | 🐌 Tiny | tscircuitbot | Automated package version bump from 0.1.2512 to 0.1.2513; no implementation changes. |
 | [#6051](https://github.com/tscircuit/cli/pull/6051) | 🐌 Tiny | 0hmX | Adds tsci simulate --workers for PCB simulations, validates worker counts and supported simulation inputs, checks PCB stackup materials before IBIS loading, and configures typical IBIS and ideal supply defaults. Also upgrades simulation-related dependencies. |
 | [#6096](https://github.com/tscircuit/cli/pull/6096) | 🐌 Tiny | Abse2001 | Updates the JLCPCB quote dependency from 0.0.6 to 0.0.7 and adds a CLI regression test for carrier freight pricing at 7.62 kg. |
-
-</details>
-
-### [tscircuit/svg.tscircuit.com](https://github.com/tscircuit/svg.tscircuit.com)
-
-
-<details>
-<summary>🐌 Tiny Contributions (17)</summary>
-
-| PR # | Impact | Contributor | Description |
-|------|--------|-------------|-------------|
-| [#3120](https://github.com/tscircuit/svg.tscircuit.com/pull/3120) | 🐌 Tiny | tscircuitbot | Updates the tscircuit package dependency from 0.0.3381 to 0.0.3382; no implementation changes are included. |
-| [#3119](https://github.com/tscircuit/svg.tscircuit.com/pull/3119) | 🐌 Tiny | tscircuitbot | Updates the tscircuit dependency from 0.0.3380 to 0.0.3381; no implementation changes are included. |
-| [#3118](https://github.com/tscircuit/svg.tscircuit.com/pull/3118) | 🐌 Tiny | tscircuitbot | Updates the tscircuit dependency from 0.0.3379 to 0.0.3380. |
-| [#3117](https://github.com/tscircuit/svg.tscircuit.com/pull/3117) | 🐌 Tiny | tscircuitbot | Updates the tscircuit package dependency from 0.0.3378 to 0.0.3379; no implementation changes are shown. |
-| [#3116](https://github.com/tscircuit/svg.tscircuit.com/pull/3116) | 🐌 Tiny | tscircuitbot | Updates the pinned tscircuit dependency from 0.0.3377 to 0.0.3378; no repository implementation changes are shown. |
-| [#3115](https://github.com/tscircuit/svg.tscircuit.com/pull/3115) | 🐌 Tiny | tscircuitbot | Updates the tscircuit dependency from 0.0.3376 to 0.0.3377; no implementation changes are included. |
-| [#3114](https://github.com/tscircuit/svg.tscircuit.com/pull/3114) | 🐌 Tiny | tscircuitbot | Updates the pinned tscircuit dependency from 0.0.3375 to 0.0.3376; no implementation changes are included. |
-| [#3111](https://github.com/tscircuit/svg.tscircuit.com/pull/3111) | 🐌 Tiny | tscircuitbot | Updates the tscircuit dependency from 0.0.3374 to 0.0.3375; no implementation changes are included. |
-| [#3110](https://github.com/tscircuit/svg.tscircuit.com/pull/3110) | 🐌 Tiny | tscircuitbot | Updates the tscircuit dependency from 0.0.3373 to 0.0.3374; no implementation changes are included. |
-| [#3109](https://github.com/tscircuit/svg.tscircuit.com/pull/3109) | 🐌 Tiny | tscircuitbot | Updates the tscircuit package from 0.0.3372 to 0.0.3373; no implementation changes are shown. |
-| [#3108](https://github.com/tscircuit/svg.tscircuit.com/pull/3108) | 🐌 Tiny | tscircuitbot | Updates the pinned tscircuit package from 0.0.3370 to 0.0.3372; no repository implementation changes are shown. |
-| [#3107](https://github.com/tscircuit/svg.tscircuit.com/pull/3107) | 🐌 Tiny | tscircuitbot | Updates the tscircuit dependency from 0.0.3369 to 0.0.3370; no implementation changes are included. |
-| [#3106](https://github.com/tscircuit/svg.tscircuit.com/pull/3106) | 🐌 Tiny | tscircuitbot | Updates the tscircuit package dependency from 0.0.3366 to 0.0.3369; no implementation changes are shown. |
-| [#3103](https://github.com/tscircuit/svg.tscircuit.com/pull/3103) | 🐌 Tiny | tscircuitbot | Updates the tscircuit dependency from 0.0.3365 to 0.0.3366; no implementation changes are shown. |
-| [#3101](https://github.com/tscircuit/svg.tscircuit.com/pull/3101) | 🐌 Tiny | tscircuitbot | Updates the tscircuit dependency from 0.0.3363 to 0.0.3364; no implementation changes are shown. |
-| [#3102](https://github.com/tscircuit/svg.tscircuit.com/pull/3102) | 🐌 Tiny | tscircuitbot | Updates the pinned tscircuit package version from 0.0.3364 to 0.0.3365; no implementation changes are included. |
-| [#3100](https://github.com/tscircuit/svg.tscircuit.com/pull/3100) | 🐌 Tiny | tscircuitbot | Updates the tscircuit dependency from 0.0.3362 to 0.0.3363; no implementation changes are shown. |
 
 </details>
 
@@ -570,8 +632,79 @@ pie
 | PR # | Impact | Contributor | Description |
 |------|--------|-------------|-------------|
 | [#22](https://github.com/tscircuit/circuit-json-to-jlcpcb-quote/pull/22) | 🐌 Tiny | tscircuitbot | Updates the package version from 0.0.6 to 0.0.7; no implementation changes are included. |
-| [#19](https://github.com/tscircuit/circuit-json-to-jlcpcb-quote/pull/19) | 🐌 Tiny | seveibar | Replaces the shipping-cost heuristic with sampled JLCPCB US freight brackets, updates billable-weight estimation, and clarifies that freight overrides exclude separately calculated duties, fees, and taxes. Adds NEMA17 quote and freight-calibration cases. The development circuit-json dependency is also updated. |
 | [#20](https://github.com/tscircuit/circuit-json-to-jlcpcb-quote/pull/20) | 🐌 Tiny | seveibar | Reworks JLCPCB quote freight and billable-weight estimation using sampled carrier-specific US rates, area-dependent assembly weight, and explicit freight-only overrides. Updates quote documentation, site labels, and focused shipping and quote tests. |
+| [#19](https://github.com/tscircuit/circuit-json-to-jlcpcb-quote/pull/19) | 🐌 Tiny | seveibar | Replaces the shipping-cost heuristic with sampled JLCPCB US freight brackets, updates billable-weight estimation, and clarifies that freight overrides exclude separately calculated duties, fees, and taxes. Adds NEMA17 quote and freight-calibration cases. The development circuit-json dependency is also updated. |
+
+</details>
+
+### [tscircuit/motorcontrol](https://github.com/tscircuit/motorcontrol)
+
+| PR # | Impact | Rating | Contributor | Description |
+|------|--------|--------|-------------|-------------|
+| [#96](https://github.com/tscircuit/motorcontrol/pull/96) | 🐙 Minor | ⭐⭐ | seveibar | Fixes false motion-supervision stops during telemetry reporting on the CH32X035SS8812T NEMA17 firmware. It precomputes invariant telemetry fields, timestamps motion checks after foreground processing, retries refused USB packets without advancing the transmit offset, and adds timing and trip diagnostics. |
+
+<details>
+<summary>🐌 Tiny Contributions (13)</summary>
+
+| PR # | Impact | Contributor | Description |
+|------|--------|-------------|-------------|
+| [#100](https://github.com/tscircuit/motorcontrol/pull/100) | 🐌 Tiny | seveibar | Updates the Motorcontrol Desktop download page with a new signed-release tag, macOS minimum-version information, platform-specific usage instructions, and a Mac screenshot showing an eight-board simulation while retaining the browser example link. |
+| [#99](https://github.com/tscircuit/motorcontrol/pull/99) | 🐌 Tiny | seveibar | Adds a native AppKitWebKit window for the packaged Mac app, including navigation, menus, dialogs, downloads, and window restoration. It also binds the local server to numeric loopback to avoid a reverse-DNS startup delay. Windows and explicit browser launches retain the browser workflow. |
+| [#98](https://github.com/tscircuit/motorcontrol/pull/98) | 🐌 Tiny | seveibar | Adds a Motorcontrol Desktop download page with installer links, checksums, bulk-flashing information, and a mobile navigation link; updates documentation to point to the page. |
+| [#97](https://github.com/tscircuit/motorcontrol/pull/97) | 🐌 Tiny | seveibar | Adds a desktop bulk-flashing and motor spin-test workflow for SS8812T NEMA17 controllers, including parallel programming, device identity and startup verification, cancellation, and CSV result export. Also bundles a Rust USB programmer and exposes the batch station through the desktop and website. |
+| [#95](https://github.com/tscircuit/motorcontrol/pull/95) | 🐌 Tiny | seveibar | Adds support for the SS8812Ts advertised 800 RPM ceiling across microstepping resolutions, including resolution-aware speed limits in the motor bench while preserving older firmware and board limits. The PR also describes firmware timing and safety-interlock changes. |
+| [#94](https://github.com/tscircuit/motorcontrol/pull/94) | 🐌 Tiny | seveibar | Adds session-scoped unsafe-voltage confirmation for NEMA17 controls, clears consent on session interruptions, and displays an unsafe-mode warning. Also handles the boards fixed alarm threshold and firmware version classification, and updates voltage documentation. |
+| [#93](https://github.com/tscircuit/motorcontrol/pull/93) | 🐌 Tiny | seveibar | Adds guarded 9121520 V USB-PD control for the SS8812T motor, including firmware integration and dashboard safeguards that require explicit confirmation for elevated voltage, plus telemetry and buildtest changes. |
+| [#90](https://github.com/tscircuit/motorcontrol/pull/90) | 🐌 Tiny | seveibar | Adds a downloadable two-color Bambu Studio project and exteriorinterior rendering for the NEMA17 R5 cover, with catalog information for the printer, nozzle, materials, and part assignments. The R3 spacer remains a separate download. |
+| [#54](https://github.com/tscircuit/motorcontrol/pull/54) | 🐌 Tiny | seveibar | Adds CH32 NEMA8 firmware and integrates NEMA8NEMA17 devices with Motorcontrols existing detection, motion, settings, and firmware flows. Also prevents a pending Step from starting after Stop during power-up. |
+| [#89](https://github.com/tscircuit/motorcontrol/pull/89) | 🐌 Tiny | seveibar | Adds a downloadable NEMA17 Variant 2 cover with a 2 mm roof, CAD files, and an interactive preview entry on the existing Assets page. The change also adds geometry, hash, and link regression tests; physical fit remains unverified. |
+| [#88](https://github.com/tscircuit/motorcontrol/pull/88) | 🐌 Tiny | seveibar | Adds a separate Test buzzer action for controllers advertising both LED identification and buzzer support, while retaining the existing find action for single-capability boards. The action sends the beep command and is intended to be unavailable during motion or holding. Updates the checked-in dashboard bundle and tests. |
+| [#87](https://github.com/tscircuit/motorcontrol/pull/87) | 🐌 Tiny | seveibar | Removes the grid-reinforced 2 mm NEMA17 cover from the catalog and Assets page and removes its STL and STEP downloads. Other NEMA17 cover variants and the NEMA23 catalog remain unchanged. |
+| [#86](https://github.com/tscircuit/motorcontrol/pull/86) | 🐌 Tiny | seveibar | Adds STEP-format downloads for four existing NEMA17 flat-top cover variants, updates the asset catalog and generated Assets page, and adds regression checks for paired filenames, links, checksums, and solid records. |
+
+</details>
+
+### [tscircuit/props](https://github.com/tscircuit/props)
+
+
+<details>
+<summary>🐌 Tiny Contributions (2)</summary>
+
+| PR # | Impact | Contributor | Description |
+|------|--------|-------------|-------------|
+| [#1149](https://github.com/tscircuit/props/pull/1149) | 🐌 Tiny | seveibar | Adds optional nominalVoltage and maxChargingCurrent net properties, validating units and normalizing values to SI units. This provides schema support for charging checks but does not implement the checks themselves. |
+| [#1143](https://github.com/tscircuit/props/pull/1143) | 🐌 Tiny | seveibar | Adds datasheet schema validation for unique physical pin numbers and strictly increasing plot ticks within explicit axis domains. Includes focused regression tests and removes a duplicate PR-preview workflow; generated overview changes include unrelated stale simulation comments. |
+
+</details>
+
+### [tscircuit/circuit-to-svg](https://github.com/tscircuit/circuit-to-svg)
+
+
+<details>
+<summary>🐌 Tiny Contributions (1)</summary>
+
+| PR # | Impact | Contributor | Description |
+|------|--------|-------------|-------------|
+| [#1032](https://github.com/tscircuit/circuit-to-svg/pull/1032) | 🐌 Tiny | seveibar | Adds Circuit JSON datasheet rendering, producing standalone, paginated SVGs with text, tables, figures, schematics, and cross-page references. Includes usage documentation, a timer fixture, and focused tests for ordering, selection, pagination, links, and invalid relationships. |
+
+</details>
+
+### [tscircuit/devices.tscircuit.com](https://github.com/tscircuit/devices.tscircuit.com)
+
+
+<details>
+<summary>🐌 Tiny Contributions (8)</summary>
+
+| PR # | Impact | Contributor | Description |
+|------|--------|-------------|-------------|
+| [#15](https://github.com/tscircuit/devices.tscircuit.com/pull/15) | 🐌 Tiny | seveibar | Updates the Motorcontrol Desktop link on the devices page to open the platform-specific installer page. |
+| [#14](https://github.com/tscircuit/devices.tscircuit.com/pull/14) | 🐌 Tiny | seveibar | Adds a Motorcontrol Desktop releases link beside Documentation in the Devices header, with responsive wrapping for narrow screens. No device behavior changes. |
+| [#9](https://github.com/tscircuit/devices.tscircuit.com/pull/9) | 🐌 Tiny | seveibar | Adds a NEMA17 USB-C stepper-driver guide, datasheet, and CAD mounting materials to the device documentation. The guide explains connections, power-supply cautions, serial commands, and mounting dimensions for an existing board revision. |
+| [#10](https://github.com/tscircuit/devices.tscircuit.com/pull/10) | 🐌 Tiny | seveibar | Updates the NEMA17 device guide, datasheet, and listings to identify the SS8812T variant and show its revised cover artwork. |
+| [#13](https://github.com/tscircuit/devices.tscircuit.com/pull/13) | 🐌 Tiny | seveibar | Clarifies the NEMA17 guides USB PD power requirements and tested voltage points, and updates the Rev. C datasheet. This is a documentation-only change; it does not change runtime behavior or introduce a new page or component. |
+| [#11](https://github.com/tscircuit/devices.tscircuit.com/pull/11) | 🐌 Tiny | seveibar | Adds documentation for the StepperOnline 17HE15-1504S motor, including an assembly illustration, connector compatibility guidance, and a clarification about rated versus board-set current. No runtime implementation changes are shown. |
+| [#7](https://github.com/tscircuit/devices.tscircuit.com/pull/7) | 🐌 Tiny | seveibar | Adds an Auto Detect flow for supported USB devices, including interactive contact-switch identification, serial identity checks, confirmationretry, and a default follow-mode LED preference that preserves explicit overrides. Adds browser simulation coverage and updates user documentation. |
+| [#6](https://github.com/tscircuit/devices.tscircuit.com/pull/6) | 🐌 Tiny | seveibar | Adds manual and follow-mode status LED controls to Toggle Switch cards, saves LED preferences per card, and drives the CH340C active-low DTR output through WebUSB or Web Serial. LED write failures leave switch readings available, and disconnect turns the LED off. Updates the picker and documentation naming. |
 
 </details>
 
@@ -602,67 +735,19 @@ pie
 
 </details>
 
-### [tscircuit/motorcontrol](https://github.com/tscircuit/motorcontrol)
+### [tscircuit/length-matching-solver](https://github.com/tscircuit/length-matching-solver)
 
 | PR # | Impact | Rating | Contributor | Description |
 |------|--------|--------|-------------|-------------|
-| [#96](https://github.com/tscircuit/motorcontrol/pull/96) | 🐙 Minor | ⭐⭐ | seveibar | Fixes false motion-supervision stops during telemetry reporting on the CH32X035SS8812T NEMA17 firmware. It precomputes invariant telemetry fields, timestamps motion checks after foreground processing, retries refused USB packets without advancing the transmit offset, and adds timing and trip diagnostics. |
+| [#129](https://github.com/tscircuit/length-matching-solver/pull/129) | 🐙 Minor | ⭐⭐ | AnasSarkiz | Caches nearby copper geometry and clearance bounds across meander-depth probes, substantially reducing repeated scans while preserving route output and clearance decisions. Adds focused work-count and geometry-validation regressions. |
 
 <details>
-<summary>🐌 Tiny Contributions (9)</summary>
+<summary>🐌 Tiny Contributions (2)</summary>
 
 | PR # | Impact | Contributor | Description |
 |------|--------|-------------|-------------|
-| [#95](https://github.com/tscircuit/motorcontrol/pull/95) | 🐌 Tiny | seveibar | Adds support for the SS8812Ts advertised 800 RPM ceiling across microstepping resolutions, including resolution-aware speed limits in the motor bench while preserving older firmware and board limits. The PR also describes firmware timing and safety-interlock changes. |
-| [#94](https://github.com/tscircuit/motorcontrol/pull/94) | 🐌 Tiny | seveibar | Adds session-scoped unsafe-voltage confirmation for NEMA17 controls, clears consent on session interruptions, and displays an unsafe-mode warning. Also handles the boards fixed alarm threshold and firmware version classification, and updates voltage documentation. |
-| [#93](https://github.com/tscircuit/motorcontrol/pull/93) | 🐌 Tiny | seveibar | Adds guarded 9121520 V USB-PD control for the SS8812T motor, including firmware integration and dashboard safeguards that require explicit confirmation for elevated voltage, plus telemetry and buildtest changes. |
-| [#90](https://github.com/tscircuit/motorcontrol/pull/90) | 🐌 Tiny | seveibar | Adds a downloadable two-color Bambu Studio project and exteriorinterior rendering for the NEMA17 R5 cover, with catalog information for the printer, nozzle, materials, and part assignments. The R3 spacer remains a separate download. |
-| [#54](https://github.com/tscircuit/motorcontrol/pull/54) | 🐌 Tiny | seveibar | Adds CH32 NEMA8 firmware and integrates NEMA8NEMA17 devices with Motorcontrols existing detection, motion, settings, and firmware flows. Also prevents a pending Step from starting after Stop during power-up. |
-| [#89](https://github.com/tscircuit/motorcontrol/pull/89) | 🐌 Tiny | seveibar | Adds a downloadable NEMA17 Variant 2 cover with a 2 mm roof, CAD files, and an interactive preview entry on the existing Assets page. The change also adds geometry, hash, and link regression tests; physical fit remains unverified. |
-| [#88](https://github.com/tscircuit/motorcontrol/pull/88) | 🐌 Tiny | seveibar | Adds a separate Test buzzer action for controllers advertising both LED identification and buzzer support, while retaining the existing find action for single-capability boards. The action sends the beep command and is intended to be unavailable during motion or holding. Updates the checked-in dashboard bundle and tests. |
-| [#87](https://github.com/tscircuit/motorcontrol/pull/87) | 🐌 Tiny | seveibar | Removes the grid-reinforced 2 mm NEMA17 cover from the catalog and Assets page and removes its STL and STEP downloads. Other NEMA17 cover variants and the NEMA23 catalog remain unchanged. |
-| [#86](https://github.com/tscircuit/motorcontrol/pull/86) | 🐌 Tiny | seveibar | Adds STEP-format downloads for four existing NEMA17 flat-top cover variants, updates the asset catalog and generated Assets page, and adds regression checks for paired filenames, links, checksums, and solid records. |
-
-</details>
-
-### [tscircuit/props](https://github.com/tscircuit/props)
-
-
-<details>
-<summary>🐌 Tiny Contributions (1)</summary>
-
-| PR # | Impact | Contributor | Description |
-|------|--------|-------------|-------------|
-| [#1143](https://github.com/tscircuit/props/pull/1143) | 🐌 Tiny | seveibar | Adds datasheet schema validation for unique physical pin numbers and strictly increasing plot ticks within explicit axis domains. Includes focused regression tests and removes a duplicate PR-preview workflow; generated overview changes include unrelated stale simulation comments. |
-
-</details>
-
-### [tscircuit/circuit-to-svg](https://github.com/tscircuit/circuit-to-svg)
-
-
-<details>
-<summary>🐌 Tiny Contributions (1)</summary>
-
-| PR # | Impact | Contributor | Description |
-|------|--------|-------------|-------------|
-| [#1032](https://github.com/tscircuit/circuit-to-svg/pull/1032) | 🐌 Tiny | seveibar | Adds Circuit JSON datasheet rendering, producing standalone, paginated SVGs with text, tables, figures, schematics, and cross-page references. Includes usage documentation, a timer fixture, and focused tests for ordering, selection, pagination, links, and invalid relationships. |
-
-</details>
-
-### [tscircuit/devices.tscircuit.com](https://github.com/tscircuit/devices.tscircuit.com)
-
-
-<details>
-<summary>🐌 Tiny Contributions (6)</summary>
-
-| PR # | Impact | Contributor | Description |
-|------|--------|-------------|-------------|
-| [#9](https://github.com/tscircuit/devices.tscircuit.com/pull/9) | 🐌 Tiny | seveibar | Adds a NEMA17 USB-C stepper-driver guide, datasheet, and CAD mounting materials to the device documentation. The guide explains connections, power-supply cautions, serial commands, and mounting dimensions for an existing board revision. |
-| [#10](https://github.com/tscircuit/devices.tscircuit.com/pull/10) | 🐌 Tiny | seveibar | Updates the NEMA17 device guide, datasheet, and listings to identify the SS8812T variant and show its revised cover artwork. |
-| [#13](https://github.com/tscircuit/devices.tscircuit.com/pull/13) | 🐌 Tiny | seveibar | Clarifies the NEMA17 guides USB PD power requirements and tested voltage points, and updates the Rev. C datasheet. This is a documentation-only change; it does not change runtime behavior or introduce a new page or component. |
-| [#11](https://github.com/tscircuit/devices.tscircuit.com/pull/11) | 🐌 Tiny | seveibar | Adds documentation for the StepperOnline 17HE15-1504S motor, including an assembly illustration, connector compatibility guidance, and a clarification about rated versus board-set current. No runtime implementation changes are shown. |
-| [#7](https://github.com/tscircuit/devices.tscircuit.com/pull/7) | 🐌 Tiny | seveibar | Adds an Auto Detect flow for supported USB devices, including interactive contact-switch identification, serial identity checks, confirmationretry, and a default follow-mode LED preference that preserves explicit overrides. Adds browser simulation coverage and updates user documentation. |
-| [#6](https://github.com/tscircuit/devices.tscircuit.com/pull/6) | 🐌 Tiny | seveibar | Adds manual and follow-mode status LED controls to Toggle Switch cards, saves LED preferences per card, and drives the CH340C active-low DTR output through WebUSB or Web Serial. LED write failures leave switch readings available, and disconnect turns the LED off. Updates the picker and documentation naming. |
+| [#123](https://github.com/tscircuit/length-matching-solver/pull/123) | 🐌 Tiny | MustafaMulla29 | Fixes differential-pair 45-degree smoothing so it preserves the spacing selected by rerouting instead of rejecting otherwise valid wider pairs. Adds a focused regression test and updates its visual snapshot. |
+| [#122](https://github.com/tscircuit/length-matching-solver/pull/122) | 🐌 Tiny | MustafaMulla29 | Adds a focused reproduction for a differential-pair rerouting failure with a 1.25 mm gap. The PR does not include the fix; it points to a separate follow-up PR. |
 
 </details>
 
@@ -670,10 +755,11 @@ pie
 
 
 <details>
-<summary>🐌 Tiny Contributions (2)</summary>
+<summary>🐌 Tiny Contributions (3)</summary>
 
 | PR # | Impact | Contributor | Description |
 |------|--------|-------------|-------------|
+| [#473](https://github.com/tscircuit/contribution-tracker/pull/473) | 🐌 Tiny | Abse2001 | Adds a protected, manually initiated monthly sponsorship workflow that previews and reconciles eligible invoice invitations from the selected months CSV, with authorization, environment, and duplicate-send safeguards. Includes operating documentation and focused automated tests. |
 | [#468](https://github.com/tscircuit/contribution-tracker/pull/468) | 🐌 Tiny | Abse2001 | Adds month- and recipient-scoped exclusions for six verified prior payments, with the same checks in preview and sending. Changed, hidden, duplicate, or current-period expenses are rejected; preview reports excluded payments separately so they neither block a new invitation nor count as October sponsorship payments. |
 | [#464](https://github.com/tscircuit/contribution-tracker/pull/464) | 🐌 Tiny | Abse2001 | Moves the Open Collective sponsorship workflows and supporting code, data, tests, and documentation from September to October 2026. It also scopes reviewed test-expense exclusions to September so they cannot silently affect October, while retaining period-specific payment matching and create-once behavior. |
 
@@ -683,10 +769,11 @@ pie
 
 
 <details>
-<summary>🐌 Tiny Contributions (4)</summary>
+<summary>🐌 Tiny Contributions (5)</summary>
 
 | PR # | Impact | Contributor | Description |
 |------|--------|-------------|-------------|
+| [#67](https://github.com/tscircuit/tscircuit-desktop/pull/67) | 🐌 Tiny | Abse2001 | Migrates the shared CircuitHub quote service to normalize new and legacy offer-price fields while preserving the saved-quote format. It validates required subtotals and keeps prices separated by revision; the UI layout is unchanged. |
 | [#66](https://github.com/tscircuit/tscircuit-desktop/pull/66) | 🐌 Tiny | Abse2001 | Migrates CircuitHub design uploads to upload sessions, adds compatibility and recovery handling, updates existing-project classification and import-note UI, and fixes generated-viewer cache behavior in preview captures. |
 | [#54](https://github.com/tscircuit/tscircuit-desktop/pull/54) | 🐌 Tiny | Abse2001 | Polishes circuit-toolbar tooltips with compact styling and contextual hints, showing the Placement tooltip only while that action is disabled. Also adds a development-only no-cache header for generated viewer assets. |
 | [#68](https://github.com/tscircuit/tscircuit-desktop/pull/68) | 🐌 Tiny | Abse2001 | Fixes Linux release packaging validation to select the stable AppImage filename when an update feed is present, while retaining the versioned filename for previews. Adds tests that run the workflows Bash selection against release and preview fixtures. |
@@ -706,6 +793,31 @@ pie
 
 </details>
 
+### [tscircuit/jlcsearch](https://github.com/tscircuit/jlcsearch)
+
+
+<details>
+<summary>🐌 Tiny Contributions (2)</summary>
+
+| PR # | Impact | Contributor | Description |
+|------|--------|-------------|-------------|
+| [#697](https://github.com/tscircuit/jlcsearch/pull/697) | 🐌 Tiny | imrishabh18 | Adds a Humidity Sensors HTMLJSON listing, derived archive table, live JLCPCB catalog refresh, filtering, and automated sync integration. Includes humidity and moisture categories, specifications, stock-state handling, and documented exclusionsdefaults. |
+| [#696](https://github.com/tscircuit/jlcsearch/pull/696) | 🐌 Tiny | imrishabh18 | Adds a Pressure Sensors category page and JSON endpoint, backed by a derived table built from archive and live JLCPCB listings. Includes pressure-specific filters, preservation of unknown versus zero stock, metadata enrichment and exclusions, sync workflow integration, documentation, and focused tests. |
+
+</details>
+
+### [tscircuit/models.tscircuit.com](https://github.com/tscircuit/models.tscircuit.com)
+
+
+<details>
+<summary>🐌 Tiny Contributions (1)</summary>
+
+| PR # | Impact | Contributor | Description |
+|------|--------|-------------|-------------|
+| [#14](https://github.com/tscircuit/models.tscircuit.com/pull/14) | 🐌 Tiny | imrishabh18 | Adds a STEPPERONLINE 34HS31-6004S1-specific NEMA34 previewexport model, including its keyed shaft, flange details, rear casting, and shortened cable. Preserves configurable variants and separates NEMA34 download-cache identities by spec. |
+
+</details>
+
 ### [tscircuit/product-handbook](https://github.com/tscircuit/product-handbook)
 
 
@@ -718,19 +830,6 @@ pie
 
 </details>
 
-### [tscircuit/length-matching-solver](https://github.com/tscircuit/length-matching-solver)
-
-
-<details>
-<summary>🐌 Tiny Contributions (2)</summary>
-
-| PR # | Impact | Contributor | Description |
-|------|--------|-------------|-------------|
-| [#123](https://github.com/tscircuit/length-matching-solver/pull/123) | 🐌 Tiny | MustafaMulla29 | Fixes differential-pair 45-degree smoothing so it preserves the spacing selected by rerouting instead of rejecting otherwise valid wider pairs. Adds a focused regression test and updates its visual snapshot. |
-| [#122](https://github.com/tscircuit/length-matching-solver/pull/122) | 🐌 Tiny | MustafaMulla29 | Adds a focused reproduction for a differential-pair rerouting failure with a 1.25 mm gap. The PR does not include the fix; it points to a separate follow-up PR. |
-
-</details>
-
 ## Changes by Contributor
 
 ### [ShiboSoftwareDev](https://github.com/ShiboSoftwareDev)
@@ -738,27 +837,30 @@ pie
 | PRs # | Impact | Rating | Description |
 |------|--------|--------|-------------|
 | [#76](https://github.com/tscircuit/krt-wasm/pull/76) | 🐳 Major | ⭐⭐⭐ | Adds adaptive recovery to the standard KRT autorouter: retries blocked routes on finer grids, repairs branch connectivity, audits clearance and required connections, and preserves rotated-pad escape bends. Includes focused routing and copper-audit tests plus visual snapshot tests. |
+| [#6331](https://github.com/tscircuit/core/pull/6331) | 🐙 Minor | ⭐⭐ | Passes copper-layer center depths from the board stackup into routing data and uses known via spans when calculating trace lengths, retaining the existing fallback when depths are unavailable. This supports more accurate bus length matching on stacked boards. |
 | [#6259](https://github.com/tscircuit/core/pull/6259) | 🐙 Minor | ⭐⭐ | Corrects inversion of bottom-side PCB placement transforms during pin-1 frame recovery, fixing fabrication rotation output while leaving PCB geometry and native CAD poses unchanged. Adds focused orientation and fabrication regression coverage. |
 | [#4300](https://github.com/tscircuit/tscircuit-autorouter/pull/4300) | 🐙 Minor | ⭐⭐ | Fixes DRC conversion of imported circular SRJ pads so their copper geometry remains circular instead of being treated as a square. Adds focused clearance checks and a visual snapshot for the corner case. |
 | [#70](https://github.com/tscircuit/krt-wasm/pull/70) | 🐙 Minor | ⭐⭐ | Improves autorouting with pad-clearance checks, legal pad-center vias, same-net via spacing, blocked-net prioritization, and targeted rip-upretry behavior. Adds focused routing tests and visual snapshots for the cases described. |
-| [#451](https://github.com/tscircuit/bus-lanes-solver/pull/451) | 🐙 Minor | ⭐⭐ | Adds coordinated BGA bus landing and local package-exit planning: neighboring banks are placed together, bus copper is checked against remaining pad escapes, and a finer package-local grid handles large boards that exceed the full-board subdivision budget. Includes a fix for cropped-grid cell aliasing. |
+| [#455](https://github.com/tscircuit/bus-lanes-solver/pull/455) | 🐙 Minor | ⭐⭐ | Adds via-aware trace length accounting to envelope compaction and surface-bus shortcuts, plus post-negotiation passes to recover outer-layer detours and preserve achieved timing compensation. The PR reports improved iCEPi DDR3 length matching and comparable AM3352 routing results. |
 | [#449](https://github.com/tscircuit/bus-lanes-solver/pull/449) | 🐙 Minor | ⭐⭐ | Fixes branch routing so reached pads remain trace endpoints, branches can connect through existing same-net drills, and congestion checks distinguish a trees own copper from other trees. The changes address three focused autorouting cases and include tests for each. |
+| [#451](https://github.com/tscircuit/bus-lanes-solver/pull/451) | 🐙 Minor | ⭐⭐ | Adds coordinated BGA bus landing and local package-exit planning: neighboring banks are placed together, bus copper is checked against remaining pad escapes, and a finer package-local grid handles large boards that exceed the full-board subdivision budget. Includes a fix for cropped-grid cell aliasing. |
 | [#448](https://github.com/tscircuit/bus-lanes-solver/pull/448) | 🐙 Minor | ⭐⭐ | Improves bus-lane planning and surface-access preservation: landing selection considers total escape distance, compaction leaves planned pad escapes fixed, and access negotiation protects nearby pad exits, including surface pads with plated peers. Adds focused regression cases for long escapes and plated-peer access. |
 | [#447](https://github.com/tscircuit/bus-lanes-solver/pull/447) | 🐙 Minor | ⭐⭐ | Improves fine-grid branch routing by checking diagonal segments against pad and via clearances, preserving legal tangents, sharing bidirectional-search queue storage, and counting both search fronts against the expansion budget. |
 | [#391](https://github.com/tscircuit/bus-lanes-solver/pull/391) | 🐙 Minor | ⭐⭐ | Fixes bus-lane ordering when a bus wraps around both package corners, allowing the 17 J2-to-U1 signals in the SRJ13 example to route. Adds a focused routing regression test and SVG snapshot. |
 
 <details>
-<summary>🐌 Tiny Contributions (94)</summary>
+<summary>🐌 Tiny Contributions (113)</summary>
 
 | PR # | Impact | Description |
 |------|--------|-------------|
 | [#34](https://github.com/tscircuit/rfc/pull/34) | 🐌 Tiny | Updates the transient channel simulation RFC to document implemented routed branches that meet at a pad, clarify unsupported junction types, and list the corresponding routed-trace and routed-loop diagnostics. No production implementation changes are included. |
 | [#31](https://github.com/tscircuit/rfc/pull/31) | 🐌 Tiny | Updates the PCB transient channel simulation RFC to specify an ibisCorner option, corner-dependent rails, and handling of conflicting shared-reference voltages. No runtime implementation is included. |
 | [#30](https://github.com/tscircuit/rfc/pull/30) | 🐌 Tiny | Updates the transient-channel-simulation RFC to specify an optional receiver-die waveform probe, its behavior, example usage, and alternatives. No runtime implementation or automated test is included. |
-| [#6328](https://github.com/tscircuit/core/pull/6328) | 🐌 Tiny | Updates three solver dependency pins to published versions containing upstream bus-routing and Pipeline9 fixes. No production implementation changes are included in this PR. |
+| [#6335](https://github.com/tscircuit/core/pull/6335) | 🐌 Tiny | Updates bus-lane routing to reserve access for connections in the next phase and aligns via-length tuning with Cores default estimate when stackup depths are unavailable. Also adopts published autorouter, Bus Lanes, and Solver Utils versions. |
 | [#6329](https://github.com/tscircuit/core/pull/6329) | 🐌 Tiny | Adds ten SRJ13 autorouting benchmark board fixtures and documents their bus groups and routing-request counts; it does not change production implementation. |
-| [#6327](https://github.com/tscircuit/core/pull/6327) | 🐌 Tiny | Adds five runnable SRJ13 board examples and a local runnerverifier for exercising mixed bus-lane and ordinary routing. No production routing implementation is changed; the examples are outside the regular test suite. |
 | [#6324](https://github.com/tscircuit/core/pull/6324) | 🐌 Tiny | Updates the pinned tscircuitbus-lanes-solver package from 0.0.96 to 0.0.97. The PR reports upstream routing fixes and performance gains, but this repository change contains only a dependency update. |
+| [#6328](https://github.com/tscircuit/core/pull/6328) | 🐌 Tiny | Updates three solver dependency pins to published versions containing upstream bus-routing and Pipeline9 fixes. No production implementation changes are included in this PR. |
+| [#6327](https://github.com/tscircuit/core/pull/6327) | 🐌 Tiny | Adds five runnable SRJ13 board examples and a local runnerverifier for exercising mixed bus-lane and ordinary routing. No production routing implementation is changed; the examples are outside the regular test suite. |
 | [#6306](https://github.com/tscircuit/core/pull/6306) | 🐌 Tiny | Pins tscircuitbus-lanes-solver to version 0.0.96; the PR contains no in-repository implementation changes. |
 | [#6293](https://github.com/tscircuit/core/pull/6293) | 🐌 Tiny | Updates the pinned bus-lanes-solver package from 0.0.91 to 0.0.92. The PR reports improved bus routing behavior from the published package, but makes no implementation changes in this repository. |
 | [#6305](https://github.com/tscircuit/core/pull/6305) | 🐌 Tiny | Updates only the pinned tscircuitbus-lanes-solver dependency from 0.0.93 to 0.0.94. The reported routing improvements come from the dependency; this PR changes no Core implementation, fixtures, snapshots, or assertions. |
@@ -768,31 +870,47 @@ pie
 | [#6237](https://github.com/tscircuit/tscircuit.com/pull/6237) | 🐌 Tiny | Renames the Power Designer page to Power Design with a redirect that preserves URL state, and adds four bundled, editable regulator circuit examples with PCB previews. Updates the reference catalog and adds browser tests for navigation, filtering, registry failure handling, and rendered circuit data. |
 | [#6330](https://github.com/tscircuit/eval/pull/6330) | 🐌 Tiny | Updates Evals direct tscircuitkrt-wasm dependency from 0.1.11 to 0.1.12; no implementation changes are shown. |
 | [#6316](https://github.com/tscircuit/eval/pull/6316) | 🐌 Tiny | Pins tscircuitkrt-wasm to version 0.1.11; the PR also includes a refreshed routing SVG snapshot. It does not change production implementation in this repository. |
+| [#3123](https://github.com/tscircuit/svg.tscircuit.com/pull/3123) | 🐌 Tiny | Updates Core and related rendering dependencies, refreshes two system-diagram snapshots, and adjusts the Biscuit Board test fixture to allow the edge-mounted USB-C connector shell to extend beyond the board outline. No production implementation is changed in this repository. |
+| [#1086](https://github.com/tscircuit/docs/pull/1086) | 🐌 Tiny | Adds documentation for the krt autorouter preset, including a runnable board example and instructions for using the KRT factory directly with tscircuitcore. |
 | [#1083](https://github.com/tscircuit/docs/pull/1083) | 🐌 Tiny | Renames the Power Designer guide to Power Design, updates links to the live page, replaces the guide screenshot, and clarifies how to open built-in examples in the editor. |
+| [#4324](https://github.com/tscircuit/tscircuit-autorouter/pull/4324) | 🐌 Tiny | Adds a preloaded-trace tap planner to Pipeline 9, allowing remaining pads to connect to fixed bus traces across multiple copper layers. It validates port identities and physical endpoints, preserves the existing two-layer planners priority, and falls back when routing-grid requirements are not met. |
+| [#4322](https://github.com/tscircuit/tscircuit-autorouter/pull/4322) | 🐌 Tiny | Adds a final chamfering pass after Pipeline 9 repair and width refinement, keeping chamfers disabled during repair search. It validates the finished routes and tightens the RP2040 motor-controller route-length assertion. |
+| [#4319](https://github.com/tscircuit/tscircuit-autorouter/pull/4319) | 🐌 Tiny | Adds post-via-removal shortcutting for doubled-back routes, accepting a shorter path only if board validation passes. Also preserves connection IDs for preloaded copper checks. |
 | [#4317](https://github.com/tscircuit/tscircuit-autorouter/pull/4317) | 🐌 Tiny | Adds Pipeline9 routing for remaining branches that attach to either endpoint of fixed copper, while preserving existing traces and validating clearance. Also registers the region-distance solver in both worker runtimes and updates the solver-utils dependency. |
 | [#4299](https://github.com/tscircuit/tscircuit-autorouter/pull/4299) | 🐌 Tiny | Separates legacy KRT short stitches into individual traces and validates them against existing board geometry before publishing routed output. Unsafe overlaps now fail the solve without exposing stitched traces; legal interior-terminal stitches are retained. |
 | [#4289](https://github.com/tscircuit/tscircuit-autorouter/pull/4289) | 🐌 Tiny | Updates BGA escape-input construction to account for pads already connected by fixed copper, calculate only remaining routing branches, and use surface-start routing when via access is unavailable. Also updates the BGA solver dependency. |
 | [#4288](https://github.com/tscircuit/tscircuit-autorouter/pull/4288) | 🐌 Tiny | Adds a runnable H616 remaining-routing reproduction using captured Core input, asserting five new clock branches and snapshotting the resulting routing. No autorouter implementation changes are included; the full-board timeout remains unresolved. |
+| [#66](https://github.com/tscircuit/solver-utils/pull/66) | 🐌 Tiny | Adds shared surface-channel grid and congestion routing to connection-tree internals, supporting pending taps, attached copper and via-aware routing for branch searches. No board, schematic, footprint or UI change is shown. |
 | [#65](https://github.com/tscircuit/solver-utils/pull/65) | 🐌 Tiny | Extracts shared two-layer grid routing for connection-tree branches into solver-utils, allowing callers such as Pipeline9 to route around fixed copper without depending on the bus solver. Adds a focused regression test for attaching at the nearer end of a fixed trace while preserving that trace. |
 | [#73](https://github.com/tscircuit/krt-wasm/pull/73) | 🐌 Tiny | Adds benchmark tooling for trying shared KRT routing profiles and recovering blocked branches, with checks for missing nets and zero-length traces. Includes a camera-board recovery replay and benchmark documentation; it does not demonstrate a change to the production autorouter implementation. |
 | [#68](https://github.com/tscircuit/krt-wasm/pull/68) | 🐌 Tiny | Updates the vendored KRT kernel and routing adapter to preserve retained copper as an obstacle, handle omitted buses and same-net aliases, and avoid trace-ID collisions. Adds focused routing tests and visual snapshots for the changed cases. |
 | [#69](https://github.com/tscircuit/krt-wasm/pull/69) | 🐌 Tiny | Updates autorouting behavior to preserve SRJ identifiers and pad layers across WASM, emit distinct multipin branches, join existing net trees at nearby terminals, handle rotated obstacles and legal pad escapes, and report or adapt search-budget exhaustion. |
+| [#467](https://github.com/tscircuit/bus-lanes-solver/pull/467) | 🐌 Tiny | Improves smooth length tuning by preferring wider return loops where space permits, retrying at the original pitch when wider loops block neighboring lanes, and allowing a constrained retry that omits estimated via travel when that estimate prevents tuning. Adds focused tuning tests for return spacing, crowded lanes, and via-travel fallback. |
+| [#466](https://github.com/tscircuit/bus-lanes-solver/pull/466) | 🐌 Tiny | Adds a bounded post-matching search that tries to shorten one bus lanes detour while preserving its via count, neighboring traces, length constraints, geometry, and surface-timing validity. The PR reports a shorter H616 address trace and recovered reference checks, with other DDR boards unchanged. |
+| [#465](https://github.com/tscircuit/bus-lanes-solver/pull/465) | 🐌 Tiny | Adds differential-pair routing improvements: reserves adjacent lanes for skew-only pairs, aligns surface escape launches, and adjusts eligible bends to reduce pair skew while preserving routing constraints. |
+| [#464](https://github.com/tscircuit/bus-lanes-solver/pull/464) | 🐌 Tiny | Adds estimated via travel to bus-length target matching when stackup depths are unavailable, while retaining planar constraints and explicit-depth precedence. Also adjusts carrier-layer retry ordering and smooth-length tuning behavior. The PR reports eliminating three H616 bus-skew errors without changing its via count. |
+| [#462](https://github.com/tscircuit/bus-lanes-solver/pull/462) | 🐌 Tiny | Adds a timing-finishing pass that first attempts to equalize differential-pair lengths, then falls back to the configured tolerance if exact matching cannot be achieved. Used for fresh surface routes and branch-channel pair matching; board constraints remain unchanged. |
+| [#461](https://github.com/tscircuit/bus-lanes-solver/pull/461) | 🐌 Tiny | Adds branch-access reservations and coordinated signal-layer and pair-transition planning so branched bus routing can preserve access for later taps without emitting extra traces. The PR reports improved end-to-end completion on several DDR samples and paired AM3352 benchmark results. |
+| [#459](https://github.com/tscircuit/bus-lanes-solver/pull/459) | 🐌 Tiny | Adds matched differential-pair balancing and paired-detour trimming to surface-channel routing, tightens control-route refinement acceptance, and uses a single shallow lobe for small independent length corrections. Focused tests assert pair skew reduction, preservation of coupled sections and endpoints, paired trimming, and the small-correction target length. |
+| [#458](https://github.com/tscircuit/bus-lanes-solver/pull/458) | 🐌 Tiny | Adds surface-channel negotiation for matched buses: it reserves paired crossings, routes data and control channels together, permits a lane to leave and return to another layer once, and falls back when the plan fails. The PR reports improved iCEPi routing metrics and successful AM3352 comparisons. |
+| [#457](https://github.com/tscircuit/bus-lanes-solver/pull/457) | 🐌 Tiny | Adds pad-layer routing shortcuts for eligible bus signals and uses available through-via barrel span to reduce layer changes while respecting bus length and layer constraints. Also limits generated-escape tuning to explicitly permitted layers. |
+| [#454](https://github.com/tscircuit/bus-lanes-solver/pull/454) | 🐌 Tiny | Adds stackup-aware via travel to signal-length measurement and length matching. Via distance is measured between the copper layers actually traversed; without layer depths, existing planar measurement remains unchanged. |
+| [#445](https://github.com/tscircuit/bus-lanes-solver/pull/445) | 🐌 Tiny | Adds bidirectional branch search and local conflict repair for congested routes around fixed copper, with clearance certification and branch-bend shortening. The PR reports improved results on SRJ13 sample 25 and an AM3352 comparison, but the shown test diff does not establish focused routing-regression coverage. |
 | [#453](https://github.com/tscircuit/bus-lanes-solver/pull/453) | 🐌 Tiny | Replaces the local branch-routing implementation with exports from the published tscircuitsolver-utils package, retaining Bus Lanes board selection and ownershipclearance responsibilities. The PR describes routing validation, but the final AM3352 comparison is pending. |
+| [#444](https://github.com/tscircuit/bus-lanes-solver/pull/444) | 🐌 Tiny | Adds runtime support for untimed bus-lane terminal references, preserves terminal ordering, and searches for surface access around nearby pads. Also exposes branch routing for use with existing pad-to-pad copper. |
+| [#442](https://github.com/tscircuit/bus-lanes-solver/pull/442) | 🐌 Tiny | Replaces the grid searchs heap queue with an indexed tournament tree, updating winners along a cells path and reusing freed slots. The PR reports faster queue-only workloads, with mixed end-to-end benchmark results and an acknowledged memory tradeoff. |
+| [#433](https://github.com/tscircuit/bus-lanes-solver/pull/433) | 🐌 Tiny | Reworks dense-field bus planning to detect BGA pitch from pad locations, support rotatedreflected package coordinates and mixed trace widths, and restore requested widths and terminal order before validating the routed copper. |
 | [#450](https://github.com/tscircuit/bus-lanes-solver/pull/450) | 🐌 Tiny | Fixes branch routing behavior in the bus-lanes solver: chamfered branch taps stay aligned with their original segment, short tap-to-via wires can be reconnected, fixed-terminal ordering is stabilized, and surface-access planning can handle shared exits. The PR reports substantially improved routing on two SRJ13 boards, with no DRC violations. |
 | [#446](https://github.com/tscircuit/bus-lanes-solver/pull/446) | 🐌 Tiny | Improves bus-lane routing around crowded pad arrays by refining the grid when needed, reserving a pads sole reachable drill exit, and negotiating surface access while keeping temporary escape paths out of the bus output. |
-| [#445](https://github.com/tscircuit/bus-lanes-solver/pull/445) | 🐌 Tiny | Adds bidirectional branch search and local conflict repair for congested routes around fixed copper, with clearance certification and branch-bend shortening. The PR reports improved results on SRJ13 sample 25 and an AM3352 comparison, but the shown test diff does not establish focused routing-regression coverage. |
-| [#444](https://github.com/tscircuit/bus-lanes-solver/pull/444) | 🐌 Tiny | Adds runtime support for untimed bus-lane terminal references, preserves terminal ordering, and searches for surface access around nearby pads. Also exposes branch routing for use with existing pad-to-pad copper. |
-| [#443](https://github.com/tscircuit/bus-lanes-solver/pull/443) | 🐌 Tiny | Updates parallel-span scanning to classify each cross section once for both pin orders, distinguishing wire blockage that interrupts a span from drill keepouts that only prohibit launch or landing sites. Adds focused regression coverage for both cases. |
-| [#442](https://github.com/tscircuit/bus-lanes-solver/pull/442) | 🐌 Tiny | Replaces the grid searchs heap queue with an indexed tournament tree, updating winners along a cells path and reusing freed slots. The PR reports faster queue-only workloads, with mixed end-to-end benchmark results and an acknowledged memory tradeoff. |
-| [#441](https://github.com/tscircuit/bus-lanes-solver/pull/441) | 🐌 Tiny | Adds solve-local caching of failed surface escape searches, keyed by gridlayout and occupancy, to avoid repeating negotiations across bank orders. The cache is bounded to one grids worth of cells and only records failures when both search directions fail before negotiation; successful candidates still undergo current geometry checks. |
 | [#440](https://github.com/tscircuit/bus-lanes-solver/pull/440) | 🐌 Tiny | Optimizes bus-lane planning by stopping corridor expansion at the first invalid lane, caching first-plan attempts across bank orders, and avoiding a redundant span retry. The reported benchmark results are mixed: some SRJ13 samples improve, one regresses, and AM3352 timings are essentially unchanged. |
 | [#438](https://github.com/tscircuit/bus-lanes-solver/pull/438) | 🐌 Tiny | Fixes dense-field routing when a side bus is omitted: return taps are identified from connector direction and folded using return depth, keeping the six affected vias in one column. Adds a focused regression test for the omission case. |
-| [#437](https://github.com/tscircuit/bus-lanes-solver/pull/437) | 🐌 Tiny | Adds a BGA bridge-landing strategy that turns the via row as a group when ordinary landing routing fails, then reuses feasible landings across launch columns. The PR reports improved completion for two SRJ13 selections without DRC findings and no material regression in the AM3352 comparison. |
+| [#443](https://github.com/tscircuit/bus-lanes-solver/pull/443) | 🐌 Tiny | Updates parallel-span scanning to classify each cross section once for both pin orders, distinguishing wire blockage that interrupts a span from drill keepouts that only prohibit launch or landing sites. Adds focused regression coverage for both cases. |
 | [#436](https://github.com/tscircuit/bus-lanes-solver/pull/436) | 🐌 Tiny | Updates dense-field routing to plan folded rows from the selected branches, support selections with fewer branches or no shared tap, and finish tap connections before routing the crossing. The PR reports successful routing and zero DRC findings for three SRJ13-07 selections; it also reports no matched performance change for the AM3352 cases. |
-| [#435](https://github.com/tscircuit/bus-lanes-solver/pull/435) | 🐌 Tiny | Fixes dense-field pad-array detection for large, rotated grids by using consistent coordinate rounding, enlarges packed cut-coordinate stride, rejects impossible perimeter capacities before flow search, and indexes bank leads while validating missing or duplicate pins. |
+| [#441](https://github.com/tscircuit/bus-lanes-solver/pull/441) | 🐌 Tiny | Adds solve-local caching of failed surface escape searches, keyed by gridlayout and occupancy, to avoid repeating negotiations across bank orders. The cache is bounded to one grids worth of cells and only records failures when both search directions fail before negotiation; successful candidates still undergo current geometry checks. |
 | [#434](https://github.com/tscircuit/bus-lanes-solver/pull/434) | 🐌 Tiny | Replaces fixed-coordinate side-row detours with shared-window routing that routes the side rows and crossing return tracks together, reconnecting on a common straight section without extra vias. Also adjusts dense-row routing order and a ramp bank-size guard. |
-| [#433](https://github.com/tscircuit/bus-lanes-solver/pull/433) | 🐌 Tiny | Reworks dense-field bus planning to detect BGA pitch from pad locations, support rotatedreflected package coordinates and mixed trace widths, and restore requested widths and terminal order before validating the routed copper. |
 | [#432](https://github.com/tscircuit/bus-lanes-solver/pull/432) | 🐌 Tiny | Changes dense-field escape planning so each shared BGA bridge receives one unit of flow and the solver can choose among interchangeable contacts; also rejects incompatible through-row placements before graph construction. The change updates production routing logic and adds a focused dense-bridge test. |
+| [#437](https://github.com/tscircuit/bus-lanes-solver/pull/437) | 🐌 Tiny | Adds a BGA bridge-landing strategy that turns the via row as a group when ordinary landing routing fails, then reuses feasible landings across launch columns. The PR reports improved completion for two SRJ13 selections without DRC findings and no material regression in the AM3352 comparison. |
+| [#435](https://github.com/tscircuit/bus-lanes-solver/pull/435) | 🐌 Tiny | Fixes dense-field pad-array detection for large, rotated grids by using consistent coordinate rounding, enlarges packed cut-coordinate stride, rejects impossible perimeter capacities before flow search, and indexes bank leads while validating missing or duplicate pins. |
 | [#430](https://github.com/tscircuit/bus-lanes-solver/pull/430) | 🐌 Tiny | Adds coordinated routing for facing connector banks in dense BGA layouts, reserving the perpendicular connector approach during the joint search. The reported SRJ13 case improves selected-bus coverage from 5960 to 6060; the changes are in bus-lanes-solver, not tscircuitcore. |
 | [#428](https://github.com/tscircuit/bus-lanes-solver/pull/428) | 🐌 Tiny | Adds a specialized interlocking-column routing path for neighboring ball-grid escapes, allowing selected buses in SRJ13 example 22 to route through shared row openings. The PR reports 1313 buses and 105105 signals connected with zero DRC findings; it also adds an executable reproduction case. |
 | [#419](https://github.com/tscircuit/bus-lanes-solver/pull/419) | 🐌 Tiny | Adds blocked-edge replanning for bus routing: it completes affected package-edge escapes before planning neighboring banks, while preserving unaffected buses and rejecting incomplete retries. The SRJ13-09 case routes all 15 requested buses (140140 signals, zero reported DRC findings); the described AM3352 comparison reports no routing-quality change and a 7.1 P50 solve-time increase. |
@@ -839,6 +957,8 @@ pie
 | [#382](https://github.com/tscircuit/bus-lanes-solver/pull/382) | 🐌 Tiny | Adds a guard in independent bus routing that rejects a paired route when it would push other lanes in a length-range-matched bus beyond the compact routing budget, allowing joint negotiation to find a better route. This is a focused autorouting improvement, not a systemic algorithm fix. |
 | [#381](https://github.com/tscircuit/bus-lanes-solver/pull/381) | 🐌 Tiny | Updates bus-lane validation to accept ordered planar routes with differing pin pitches and length-tuning bends, while retaining the existing parallel-path check and via constraints. Adds a two-lane regression case and SVG snapshot. |
 | [#377](https://github.com/tscircuit/bus-lanes-solver/pull/377) | 🐌 Tiny | Adds a constrained parallel-bus planner for aligned two-layer pin banks, preserving lane spacing through bends and shared via rows. Adds final route validation, including cached routes, plus an SRJ13 routing case and focused violation tests. |
+| [#86](https://github.com/tscircuit/trace-simplification-solver/pull/86) | 🐌 Tiny | Adds a deferred chamfer-finishing pass for repaired right-angle routes, preserving junctions and avoiding cuts blocked by existing copper. Standalone simplification retains its existing order. |
+| [#85](https://github.com/tscircuit/trace-simplification-solver/pull/85) | 🐌 Tiny | Adds a final-pass chamfer for clear right-angle joins between simplified trace paths, while avoiding corners near same-net junctions and vias. A focused test checks endpoint preservation, path validity, and turn angles near a pad. |
 | [#28](https://github.com/tscircuit/bga-escape-routing-solver/pull/28) | 🐌 Tiny | Adds native-connection routing when callers omit pointPairs, while retaining explicit pair graphs and supporting supplied copper. Also adds fixed-via drill-clearance handling and a debugger page for the STM32 routing case. |
 | [#27](https://github.com/tscircuit/bga-escape-routing-solver/pull/27) | 🐌 Tiny | Adds BGA routing support for starting tracks directly on permitted signal-layer pads when local via drilling is blocked, with joint escape qualification and connectivity checks. |
 | [#26](https://github.com/tscircuit/bga-escape-routing-solver/pull/26) | 🐌 Tiny | Updates BGA terminal pairing to treat terminals connected by supplied fixed copper as one component, preserving their physical IDs and routing only missing branches. Adds a captured H616 regression test. |
@@ -853,12 +973,15 @@ pie
 
 
 <details>
-<summary>🐌 Tiny Contributions (74)</summary>
+<summary>🐌 Tiny Contributions (90)</summary>
 
 | PR # | Impact | Description |
 |------|--------|-------------|
-| [#6834](https://github.com/tscircuit/tscircuit/pull/6834) | 🐌 Tiny | Updates the package version from 0.0.3382 to 0.0.3383; no implementation changes are included. |
+| [#6838](https://github.com/tscircuit/tscircuit/pull/6838) | 🐌 Tiny | Bumps the package version from 0.0.3383 to 0.0.3384; no implementation changes are included. |
+| [#6837](https://github.com/tscircuit/tscircuit/pull/6837) | 🐌 Tiny | Updates versions of several tscircuit packages and circuit-to-svg; no implementation changes are shown. |
 | [#6833](https://github.com/tscircuit/tscircuit/pull/6833) | 🐌 Tiny | Updates versions of tscircuitcapacity-autorouter, tscircuitcore, and tscircuitsolver-utils; no implementation changes are shown. |
+| [#6824](https://github.com/tscircuit/tscircuit/pull/6824) | 🐌 Tiny | Updates the tscircuitcli dependency from 0.1.2513 to 0.1.2514; no repository implementation changes are shown. |
+| [#6834](https://github.com/tscircuit/tscircuit/pull/6834) | 🐌 Tiny | Updates the package version from 0.0.3382 to 0.0.3383; no implementation changes are included. |
 | [#6832](https://github.com/tscircuit/tscircuit/pull/6832) | 🐌 Tiny | Updates the package version from 0.0.3381 to 0.0.3382; no runtime implementation changes are included. |
 | [#6831](https://github.com/tscircuit/tscircuit/pull/6831) | 🐌 Tiny | Updates the tscircuitcli dependency from 0.1.2514 to 0.1.2515; no implementation changes are included. |
 | [#6830](https://github.com/tscircuit/tscircuit/pull/6830) | 🐌 Tiny | Updates the package version from 0.0.3380 to 0.0.3381; no implementation changes are included. |
@@ -866,7 +989,6 @@ pie
 | [#6827](https://github.com/tscircuit/tscircuit/pull/6827) | 🐌 Tiny | Automated package version bump from 0.0.3379 to 0.0.3380; no implementation changes. |
 | [#6826](https://github.com/tscircuit/tscircuit/pull/6826) | 🐌 Tiny | Automated update of tscircuit dependencies; no implementation changes are shown. |
 | [#6825](https://github.com/tscircuit/tscircuit/pull/6825) | 🐌 Tiny | Updates the package version from 0.0.3378 to 0.0.3379; no implementation changes are shown. |
-| [#6824](https://github.com/tscircuit/tscircuit/pull/6824) | 🐌 Tiny | Updates the tscircuitcli dependency from 0.1.2513 to 0.1.2514; no repository implementation changes are shown. |
 | [#6823](https://github.com/tscircuit/tscircuit/pull/6823) | 🐌 Tiny | Bumps the package version from 0.0.3377 to 0.0.3378; no implementation changes are included. |
 | [#6822](https://github.com/tscircuit/tscircuit/pull/6822) | 🐌 Tiny | Automated update of the tscircuitcli package; no implementation changes are shown. |
 | [#6821](https://github.com/tscircuit/tscircuit/pull/6821) | 🐌 Tiny | Automated package version bump from 0.0.3376 to 0.0.3377; no implementation changes. |
@@ -893,26 +1015,37 @@ pie
 | [#6793](https://github.com/tscircuit/tscircuit/pull/6793) | 🐌 Tiny | Updates the tscircuitrunframe dependency from 0.0.3399 to 0.0.3400; no implementation changes are shown. |
 | [#6792](https://github.com/tscircuit/tscircuit/pull/6792) | 🐌 Tiny | Automated package version bump from 0.0.3364 to 0.0.3365; no implementation changes. |
 | [#6791](https://github.com/tscircuit/tscircuit/pull/6791) | 🐌 Tiny | Updates the tscircuitcore and tscircuitcapacity-autorouter dependency versions. |
+| [#1118](https://github.com/tscircuit/circuit-json/pull/1118) | 🐌 Tiny | Updates the package version in package.json from 0.0.573 to 0.0.575; no implementation changes are shown. |
 | [#1110](https://github.com/tscircuit/circuit-json/pull/1110) | 🐌 Tiny | Bumps the circuit-json package version from 0.0.572 to 0.0.573; no implementation changes are included. |
 | [#6318](https://github.com/tscircuit/core/pull/6318) | 🐌 Tiny | Updates the tscircuitkrt-wasm dependency from 0.1.11 to 0.1.12; no implementation changes are shown. |
 | [#6291](https://github.com/tscircuit/core/pull/6291) | 🐌 Tiny | Updates the tscircuitchecks dependency from 0.0.285 to 0.0.286; no implementation changes are shown. |
 | [#6290](https://github.com/tscircuit/core/pull/6290) | 🐌 Tiny | Updates the tscircuitkrt-wasm dependency from 0.1.10 to 0.1.11; no implementation changes are shown. |
+| [#6252](https://github.com/tscircuit/tscircuit.com/pull/6252) | 🐌 Tiny | Updates the tscircuiteval dependency from 0.0.1898 to 0.0.1899; no repository implementation changes are shown. |
+| [#6249](https://github.com/tscircuit/tscircuit.com/pull/6249) | 🐌 Tiny | Updates the tscircuiteval dependency from 0.0.1897 to 0.0.1898; no implementation change is included. |
 | [#6247](https://github.com/tscircuit/tscircuit.com/pull/6247) | 🐌 Tiny | Updates the tscircuiteval dependency from 0.0.1896 to 0.0.1897; no implementation changes are shown. |
 | [#6238](https://github.com/tscircuit/tscircuit.com/pull/6238) | 🐌 Tiny | Updates the tscircuiteval dependency from 0.0.1895 to 0.0.1896; no implementation changes are shown. |
+| [#6351](https://github.com/tscircuit/eval/pull/6351) | 🐌 Tiny | Updates the package version from 0.0.1899 to 0.0.1900; no implementation changes are included. |
+| [#6350](https://github.com/tscircuit/eval/pull/6350) | 🐌 Tiny | Updates versions of five tscircuit packages; no repository implementation changes are shown. |
+| [#6347](https://github.com/tscircuit/eval/pull/6347) | 🐌 Tiny | Automated package version bump from 0.0.1898 to 0.0.1899; no implementation changes. |
 | [#6337](https://github.com/tscircuit/eval/pull/6337) | 🐌 Tiny | Automated package version bump from 0.0.1897 to 0.0.1898; no implementation changes. |
 | [#6317](https://github.com/tscircuit/eval/pull/6317) | 🐌 Tiny | Updates the package version from 0.0.1896 to 0.0.1897; no implementation changes are included. |
+| [#6686](https://github.com/tscircuit/runframe/pull/6686) | 🐌 Tiny | Updates the package version from 0.0.3402 to 0.0.3403; no runtime implementation changes are shown. |
+| [#6685](https://github.com/tscircuit/runframe/pull/6685) | 🐌 Tiny | Updates the tscircuiteval dependency from 0.0.1898 to 0.0.1899; no implementation changes are shown. |
+| [#6683](https://github.com/tscircuit/runframe/pull/6683) | 🐌 Tiny | Automated package version bump from 0.0.3400 to 0.0.3402; no runtime implementation changes. |
+| [#6682](https://github.com/tscircuit/runframe/pull/6682) | 🐌 Tiny | Updates the tscircuiteval dependency from 0.0.1895 to 0.0.1898; no implementation changes are included. |
 | [#6666](https://github.com/tscircuit/runframe/pull/6666) | 🐌 Tiny | Bumps the package version from 0.0.3399 to 0.0.3400; no implementation changes. |
 | [#6665](https://github.com/tscircuit/runframe/pull/6665) | 🐌 Tiny | Updates the circuit-json-to-kicad dependency from 0.0.285 to 0.0.287; no implementation changes are included. |
 | [#6102](https://github.com/tscircuit/cli/pull/6102) | 🐌 Tiny | Updates the CLI package version from 0.1.2514 to 0.1.2515; no implementation changes. |
 | [#6097](https://github.com/tscircuit/cli/pull/6097) | 🐌 Tiny | Updates the CLI package version from 0.1.2513 to 0.1.2514; no runtime behavior changes. |
 | [#6082](https://github.com/tscircuit/cli/pull/6082) | 🐌 Tiny | Automated package version bump from 0.1.2512 to 0.1.2513; no implementation changes. |
-| [#3120](https://github.com/tscircuit/svg.tscircuit.com/pull/3120) | 🐌 Tiny | Updates the tscircuit package dependency from 0.0.3381 to 0.0.3382; no implementation changes are included. |
+| [#3122](https://github.com/tscircuit/svg.tscircuit.com/pull/3122) | 🐌 Tiny | Updates the tscircuit dependency from 0.0.3382 to 0.0.3383; no implementation changes are shown. |
 | [#3119](https://github.com/tscircuit/svg.tscircuit.com/pull/3119) | 🐌 Tiny | Updates the tscircuit dependency from 0.0.3380 to 0.0.3381; no implementation changes are included. |
 | [#3118](https://github.com/tscircuit/svg.tscircuit.com/pull/3118) | 🐌 Tiny | Updates the tscircuit dependency from 0.0.3379 to 0.0.3380. |
 | [#3117](https://github.com/tscircuit/svg.tscircuit.com/pull/3117) | 🐌 Tiny | Updates the tscircuit package dependency from 0.0.3378 to 0.0.3379; no implementation changes are shown. |
 | [#3116](https://github.com/tscircuit/svg.tscircuit.com/pull/3116) | 🐌 Tiny | Updates the pinned tscircuit dependency from 0.0.3377 to 0.0.3378; no repository implementation changes are shown. |
 | [#3115](https://github.com/tscircuit/svg.tscircuit.com/pull/3115) | 🐌 Tiny | Updates the tscircuit dependency from 0.0.3376 to 0.0.3377; no implementation changes are included. |
 | [#3114](https://github.com/tscircuit/svg.tscircuit.com/pull/3114) | 🐌 Tiny | Updates the pinned tscircuit dependency from 0.0.3375 to 0.0.3376; no implementation changes are included. |
+| [#3120](https://github.com/tscircuit/svg.tscircuit.com/pull/3120) | 🐌 Tiny | Updates the tscircuit package dependency from 0.0.3381 to 0.0.3382; no implementation changes are included. |
 | [#3111](https://github.com/tscircuit/svg.tscircuit.com/pull/3111) | 🐌 Tiny | Updates the tscircuit dependency from 0.0.3374 to 0.0.3375; no implementation changes are included. |
 | [#3110](https://github.com/tscircuit/svg.tscircuit.com/pull/3110) | 🐌 Tiny | Updates the tscircuit dependency from 0.0.3373 to 0.0.3374; no implementation changes are included. |
 | [#3109](https://github.com/tscircuit/svg.tscircuit.com/pull/3109) | 🐌 Tiny | Updates the tscircuit package from 0.0.3372 to 0.0.3373; no implementation changes are shown. |
@@ -923,6 +1056,9 @@ pie
 | [#3101](https://github.com/tscircuit/svg.tscircuit.com/pull/3101) | 🐌 Tiny | Updates the tscircuit dependency from 0.0.3363 to 0.0.3364; no implementation changes are shown. |
 | [#3102](https://github.com/tscircuit/svg.tscircuit.com/pull/3102) | 🐌 Tiny | Updates the pinned tscircuit package version from 0.0.3364 to 0.0.3365; no implementation changes are included. |
 | [#3100](https://github.com/tscircuit/svg.tscircuit.com/pull/3100) | 🐌 Tiny | Updates the tscircuit dependency from 0.0.3362 to 0.0.3363; no implementation changes are shown. |
+| [#4329](https://github.com/tscircuit/tscircuit-autorouter/pull/4329) | 🐌 Tiny | Updates the package version from 0.0.1186 to 0.0.1187; no implementation changes are included. |
+| [#4326](https://github.com/tscircuit/tscircuit-autorouter/pull/4326) | 🐌 Tiny | Updates the package version from 0.0.1185 to 0.0.1186; no runtime implementation changes are shown. |
+| [#4321](https://github.com/tscircuit/tscircuit-autorouter/pull/4321) | 🐌 Tiny | Updates the package version from 0.0.1184 to 0.0.1185; no implementation changes are included. |
 | [#4318](https://github.com/tscircuit/tscircuit-autorouter/pull/4318) | 🐌 Tiny | Updates the package version from 0.0.1183 to 0.0.1184; no runtime implementation changes. |
 | [#4308](https://github.com/tscircuit/tscircuit-autorouter/pull/4308) | 🐌 Tiny | Updates the package version from 0.0.1182 to 0.0.1183; no implementation changes are shown. |
 | [#4292](https://github.com/tscircuit/tscircuit-autorouter/pull/4292) | 🐌 Tiny | Bumps the package version from 0.0.1181 to 0.0.1182; no implementation changes are included. |
@@ -931,6 +1067,52 @@ pie
 | [#1022](https://github.com/tscircuit/circuit-json-to-kicad/pull/1022) | 🐌 Tiny | Updates the package version from 0.0.288 to 0.0.289; no implementation changes are included. |
 | [#1008](https://github.com/tscircuit/circuit-json-to-kicad/pull/1008) | 🐌 Tiny | Bumps the package version from 0.0.287 to 0.0.288; no implementation changes are included. |
 | [#22](https://github.com/tscircuit/circuit-json-to-jlcpcb-quote/pull/22) | 🐌 Tiny | Updates the package version from 0.0.6 to 0.0.7; no implementation changes are included. |
+
+</details>
+
+### [seveibar](https://github.com/seveibar)
+
+| PRs # | Impact | Rating | Description |
+|------|--------|--------|-------------|
+| [#6100](https://github.com/tscircuit/core/pull/6100) | 🐙 Minor | ⭐⭐ | Adds a datasheet JSX namespace to author datasheet documents and compiles its blocks, references, tables, plots, and embedded schematics into Circuit JSON, with datasheet SVG rendering support. Includes a TPS2117 datasheet example and focused tests for record generation, references, validation, and schematic behavior. |
+| [#96](https://github.com/tscircuit/motorcontrol/pull/96) | 🐙 Minor | ⭐⭐ | Fixes false motion-supervision stops during telemetry reporting on the CH32X035SS8812T NEMA17 firmware. It precomputes invariant telemetry fields, timestamps motion checks after foreground processing, retries refused USB packets without advancing the transmit offset, and adds timing and trip diagnostics. |
+
+<details>
+<summary>🐌 Tiny Contributions (31)</summary>
+
+| PR # | Impact | Description |
+|------|--------|-------------|
+| [#1116](https://github.com/tscircuit/circuit-json/pull/1116) | 🐌 Tiny | Adds schema support for independent nominal-voltage and charging-current limits on source nets, do_not_place on source components, and structured power-inrush warning paths. Includes focused round-trip and validation tests for partial limits, explicit zero current, and warning paths. |
+| [#1149](https://github.com/tscircuit/props/pull/1149) | 🐌 Tiny | Adds optional nominalVoltage and maxChargingCurrent net properties, validating units and normalizing values to SI units. This provides schema support for charging checks but does not implement the checks themselves. |
+| [#1143](https://github.com/tscircuit/props/pull/1143) | 🐌 Tiny | Adds datasheet schema validation for unique physical pin numbers and strictly increasing plot ticks within explicit axis domains. Includes focused regression tests and removes a duplicate PR-preview workflow; generated overview changes include unrelated stale simulation comments. |
+| [#1032](https://github.com/tscircuit/circuit-to-svg/pull/1032) | 🐌 Tiny | Adds Circuit JSON datasheet rendering, producing standalone, paginated SVGs with text, tables, figures, schematics, and cross-page references. Includes usage documentation, a timer fixture, and focused tests for ordering, selection, pagination, links, and invalid relationships. |
+| [#6346](https://github.com/tscircuit/eval/pull/6346) | 🐌 Tiny | Updates project dependencies, including Core to 0.0.2551, and refreshes the expected C11337 supplier-warning snapshot. No production implementation changes are shown. |
+| [#6680](https://github.com/tscircuit/runframe/pull/6680) | 🐌 Tiny | Adds jsdoms EventTarget to the isolated globals in three viewer test fixtures so Radix dropdown interactions work without ERR_INVALID_THIS. No production code changes. |
+| [#1088](https://github.com/tscircuit/docs/pull/1088) | 🐌 Tiny | Adds reference documentation for 20 datasheet elements, a fictional two-page datasheet example with downloadable source and SVGs, and a Docusaurus static-file configuration change. It documents existing functionality rather than implementing it. |
+| [#1085](https://github.com/tscircuit/docs/pull/1085) | 🐌 Tiny | Adds an overview of tsci quote and four command-reference pages, with a NEMA17 estimate example and a linked terminal screenshot. This is documentation-only; it does not change CLI behavior. |
+| [#100](https://github.com/tscircuit/motorcontrol/pull/100) | 🐌 Tiny | Updates the Motorcontrol Desktop download page with a new signed-release tag, macOS minimum-version information, platform-specific usage instructions, and a Mac screenshot showing an eight-board simulation while retaining the browser example link. |
+| [#99](https://github.com/tscircuit/motorcontrol/pull/99) | 🐌 Tiny | Adds a native AppKitWebKit window for the packaged Mac app, including navigation, menus, dialogs, downloads, and window restoration. It also binds the local server to numeric loopback to avoid a reverse-DNS startup delay. Windows and explicit browser launches retain the browser workflow. |
+| [#98](https://github.com/tscircuit/motorcontrol/pull/98) | 🐌 Tiny | Adds a Motorcontrol Desktop download page with installer links, checksums, bulk-flashing information, and a mobile navigation link; updates documentation to point to the page. |
+| [#97](https://github.com/tscircuit/motorcontrol/pull/97) | 🐌 Tiny | Adds a desktop bulk-flashing and motor spin-test workflow for SS8812T NEMA17 controllers, including parallel programming, device identity and startup verification, cancellation, and CSV result export. Also bundles a Rust USB programmer and exposes the batch station through the desktop and website. |
+| [#95](https://github.com/tscircuit/motorcontrol/pull/95) | 🐌 Tiny | Adds support for the SS8812Ts advertised 800 RPM ceiling across microstepping resolutions, including resolution-aware speed limits in the motor bench while preserving older firmware and board limits. The PR also describes firmware timing and safety-interlock changes. |
+| [#94](https://github.com/tscircuit/motorcontrol/pull/94) | 🐌 Tiny | Adds session-scoped unsafe-voltage confirmation for NEMA17 controls, clears consent on session interruptions, and displays an unsafe-mode warning. Also handles the boards fixed alarm threshold and firmware version classification, and updates voltage documentation. |
+| [#93](https://github.com/tscircuit/motorcontrol/pull/93) | 🐌 Tiny | Adds guarded 9121520 V USB-PD control for the SS8812T motor, including firmware integration and dashboard safeguards that require explicit confirmation for elevated voltage, plus telemetry and buildtest changes. |
+| [#90](https://github.com/tscircuit/motorcontrol/pull/90) | 🐌 Tiny | Adds a downloadable two-color Bambu Studio project and exteriorinterior rendering for the NEMA17 R5 cover, with catalog information for the printer, nozzle, materials, and part assignments. The R3 spacer remains a separate download. |
+| [#54](https://github.com/tscircuit/motorcontrol/pull/54) | 🐌 Tiny | Adds CH32 NEMA8 firmware and integrates NEMA8NEMA17 devices with Motorcontrols existing detection, motion, settings, and firmware flows. Also prevents a pending Step from starting after Stop during power-up. |
+| [#89](https://github.com/tscircuit/motorcontrol/pull/89) | 🐌 Tiny | Adds a downloadable NEMA17 Variant 2 cover with a 2 mm roof, CAD files, and an interactive preview entry on the existing Assets page. The change also adds geometry, hash, and link regression tests; physical fit remains unverified. |
+| [#88](https://github.com/tscircuit/motorcontrol/pull/88) | 🐌 Tiny | Adds a separate Test buzzer action for controllers advertising both LED identification and buzzer support, while retaining the existing find action for single-capability boards. The action sends the beep command and is intended to be unavailable during motion or holding. Updates the checked-in dashboard bundle and tests. |
+| [#87](https://github.com/tscircuit/motorcontrol/pull/87) | 🐌 Tiny | Removes the grid-reinforced 2 mm NEMA17 cover from the catalog and Assets page and removes its STL and STEP downloads. Other NEMA17 cover variants and the NEMA23 catalog remain unchanged. |
+| [#86](https://github.com/tscircuit/motorcontrol/pull/86) | 🐌 Tiny | Adds STEP-format downloads for four existing NEMA17 flat-top cover variants, updates the asset catalog and generated Assets page, and adds regression checks for paired filenames, links, checksums, and solid records. |
+| [#20](https://github.com/tscircuit/circuit-json-to-jlcpcb-quote/pull/20) | 🐌 Tiny | Reworks JLCPCB quote freight and billable-weight estimation using sampled carrier-specific US rates, area-dependent assembly weight, and explicit freight-only overrides. Updates quote documentation, site labels, and focused shipping and quote tests. |
+| [#19](https://github.com/tscircuit/circuit-json-to-jlcpcb-quote/pull/19) | 🐌 Tiny | Replaces the shipping-cost heuristic with sampled JLCPCB US freight brackets, updates billable-weight estimation, and clarifies that freight overrides exclude separately calculated duties, fees, and taxes. Adds NEMA17 quote and freight-calibration cases. The development circuit-json dependency is also updated. |
+| [#15](https://github.com/tscircuit/devices.tscircuit.com/pull/15) | 🐌 Tiny | Updates the Motorcontrol Desktop link on the devices page to open the platform-specific installer page. |
+| [#14](https://github.com/tscircuit/devices.tscircuit.com/pull/14) | 🐌 Tiny | Adds a Motorcontrol Desktop releases link beside Documentation in the Devices header, with responsive wrapping for narrow screens. No device behavior changes. |
+| [#9](https://github.com/tscircuit/devices.tscircuit.com/pull/9) | 🐌 Tiny | Adds a NEMA17 USB-C stepper-driver guide, datasheet, and CAD mounting materials to the device documentation. The guide explains connections, power-supply cautions, serial commands, and mounting dimensions for an existing board revision. |
+| [#10](https://github.com/tscircuit/devices.tscircuit.com/pull/10) | 🐌 Tiny | Updates the NEMA17 device guide, datasheet, and listings to identify the SS8812T variant and show its revised cover artwork. |
+| [#13](https://github.com/tscircuit/devices.tscircuit.com/pull/13) | 🐌 Tiny | Clarifies the NEMA17 guides USB PD power requirements and tested voltage points, and updates the Rev. C datasheet. This is a documentation-only change; it does not change runtime behavior or introduce a new page or component. |
+| [#11](https://github.com/tscircuit/devices.tscircuit.com/pull/11) | 🐌 Tiny | Adds documentation for the StepperOnline 17HE15-1504S motor, including an assembly illustration, connector compatibility guidance, and a clarification about rated versus board-set current. No runtime implementation changes are shown. |
+| [#7](https://github.com/tscircuit/devices.tscircuit.com/pull/7) | 🐌 Tiny | Adds an Auto Detect flow for supported USB devices, including interactive contact-switch identification, serial identity checks, confirmationretry, and a default follow-mode LED preference that preserves explicit overrides. Adds browser simulation coverage and updates user documentation. |
+| [#6](https://github.com/tscircuit/devices.tscircuit.com/pull/6) | 🐌 Tiny | Adds manual and follow-mode status LED controls to Toggle Switch cards, saves LED preferences per card, and drives the CH340C active-low DTR output through WebUSB or Web Serial. LED write failures leave switch readings available, and disconnect turns the LED off. Updates the picker and documentation naming. |
 
 </details>
 
@@ -960,37 +1142,21 @@ pie
 
 </details>
 
-### [seveibar](https://github.com/seveibar)
+### [AnasSarkiz](https://github.com/AnasSarkiz)
 
 | PRs # | Impact | Rating | Description |
 |------|--------|--------|-------------|
-| [#96](https://github.com/tscircuit/motorcontrol/pull/96) | 🐙 Minor | ⭐⭐ | Fixes false motion-supervision stops during telemetry reporting on the CH32X035SS8812T NEMA17 firmware. It precomputes invariant telemetry fields, timestamps motion checks after foreground processing, retries refused USB packets without advancing the transmit offset, and adds timing and trip diagnostics. |
+| [#129](https://github.com/tscircuit/length-matching-solver/pull/129) | 🐙 Minor | ⭐⭐ | Caches nearby copper geometry and clearance bounds across meander-depth probes, substantially reducing repeated scans while preserving route output and clearance decisions. Adds focused work-count and geometry-validation regressions. |
 
 <details>
-<summary>🐌 Tiny Contributions (20)</summary>
+<summary>🐌 Tiny Contributions (4)</summary>
 
 | PR # | Impact | Description |
 |------|--------|-------------|
-| [#1143](https://github.com/tscircuit/props/pull/1143) | 🐌 Tiny | Adds datasheet schema validation for unique physical pin numbers and strictly increasing plot ticks within explicit axis domains. Includes focused regression tests and removes a duplicate PR-preview workflow; generated overview changes include unrelated stale simulation comments. |
-| [#1032](https://github.com/tscircuit/circuit-to-svg/pull/1032) | 🐌 Tiny | Adds Circuit JSON datasheet rendering, producing standalone, paginated SVGs with text, tables, figures, schematics, and cross-page references. Includes usage documentation, a timer fixture, and focused tests for ordering, selection, pagination, links, and invalid relationships. |
-| [#1085](https://github.com/tscircuit/docs/pull/1085) | 🐌 Tiny | Adds an overview of tsci quote and four command-reference pages, with a NEMA17 estimate example and a linked terminal screenshot. This is documentation-only; it does not change CLI behavior. |
-| [#95](https://github.com/tscircuit/motorcontrol/pull/95) | 🐌 Tiny | Adds support for the SS8812Ts advertised 800 RPM ceiling across microstepping resolutions, including resolution-aware speed limits in the motor bench while preserving older firmware and board limits. The PR also describes firmware timing and safety-interlock changes. |
-| [#94](https://github.com/tscircuit/motorcontrol/pull/94) | 🐌 Tiny | Adds session-scoped unsafe-voltage confirmation for NEMA17 controls, clears consent on session interruptions, and displays an unsafe-mode warning. Also handles the boards fixed alarm threshold and firmware version classification, and updates voltage documentation. |
-| [#93](https://github.com/tscircuit/motorcontrol/pull/93) | 🐌 Tiny | Adds guarded 9121520 V USB-PD control for the SS8812T motor, including firmware integration and dashboard safeguards that require explicit confirmation for elevated voltage, plus telemetry and buildtest changes. |
-| [#90](https://github.com/tscircuit/motorcontrol/pull/90) | 🐌 Tiny | Adds a downloadable two-color Bambu Studio project and exteriorinterior rendering for the NEMA17 R5 cover, with catalog information for the printer, nozzle, materials, and part assignments. The R3 spacer remains a separate download. |
-| [#54](https://github.com/tscircuit/motorcontrol/pull/54) | 🐌 Tiny | Adds CH32 NEMA8 firmware and integrates NEMA8NEMA17 devices with Motorcontrols existing detection, motion, settings, and firmware flows. Also prevents a pending Step from starting after Stop during power-up. |
-| [#89](https://github.com/tscircuit/motorcontrol/pull/89) | 🐌 Tiny | Adds a downloadable NEMA17 Variant 2 cover with a 2 mm roof, CAD files, and an interactive preview entry on the existing Assets page. The change also adds geometry, hash, and link regression tests; physical fit remains unverified. |
-| [#88](https://github.com/tscircuit/motorcontrol/pull/88) | 🐌 Tiny | Adds a separate Test buzzer action for controllers advertising both LED identification and buzzer support, while retaining the existing find action for single-capability boards. The action sends the beep command and is intended to be unavailable during motion or holding. Updates the checked-in dashboard bundle and tests. |
-| [#87](https://github.com/tscircuit/motorcontrol/pull/87) | 🐌 Tiny | Removes the grid-reinforced 2 mm NEMA17 cover from the catalog and Assets page and removes its STL and STEP downloads. Other NEMA17 cover variants and the NEMA23 catalog remain unchanged. |
-| [#86](https://github.com/tscircuit/motorcontrol/pull/86) | 🐌 Tiny | Adds STEP-format downloads for four existing NEMA17 flat-top cover variants, updates the asset catalog and generated Assets page, and adds regression checks for paired filenames, links, checksums, and solid records. |
-| [#19](https://github.com/tscircuit/circuit-json-to-jlcpcb-quote/pull/19) | 🐌 Tiny | Replaces the shipping-cost heuristic with sampled JLCPCB US freight brackets, updates billable-weight estimation, and clarifies that freight overrides exclude separately calculated duties, fees, and taxes. Adds NEMA17 quote and freight-calibration cases. The development circuit-json dependency is also updated. |
-| [#20](https://github.com/tscircuit/circuit-json-to-jlcpcb-quote/pull/20) | 🐌 Tiny | Reworks JLCPCB quote freight and billable-weight estimation using sampled carrier-specific US rates, area-dependent assembly weight, and explicit freight-only overrides. Updates quote documentation, site labels, and focused shipping and quote tests. |
-| [#9](https://github.com/tscircuit/devices.tscircuit.com/pull/9) | 🐌 Tiny | Adds a NEMA17 USB-C stepper-driver guide, datasheet, and CAD mounting materials to the device documentation. The guide explains connections, power-supply cautions, serial commands, and mounting dimensions for an existing board revision. |
-| [#10](https://github.com/tscircuit/devices.tscircuit.com/pull/10) | 🐌 Tiny | Updates the NEMA17 device guide, datasheet, and listings to identify the SS8812T variant and show its revised cover artwork. |
-| [#13](https://github.com/tscircuit/devices.tscircuit.com/pull/13) | 🐌 Tiny | Clarifies the NEMA17 guides USB PD power requirements and tested voltage points, and updates the Rev. C datasheet. This is a documentation-only change; it does not change runtime behavior or introduce a new page or component. |
-| [#11](https://github.com/tscircuit/devices.tscircuit.com/pull/11) | 🐌 Tiny | Adds documentation for the StepperOnline 17HE15-1504S motor, including an assembly illustration, connector compatibility guidance, and a clarification about rated versus board-set current. No runtime implementation changes are shown. |
-| [#7](https://github.com/tscircuit/devices.tscircuit.com/pull/7) | 🐌 Tiny | Adds an Auto Detect flow for supported USB devices, including interactive contact-switch identification, serial identity checks, confirmationretry, and a default follow-mode LED preference that preserves explicit overrides. Adds browser simulation coverage and updates user documentation. |
-| [#6](https://github.com/tscircuit/devices.tscircuit.com/pull/6) | 🐌 Tiny | Adds manual and follow-mode status LED controls to Toggle Switch cards, saves LED preferences per card, and drives the CH340C active-low DTR output through WebUSB or Web Serial. LED write failures leave switch readings available, and disconnect turns the LED off. Updates the picker and documentation naming. |
+| [#6348](https://github.com/tscircuit/core/pull/6348) | 🐌 Tiny | Updates Cores development dependency on tscircuitcapacity-autorouter from 0.0.1186 to 0.0.1187; the peer dependency is unchanged. The reported length-matching optimization is in the upstream package, not implemented in this repository. |
+| [#4327](https://github.com/tscircuit/tscircuit-autorouter/pull/4327) | 🐌 Tiny | Updates the pinned tscircuitlength-matching-solver revision. The PR reports substantial DDR length-matching speedups, but the diff contains only a dependency pin change, not implementation changes in this repository. |
+| [#364](https://github.com/tscircuit/bus-lanes-solver/pull/364) | 🐌 Tiny | Adds a focused H616 differential-pair routing reproduction that counts search steps, verifies the pair routes, and snapshots the resulting route with the step count. It does not change production code; the fix is stated to be in a separate PR. |
+| [#365](https://github.com/tscircuit/bus-lanes-solver/pull/365) | 🐌 Tiny | Caches first-end escape results across equivalent escape orders in coupled-pair routing, reducing repeated search work while preserving routes. The PR reports 329 to 209 search steps for the H616 pair, with no meaningful overall H616 phase-time improvement. |
 
 </details>
 
@@ -1013,14 +1179,16 @@ pie
 | [#6063](https://github.com/tscircuit/cli/pull/6063) | 🐙 Minor | ⭐⭐ | Updates the CircuitHub CLI integration to normalize current and legacy uploadsession IDs, use current import tags, recover safely from ambiguous imports, and read current pricing fields while preserving exact totals, nulls, currency, and offer ordering. |
 
 <details>
-<summary>🐌 Tiny Contributions (8)</summary>
+<summary>🐌 Tiny Contributions (10)</summary>
 
 | PR # | Impact | Description |
 |------|--------|-------------|
+| [#473](https://github.com/tscircuit/contribution-tracker/pull/473) | 🐌 Tiny | Adds a protected, manually initiated monthly sponsorship workflow that previews and reconciles eligible invoice invitations from the selected months CSV, with authorization, environment, and duplicate-send safeguards. Includes operating documentation and focused automated tests. |
 | [#468](https://github.com/tscircuit/contribution-tracker/pull/468) | 🐌 Tiny | Adds month- and recipient-scoped exclusions for six verified prior payments, with the same checks in preview and sending. Changed, hidden, duplicate, or current-period expenses are rejected; preview reports excluded payments separately so they neither block a new invitation nor count as October sponsorship payments. |
 | [#464](https://github.com/tscircuit/contribution-tracker/pull/464) | 🐌 Tiny | Moves the Open Collective sponsorship workflows and supporting code, data, tests, and documentation from September to October 2026. It also scopes reviewed test-expense exclusions to September so they cannot silently affect October, while retaining period-specific payment matching and create-once behavior. |
 | [#6096](https://github.com/tscircuit/cli/pull/6096) | 🐌 Tiny | Updates the JLCPCB quote dependency from 0.0.6 to 0.0.7 and adds a CLI regression test for carrier freight pricing at 7.62 kg. |
 | [#17](https://github.com/tscircuit/jlcpcb-manufacturing-specs/pull/17) | 🐌 Tiny | Adds and publicly exports a typed JLCPCB BGA manufacturing rule setting the minimum pad width to 0.25 mm, with README documentation clarifying that circular pads are measured by diameter. |
+| [#67](https://github.com/tscircuit/tscircuit-desktop/pull/67) | 🐌 Tiny | Migrates the shared CircuitHub quote service to normalize new and legacy offer-price fields while preserving the saved-quote format. It validates required subtotals and keeps prices separated by revision; the UI layout is unchanged. |
 | [#66](https://github.com/tscircuit/tscircuit-desktop/pull/66) | 🐌 Tiny | Migrates CircuitHub design uploads to upload sessions, adds compatibility and recovery handling, updates existing-project classification and import-note UI, and fixes generated-viewer cache behavior in preview captures. |
 | [#54](https://github.com/tscircuit/tscircuit-desktop/pull/54) | 🐌 Tiny | Polishes circuit-toolbar tooltips with compact styling and contextual hints, showing the Placement tooltip only while that action is disabled. Also adds a development-only no-cache header for generated viewer assets. |
 | [#68](https://github.com/tscircuit/tscircuit-desktop/pull/68) | 🐌 Tiny | Fixes Linux release packaging validation to select the stable AppImage filename when an update feed is present, while retaining the versioned filename for previews. Adds tests that run the workflows Bash selection against release and preview fixtures. |
@@ -1044,11 +1212,15 @@ pie
 
 
 <details>
-<summary>🐌 Tiny Contributions (2)</summary>
+<summary>🐌 Tiny Contributions (6)</summary>
 
 | PR # | Impact | Description |
 |------|--------|-------------|
+| [#6251](https://github.com/tscircuit/tscircuit.com/pull/6251) | 🐌 Tiny | Updates package cards to fall back from an unavailable 3D preview to the PCB preview, and to show the circuit icon if neither image loads. Explicit PCB and schematic selections remain unchanged. This is a minor user-facing fix, not a core-library change. |
+| [#697](https://github.com/tscircuit/jlcsearch/pull/697) | 🐌 Tiny | Adds a Humidity Sensors HTMLJSON listing, derived archive table, live JLCPCB catalog refresh, filtering, and automated sync integration. Includes humidity and moisture categories, specifications, stock-state handling, and documented exclusionsdefaults. |
+| [#696](https://github.com/tscircuit/jlcsearch/pull/696) | 🐌 Tiny | Adds a Pressure Sensors category page and JSON endpoint, backed by a derived table built from archive and live JLCPCB listings. Includes pressure-specific filters, preservation of unknown versus zero stock, metadata enrichment and exclusions, sync workflow integration, documentation, and focused tests. |
 | [#4287](https://github.com/tscircuit/tscircuit-autorouter/pull/4287) | 🐌 Tiny | Adds a focused reproduction of Pipeline 9 port-point iteration exhaustion on the original six-layer scanner board, with a compressed input fixture and CI full-board test grouping. It does not change the solver or fix the routing failure. |
+| [#14](https://github.com/tscircuit/models.tscircuit.com/pull/14) | 🐌 Tiny | Adds a STEPPERONLINE 34HS31-6004S1-specific NEMA34 previewexport model, including its keyed shaft, flange details, rear casting, and shortened cable. Preserves configurable variants and separates NEMA34 download-cache identities by spec. |
 | [#2](https://github.com/tscircuit/product-handbook/pull/2) | 🐌 Tiny | Adds a fabrication checklist requirement for motor-controller USB-C port orientation and 12.85 mm center-to-center spacing, with verification in the PCB layout and 1:1 mechanical template. |
 
 </details>
@@ -1069,19 +1241,6 @@ pie
 | [#1002](https://github.com/tscircuit/circuit-json-to-kicad/pull/1002) | 🐌 Tiny | Adds a focused reproduction of oversized schematic titles in KiCad compared with tscircuit. It does not change production implementation. |
 | [#123](https://github.com/tscircuit/length-matching-solver/pull/123) | 🐌 Tiny | Fixes differential-pair 45-degree smoothing so it preserves the spacing selected by rerouting instead of rejecting otherwise valid wider pairs. Adds a focused regression test and updates its visual snapshot. |
 | [#122](https://github.com/tscircuit/length-matching-solver/pull/122) | 🐌 Tiny | Adds a focused reproduction for a differential-pair rerouting failure with a 1.25 mm gap. The PR does not include the fix; it points to a separate follow-up PR. |
-
-</details>
-
-### [AnasSarkiz](https://github.com/AnasSarkiz)
-
-
-<details>
-<summary>🐌 Tiny Contributions (2)</summary>
-
-| PR # | Impact | Description |
-|------|--------|-------------|
-| [#364](https://github.com/tscircuit/bus-lanes-solver/pull/364) | 🐌 Tiny | Adds a focused H616 differential-pair routing reproduction that counts search steps, verifies the pair routes, and snapshots the resulting route with the step count. It does not change production code; the fix is stated to be in a separate PR. |
-| [#365](https://github.com/tscircuit/bus-lanes-solver/pull/365) | 🐌 Tiny | Caches first-end escape results across equivalent escape orders in coupled-pair routing, reducing repeated search work while preserving routes. The PR reports 329 to 209 search steps for the H616 pair, with no meaningful overall H616 phase-time improvement. |
 
 </details>
 
