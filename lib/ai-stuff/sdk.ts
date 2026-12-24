@@ -1,4 +1,4 @@
-import { generateObject } from "ai"
+import { APICallError, generateObject, RetryError } from "ai"
 import { openai } from "@ai-sdk/openai"
 import FileSystemCache from "file-system-cache"
 import ms from "ms"
@@ -6,6 +6,20 @@ import kleur from "kleur"
 
 const cache = FileSystemCache({ basePath: ".cache-ai" })
 const DEFAULT_CACHE_EXPIRY = ms("7d")
+
+export function isOpenAiQuotaExhausted(error: unknown): boolean {
+  const cause = RetryError.isInstance(error) ? error.lastError : error
+  if (!APICallError.isInstance(cause)) return false
+
+  const data = cause.data as
+    | { error?: { type?: string; code?: string } }
+    | undefined
+  return (
+    data?.error?.type === "insufficient_quota" ||
+    data?.error?.code === "insufficient_quota" ||
+    data?.error?.code === "credit_balance_exhausted"
+  )
+}
 
 function estimateTokenCount(text: string): number {
   return Math.ceil(text.length / 4)
