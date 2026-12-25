@@ -6,7 +6,7 @@ import { Client, type Role, WebhookClient } from "discord.js"
 
 // All-Time roles (by score)
 // Keep only the single highest permanent tier ever reached; remove any lower-tier duplicates.
-export const ALL_TIME_ROLE_NAMES = [
+const ALL_TIME_ROLE_NAMES = [
   "New Contributor",
   "Contributor",
   "Try Hard",
@@ -14,18 +14,18 @@ export const ALL_TIME_ROLE_NAMES = [
   "King",
   "Legend",
 ] as const
-export type AllTimeRoleName = (typeof ALL_TIME_ROLE_NAMES)[number]
+type AllTimeRoleName = (typeof ALL_TIME_ROLE_NAMES)[number]
 
 // Weekly roles (by stars)
 // Fully synced each week: only the single highest weekly role for the current stars value.
-export const WEEKLY_ROLE_NAMES = ["⭐", "⭐⭐", "⭐⭐⭐", "👑", "👑👑"] as const
-export type WeeklyRoleName = (typeof WEEKLY_ROLE_NAMES)[number]
+const WEEKLY_ROLE_NAMES = ["⭐", "⭐⭐", "⭐⭐⭐", "👑", "👑👑"] as const
+type WeeklyRoleName = (typeof WEEKLY_ROLE_NAMES)[number]
 
-export type DiscordRoleRef = Pick<Role, "id" | "name">
+type DiscordRoleRef = Pick<Role, "id" | "name">
 
 // ----- Helper function for All-Time roles ----- //
 
-export function getAllTimeRoleName(score: number): AllTimeRoleName | null {
+function getAllTimeRoleName(score: number): AllTimeRoleName | null {
   if (score >= 100) return "Legend"
   if (score >= 75) return "King"
   if (score >= 50) return "Hero"
@@ -35,7 +35,7 @@ export function getAllTimeRoleName(score: number): AllTimeRoleName | null {
   return null
 }
 
-export function planDiscordRoleChanges<TRole extends DiscordRoleRef>({
+function planDiscordRoleChanges<TRole extends DiscordRoleRef>({
   score,
   stars,
   currentRoles,
