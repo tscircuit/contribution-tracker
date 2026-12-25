@@ -45,12 +45,12 @@ The current week is shown below. There are 3 major sections:
 
 ```mermaid
 pie
-    "tscircuit/tscircuit" : 10
+    "tscircuit/tscircuit" : 12
     "tscircuit/tscircuit.com" : 5
     "tscircuit/eval" : 10
     "tscircuit/runframe" : 10
     "tscircuit/cli" : 2
-    "tscircuit/svg.tscircuit.com" : 4
+    "tscircuit/svg.tscircuit.com" : 5
     "tscircuit/tscircuit-autorouter" : 10
     "tscircuit/copper-pour-solver" : 4
     "tscircuit/bus-lanes-solver" : 8
@@ -58,11 +58,11 @@ pie
     "tscircuit/docs" : 1
     "tscircuit/skill" : 2
     "tscircuit/fanout-solver" : 1
-    "tscircuit/bga-escape-routing-solver" : 2
+    "tscircuit/bga-escape-routing-solver" : 4
     "tscircuit/jlcsearch" : 4
     "tscircuit/digikeysearch.tscircuit.com" : 1
     "tscircuit/mousersearch.tscircuit.com" : 1
-    "tscircuit/motorcontrol" : 6
+    "tscircuit/motorcontrol" : 8
     "tscircuit/basic-usbc-devices" : 2
     "tscircuit/devices.tscircuit.com" : 2
     "tscircuit/circuit-json-to-jlcpcb-quote" : 1
@@ -73,8 +73,8 @@ pie
 | Contributor | 🐳 Major | 🐙 Minor | 🐌 Tiny | Score | ⭐ |
 |-------------|---------|---------|---------|-------|-----|
 | [ShiboSoftwareDev](#ShiboSoftwareDev) | 1 | 4 | 18 | 27 | ⭐⭐ |
-| [seveibar](#seveibar) | 0 | 0 | 15 | 11 | ⭐⭐ |
-| [AnasSarkiz](#AnasSarkiz) | 0 | 1 | 2 | 4 | ⭐ |
+| [seveibar](#seveibar) | 0 | 0 | 17 | 12 | ⭐⭐ |
+| [AnasSarkiz](#AnasSarkiz) | 0 | 1 | 4 | 6 | ⭐ |
 | [imrishabh18](#imrishabh18) | 0 | 0 | 3 | 3 |  |
 | [tscircuitbot](#tscircuitbot) | 0 | 0 | 0 | 0 |  |
 
@@ -96,26 +96,29 @@ pie
 | Contributor | Reviews Received | Approvals Received | Rejections Received | Approvals | Rejections Given | PRs Opened | PRs Merged | Issues Created |
 |---|---|---|---|---|---|---|---|---|
 | [0hmX](#0hmX) | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 |
-| [Abse2001](#Abse2001) | 0 | 0 | 0 | 18 | 0 | 0 | 0 | 0 |
+| [Abse2001](#Abse2001) | 0 | 0 | 0 | 23 | 0 | 0 | 0 | 0 |
 | [Aman4563](#Aman4563) | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
-| [AnasSarkiz](#AnasSarkiz) | 4 | 4 | 0 | 0 | 0 | 6 | 4 | 0 |
+| [AnasSarkiz](#AnasSarkiz) | 9 | 9 | 0 | 0 | 0 | 8 | 6 | 0 |
 | [ArneshBanerjee](#ArneshBanerjee) | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 0 |
 | [bekazuro](#bekazuro) | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
 | [brainportagency040-tech](#brainportagency040-tech) | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | [Chetansahney](#Chetansahney) | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
-| [CraftCamp1](#CraftCamp1) | 0 | 0 | 0 | 0 | 0 | 29 | 0 | 0 |
+| [CraftCamp1](#CraftCamp1) | 0 | 0 | 0 | 0 | 0 | 30 | 0 | 0 |
 | [dhruvmakhija2006-tech](#dhruvmakhija2006-tech) | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 |
 | [DigitalDystopia-369](#DigitalDystopia-369) | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 |
-| [imrishabh18](#imrishabh18) | 0 | 0 | 0 | 0 | 0 | 10 | 4 | 0 |
+| [dmulizhihui](#dmulizhihui) | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 |
+| [imrishabh18](#imrishabh18) | 0 | 0 | 0 | 2 | 0 | 11 | 4 | 0 |
 | [JRaamos](#JRaamos) | 3 | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
 | [MoAccelerator](#MoAccelerator) | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
-| [rushabhcodes](#rushabhcodes) | 0 | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| [MoshiSam](#MoshiSam) | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 |
+| [qiushilong](#qiushilong) | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 |
+| [rushabhcodes](#rushabhcodes) | 3 | 1 | 0 | 0 | 0 | 12 | 0 | 0 |
 | [Scramers](#Scramers) | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 0 |
-| [seveibar](#seveibar) | 0 | 0 | 0 | 1 | 0 | 19 | 15 | 0 |
+| [seveibar](#seveibar) | 1 | 1 | 0 | 1 | 0 | 21 | 17 | 0 |
 | [shashwat282002](#shashwat282002) | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 |
 | [ShiboSoftwareDev](#ShiboSoftwareDev) | 21 | 21 | 0 | 3 | 0 | 39 | 23 | 0 |
 | [siribi007-del](#siribi007-del) | 1 | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
-| [tscircuitbot](#tscircuitbot) | 0 | 0 | 0 | 0 | 0 | 62 | 47 | 0 |
+| [tscircuitbot](#tscircuitbot) | 0 | 0 | 0 | 0 | 0 | 65 | 50 | 0 |
 
 ## Changes by Repository
 
@@ -123,13 +126,15 @@ pie
 
 
 <details>
-<summary>🐌 Tiny Contributions (10)</summary>
+<summary>🐌 Tiny Contributions (12)</summary>
 
 | PR # | Impact | Contributor | Description |
 |------|--------|-------------|-------------|
+| [#6850](https://github.com/tscircuit/tscircuit/pull/6850) | 🐌 Tiny | tscircuitbot | Automated package version bump from 0.0.3389 to 0.0.3390; no implementation changes. |
+| [#6849](https://github.com/tscircuit/tscircuit/pull/6849) | 🐌 Tiny | tscircuitbot | Automated update of tscircuit dependencies; no implementation changes are shown. |
+| [#6846](https://github.com/tscircuit/tscircuit/pull/6846) | 🐌 Tiny | tscircuitbot | Updates the package version from 0.0.3387 to 0.0.3388; no runtime implementation changes. |
 | [#6848](https://github.com/tscircuit/tscircuit/pull/6848) | 🐌 Tiny | tscircuitbot | Updates the package version from 0.0.3388 to 0.0.3389; no implementation changes are included. |
 | [#6847](https://github.com/tscircuit/tscircuit/pull/6847) | 🐌 Tiny | tscircuitbot | Automated update of tscircuit dependencies; no implementation changes are shown. |
-| [#6846](https://github.com/tscircuit/tscircuit/pull/6846) | 🐌 Tiny | tscircuitbot | Updates the package version from 0.0.3387 to 0.0.3388; no runtime implementation changes. |
 | [#6845](https://github.com/tscircuit/tscircuit/pull/6845) | 🐌 Tiny | tscircuitbot | Automated update of several tscircuit package versions in package.json; no implementation changes are shown. |
 | [#6844](https://github.com/tscircuit/tscircuit/pull/6844) | 🐌 Tiny | tscircuitbot | Updates the package version from 0.0.3386 to 0.0.3387; no implementation changes are included. |
 | [#6843](https://github.com/tscircuit/tscircuit/pull/6843) | 🐌 Tiny | tscircuitbot | Updates several tscircuit package versions; no implementation changes are included. |
@@ -215,12 +220,13 @@ pie
 
 
 <details>
-<summary>🐌 Tiny Contributions (4)</summary>
+<summary>🐌 Tiny Contributions (5)</summary>
 
 | PR # | Impact | Contributor | Description |
 |------|--------|-------------|-------------|
-| [#3127](https://github.com/tscircuit/svg.tscircuit.com/pull/3127) | 🐌 Tiny | tscircuitbot | Updates the tscircuit dependency from 0.0.3387 to 0.0.3388; no implementation changes are included. |
+| [#3128](https://github.com/tscircuit/svg.tscircuit.com/pull/3128) | 🐌 Tiny | tscircuitbot | Updates the pinned tscircuit package from 0.0.3388 to 0.0.3389; no other changes are shown. |
 | [#3126](https://github.com/tscircuit/svg.tscircuit.com/pull/3126) | 🐌 Tiny | tscircuitbot | Updates the tscircuit dependency from 0.0.3386 to 0.0.3387; no implementation changes are shown. |
+| [#3127](https://github.com/tscircuit/svg.tscircuit.com/pull/3127) | 🐌 Tiny | tscircuitbot | Updates the tscircuit dependency from 0.0.3387 to 0.0.3388; no implementation changes are included. |
 | [#3125](https://github.com/tscircuit/svg.tscircuit.com/pull/3125) | 🐌 Tiny | tscircuitbot | Updates the tscircuit dependency from 0.0.3384 to 0.0.3386; no implementation changes are included. |
 | [#3124](https://github.com/tscircuit/svg.tscircuit.com/pull/3124) | 🐌 Tiny | tscircuitbot | Updates the tscircuit dependency from 0.0.3383 to 0.0.3384; no other changes are shown. |
 
@@ -344,10 +350,12 @@ pie
 
 
 <details>
-<summary>🐌 Tiny Contributions (2)</summary>
+<summary>🐌 Tiny Contributions (4)</summary>
 
 | PR # | Impact | Contributor | Description |
 |------|--------|-------------|-------------|
+| [#37](https://github.com/tscircuit/bga-escape-routing-solver/pull/37) | 🐌 Tiny | AnasSarkiz | Adds a post-routing BGA staircase simplifier that replaces eligible alternating segments with fewer bends while preserving endpoints and checking copper clearance; also updates rotated-pad geometry and adds focused routing tests. |
+| [#36](https://github.com/tscircuit/bga-escape-routing-solver/pull/36) | 🐌 Tiny | AnasSarkiz | Adds a bounded post-routing search that can replace nearby BGA escapes with routes using fewer layer transitions, while preserving the original route unless wire length, bends, and continuous clearance constraints qualify. Includes focused clearance coverage and reports seven fewer physical vias across ten Core DDR boards. |
 | [#34](https://github.com/tscircuit/bga-escape-routing-solver/pull/34) | 🐌 Tiny | AnasSarkiz | Replaces site-by-site BGA surface reachability with a scanline span traversal, used by escape counting and surface-access checks. The PR reports faster full solves on ButterStick and i.MX6 while preserving routing results; reported timings vary on other cases. |
 | [#33](https://github.com/tscircuit/bga-escape-routing-solver/pull/33) | 🐌 Tiny | AnasSarkiz | Optimizes BGA escape-site counting when nets have existing vias, replacing continued weighted searches with a reachable-surface flood fill after the local search. Adds focused i.MX6 heap-work and ButterStick disconnected-via tests; reports substantial benchmark speedups while preserving routing outputs. |
 
@@ -396,10 +404,12 @@ pie
 
 
 <details>
-<summary>🐌 Tiny Contributions (6)</summary>
+<summary>🐌 Tiny Contributions (8)</summary>
 
 | PR # | Impact | Contributor | Description |
 |------|--------|-------------|-------------|
+| [#108](https://github.com/tscircuit/motorcontrol/pull/108) | 🐌 Tiny | seveibar | Updates the Motorcontrol Desktop pages macOS and Windows installer, signed-release, and checksum URLs to the bcbc4817aa64 release. This is a narrow download-link update, not a core runtime change. |
+| [#107](https://github.com/tscircuit/motorcontrol/pull/107) | 🐌 Tiny | seveibar | Adds firmware v0.6.0 runhold current controls for SS8812T motors, with safety checks and simulator support; updates the Motors dashboard and Desktop firmware image and spin-test requirements. |
 | [#105](https://github.com/tscircuit/motorcontrol/pull/105) | 🐌 Tiny | seveibar | Updates firmware-version checks and indicators, adds links to SS8812T flashing guidance, and clarifies desktop batch-update steps. It also adds an assertion covering SS8812T minimum-version comparisons and avoiding a mismatched firmware image. |
 | [#102](https://github.com/tscircuit/motorcontrol/pull/102) | 🐌 Tiny | seveibar | Updates the existing Motorcontrol Desktop landing page to promote single-motor simulation and controls, replace the walkthrough image and setup link, and point macOSWindows downloads and checksums to the signed release. The batch tool remains available in Desktop. |
 | [#106](https://github.com/tscircuit/motorcontrol/pull/106) | 🐌 Tiny | seveibar | Updates the Motorcontrol Desktop pages macOS and Windows installer, signed-release, and checksum URLs to the new release tag; generated HTML is refreshed accordingly. |
@@ -453,13 +463,15 @@ pie
 
 
 <details>
-<summary>🐌 Tiny Contributions (47)</summary>
+<summary>🐌 Tiny Contributions (50)</summary>
 
 | PR # | Impact | Description |
 |------|--------|-------------|
+| [#6850](https://github.com/tscircuit/tscircuit/pull/6850) | 🐌 Tiny | Automated package version bump from 0.0.3389 to 0.0.3390; no implementation changes. |
+| [#6849](https://github.com/tscircuit/tscircuit/pull/6849) | 🐌 Tiny | Automated update of tscircuit dependencies; no implementation changes are shown. |
+| [#6846](https://github.com/tscircuit/tscircuit/pull/6846) | 🐌 Tiny | Updates the package version from 0.0.3387 to 0.0.3388; no runtime implementation changes. |
 | [#6848](https://github.com/tscircuit/tscircuit/pull/6848) | 🐌 Tiny | Updates the package version from 0.0.3388 to 0.0.3389; no implementation changes are included. |
 | [#6847](https://github.com/tscircuit/tscircuit/pull/6847) | 🐌 Tiny | Automated update of tscircuit dependencies; no implementation changes are shown. |
-| [#6846](https://github.com/tscircuit/tscircuit/pull/6846) | 🐌 Tiny | Updates the package version from 0.0.3387 to 0.0.3388; no runtime implementation changes. |
 | [#6845](https://github.com/tscircuit/tscircuit/pull/6845) | 🐌 Tiny | Automated update of several tscircuit package versions in package.json; no implementation changes are shown. |
 | [#6844](https://github.com/tscircuit/tscircuit/pull/6844) | 🐌 Tiny | Updates the package version from 0.0.3386 to 0.0.3387; no implementation changes are included. |
 | [#6843](https://github.com/tscircuit/tscircuit/pull/6843) | 🐌 Tiny | Updates several tscircuit package versions; no implementation changes are included. |
@@ -493,8 +505,9 @@ pie
 | [#6688](https://github.com/tscircuit/runframe/pull/6688) | 🐌 Tiny | Updates the package version from 0.0.3403 to 0.0.3404; no runtime behavior changes are shown. |
 | [#6687](https://github.com/tscircuit/runframe/pull/6687) | 🐌 Tiny | Updates the tscircuiteval dependency from 0.0.1899 to 0.0.1900; no implementation changes are shown. |
 | [#6110](https://github.com/tscircuit/cli/pull/6110) | 🐌 Tiny | Updates the CLI package version from 0.1.2515 to 0.1.2516. |
-| [#3127](https://github.com/tscircuit/svg.tscircuit.com/pull/3127) | 🐌 Tiny | Updates the tscircuit dependency from 0.0.3387 to 0.0.3388; no implementation changes are included. |
+| [#3128](https://github.com/tscircuit/svg.tscircuit.com/pull/3128) | 🐌 Tiny | Updates the pinned tscircuit package from 0.0.3388 to 0.0.3389; no other changes are shown. |
 | [#3126](https://github.com/tscircuit/svg.tscircuit.com/pull/3126) | 🐌 Tiny | Updates the tscircuit dependency from 0.0.3386 to 0.0.3387; no implementation changes are shown. |
+| [#3127](https://github.com/tscircuit/svg.tscircuit.com/pull/3127) | 🐌 Tiny | Updates the tscircuit dependency from 0.0.3387 to 0.0.3388; no implementation changes are included. |
 | [#3125](https://github.com/tscircuit/svg.tscircuit.com/pull/3125) | 🐌 Tiny | Updates the tscircuit dependency from 0.0.3384 to 0.0.3386; no implementation changes are included. |
 | [#3124](https://github.com/tscircuit/svg.tscircuit.com/pull/3124) | 🐌 Tiny | Updates the tscircuit dependency from 0.0.3383 to 0.0.3384; no other changes are shown. |
 | [#4335](https://github.com/tscircuit/tscircuit-autorouter/pull/4335) | 🐌 Tiny | Updates the package version from 0.0.1189 to 0.0.1190; no implementation changes are included. |
@@ -550,11 +563,13 @@ pie
 | [#4330](https://github.com/tscircuit/tscircuit-autorouter/pull/4330) | 🐙 Minor | ⭐⭐ | Pins the BGA escape solver to a revision with bounded via search and scanline traversal, and updates autorouter escape eligibility so pads on allowed signal layers can start routing without a via. The caller fix restores the H616 clock handoff to its prior routing result. |
 
 <details>
-<summary>🐌 Tiny Contributions (3)</summary>
+<summary>🐌 Tiny Contributions (5)</summary>
 
 | PR # | Impact | Description |
 |------|--------|-------------|
 | [#6351](https://github.com/tscircuit/core/pull/6351) | 🐌 Tiny | Updates the development dependency tscircuitcapacity-autorouter from 0.0.1188 to 0.0.1189; the peer dependency is unchanged. The routing changes described are in the upstream package, not implemented in this repository. |
+| [#37](https://github.com/tscircuit/bga-escape-routing-solver/pull/37) | 🐌 Tiny | Adds a post-routing BGA staircase simplifier that replaces eligible alternating segments with fewer bends while preserving endpoints and checking copper clearance; also updates rotated-pad geometry and adds focused routing tests. |
+| [#36](https://github.com/tscircuit/bga-escape-routing-solver/pull/36) | 🐌 Tiny | Adds a bounded post-routing search that can replace nearby BGA escapes with routes using fewer layer transitions, while preserving the original route unless wire length, bends, and continuous clearance constraints qualify. Includes focused clearance coverage and reports seven fewer physical vias across ten Core DDR boards. |
 | [#34](https://github.com/tscircuit/bga-escape-routing-solver/pull/34) | 🐌 Tiny | Replaces site-by-site BGA surface reachability with a scanline span traversal, used by escape counting and surface-access checks. The PR reports faster full solves on ButterStick and i.MX6 while preserving routing results; reported timings vary on other cases. |
 | [#33](https://github.com/tscircuit/bga-escape-routing-solver/pull/33) | 🐌 Tiny | Optimizes BGA escape-site counting when nets have existing vias, replacing continued weighted searches with a reachable-surface flood fill after the local search. Adds focused i.MX6 heap-work and ButterStick disconnected-via tests; reports substantial benchmark speedups while preserving routing outputs. |
 
@@ -564,7 +579,7 @@ pie
 
 
 <details>
-<summary>🐌 Tiny Contributions (15)</summary>
+<summary>🐌 Tiny Contributions (17)</summary>
 
 | PR # | Impact | Description |
 |------|--------|-------------|
@@ -573,6 +588,8 @@ pie
 | [#77](https://github.com/tscircuit/skill/pull/77) | 🐌 Tiny | Adds a documentation recommendation to use tsci build --site for interactive browser previews. |
 | [#8](https://github.com/tscircuit/digikeysearch.tscircuit.com/pull/8) | 🐌 Tiny | Adds Cameras and Image Sensors categories with supplier-result classification, specification extraction, filters, JSON endpoints, category discovery, and imaging-specific result columns. Also makes category links searchable on the home page. |
 | [#2](https://github.com/tscircuit/mousersearch.tscircuit.com/pull/2) | 🐌 Tiny | Adds Cameras and Image Sensors categories to Mouser search, with category classification, imaging specifications and filters, JSON and HTML listings, category navigation, and D1 caching behavior. |
+| [#108](https://github.com/tscircuit/motorcontrol/pull/108) | 🐌 Tiny | Updates the Motorcontrol Desktop pages macOS and Windows installer, signed-release, and checksum URLs to the bcbc4817aa64 release. This is a narrow download-link update, not a core runtime change. |
+| [#107](https://github.com/tscircuit/motorcontrol/pull/107) | 🐌 Tiny | Adds firmware v0.6.0 runhold current controls for SS8812T motors, with safety checks and simulator support; updates the Motors dashboard and Desktop firmware image and spin-test requirements. |
 | [#105](https://github.com/tscircuit/motorcontrol/pull/105) | 🐌 Tiny | Updates firmware-version checks and indicators, adds links to SS8812T flashing guidance, and clarifies desktop batch-update steps. It also adds an assertion covering SS8812T minimum-version comparisons and avoiding a mismatched firmware image. |
 | [#102](https://github.com/tscircuit/motorcontrol/pull/102) | 🐌 Tiny | Updates the existing Motorcontrol Desktop landing page to promote single-motor simulation and controls, replace the walkthrough image and setup link, and point macOSWindows downloads and checksums to the signed release. The batch tool remains available in Desktop. |
 | [#106](https://github.com/tscircuit/motorcontrol/pull/106) | 🐌 Tiny | Updates the Motorcontrol Desktop pages macOS and Windows installer, signed-release, and checksum URLs to the new release tag; generated HTML is refreshed accordingly. |
