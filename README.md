@@ -46,27 +46,28 @@ The current week is shown below. There are 3 major sections:
 ```mermaid
 pie
     "tscircuit/tscircuit" : 14
-    "tscircuit/tscircuit.com" : 5
-    "tscircuit/eval" : 10
+    "tscircuit/tscircuit.com" : 6
+    "tscircuit/eval" : 12
     "tscircuit/runframe" : 10
     "tscircuit/cli" : 2
     "tscircuit/svg.tscircuit.com" : 6
     "tscircuit/tscircuit-autorouter" : 10
     "tscircuit/copper-pour-solver" : 4
+    "tscircuit/props" : 1
+    "tscircuit/jlcsearch" : 4
+    "tscircuit/circuit-json-to-jlcpcb-quote" : 1
+    "tscircuit/core" : 9
+    "tscircuit/tscircuit-desktop" : 1
     "tscircuit/bus-lanes-solver" : 8
-    "tscircuit/core" : 7
     "tscircuit/docs" : 1
     "tscircuit/skill" : 2
     "tscircuit/fanout-solver" : 1
     "tscircuit/bga-escape-routing-solver" : 4
     "tscircuit/basic-usbc-devices" : 4
-    "tscircuit/jlcsearch" : 4
     "tscircuit/digikeysearch.tscircuit.com" : 1
     "tscircuit/mousersearch.tscircuit.com" : 1
     "tscircuit/motorcontrol" : 8
     "tscircuit/devices.tscircuit.com" : 2
-    "tscircuit/circuit-json-to-jlcpcb-quote" : 1
-    "tscircuit/tscircuit-desktop" : 1
 ```
 
 ## Contributor Overview
@@ -76,8 +77,8 @@ pie
 | [ShiboSoftwareDev](#ShiboSoftwareDev) | 1 | 4 | 18 | 27 | ⭐⭐ |
 | [seveibar](#seveibar) | 0 | 0 | 18 | 12.5 | ⭐⭐ |
 | [AnasSarkiz](#AnasSarkiz) | 0 | 1 | 5 | 6.5 | ⭐ |
-| [imrishabh18](#imrishabh18) | 0 | 0 | 3 | 4 | ⭐ |
-| [rushabhcodes](#rushabhcodes) | 0 | 0 | 1 | 0.5 |  |
+| [imrishabh18](#imrishabh18) | 0 | 0 | 4 | 5 | ⭐ |
+| [rushabhcodes](#rushabhcodes) | 0 | 0 | 3 | 2.5 |  |
 | [tscircuitbot](#tscircuitbot) | 0 | 0 | 0 | 0 |  |
 
 ## Staff Pass Ratio (SPR)
@@ -99,44 +100,55 @@ pie
 |---|---|---|---|---|---|---|---|---|
 | [0hmX](#0hmX) | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 |
 | [Abse2001](#Abse2001) | 0 | 0 | 0 | 24 | 0 | 1 | 0 | 0 |
+| [adawatdev](#adawatdev) | 0 | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
 | [akoutionHellowWorld](#akoutionHellowWorld) | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
 | [Alden0x47756f](#Alden0x47756f) | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
 | [Aman4563](#Aman4563) | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
-| [AnasSarkiz](#AnasSarkiz) | 9 | 9 | 0 | 0 | 1 | 14 | 8 | 0 |
+| [AnasSarkiz](#AnasSarkiz) | 9 | 9 | 0 | 0 | 1 | 17 | 8 | 0 |
 | [ArneshBanerjee](#ArneshBanerjee) | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 0 |
 | [bekazuro](#bekazuro) | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
+| [bluexdev](#bluexdev) | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
 | [brainportagency040-tech](#brainportagency040-tech) | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | [cengjunxin411-code](#cengjunxin411-code) | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
 | [Chetansahney](#Chetansahney) | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
 | [CraftCamp1](#CraftCamp1) | 0 | 0 | 0 | 0 | 0 | 30 | 0 | 0 |
 | [darkfulqy](#darkfulqy) | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 |
-| [deveshreddyp](#deveshreddyp) | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
+| [deveshreddyp](#deveshreddyp) | 0 | 0 | 0 | 0 | 0 | 7 | 0 | 0 |
 | [dhruvmakhija2006-tech](#dhruvmakhija2006-tech) | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 0 |
 | [DigitalDystopia-369](#DigitalDystopia-369) | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 |
-| [dmulizhihui](#dmulizhihui) | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 0 |
 | [GokulPandi-M](#GokulPandi-M) | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
+| [gracelei1001-beep](#gracelei1001-beep) | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
 | [https-shubhamsahu](#https-shubhamsahu) | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
-| [imrishabh18](#imrishabh18) | 0 | 0 | 0 | 2 | 0 | 11 | 4 | 0 |
+| [iammisterrahul](#iammisterrahul) | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 |
+| [imrishabh18](#imrishabh18) | 0 | 0 | 0 | 3 | 1 | 11 | 5 | 0 |
 | [jkfee](#jkfee) | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
+| [jql039103-glitch](#jql039103-glitch) | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
 | [JRaamos](#JRaamos) | 3 | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
 | [maudie0308](#maudie0308) | 7 | 0 | 0 | 0 | 0 | 8 | 0 | 0 |
+| [miso466](#miso466) | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
 | [MoAccelerator](#MoAccelerator) | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
 | [MoshiSam](#MoshiSam) | 0 | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| [MustafaMulla29](#MustafaMulla29) | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
+| [Nukeys](#Nukeys) | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 0 |
 | [openai-lover](#openai-lover) | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 |
 | [qiushilong](#qiushilong) | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 |
-| [rushabhcodes](#rushabhcodes) | 3 | 1 | 0 | 0 | 0 | 12 | 1 | 0 |
+| [rushabhcodes](#rushabhcodes) | 5 | 4 | 0 | 0 | 0 | 12 | 3 | 0 |
 | [Scramers](#Scramers) | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 0 |
 | [seveibar](#seveibar) | 2 | 2 | 0 | 1 | 0 | 22 | 19 | 0 |
 | [shashwat282002](#shashwat282002) | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 |
 | [sheetwerk](#sheetwerk) | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
 | [ShiboSoftwareDev](#ShiboSoftwareDev) | 21 | 21 | 0 | 3 | 0 | 39 | 23 | 0 |
 | [siribi007-del](#siribi007-del) | 1 | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
-| [trixie010](#trixie010) | 1 | 0 | 1 | 0 | 0 | 2 | 0 | 0 |
-| [tscircuitbot](#tscircuitbot) | 0 | 0 | 0 | 0 | 0 | 68 | 53 | 0 |
+| [trixie010](#trixie010) | 6 | 0 | 2 | 0 | 0 | 5 | 0 | 0 |
+| [tscircuitbot](#tscircuitbot) | 0 | 0 | 0 | 0 | 0 | 73 | 56 | 0 |
 | [tusharrr5](#tusharrr5) | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 |
+| [Vanshikakhasat](#Vanshikakhasat) | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
+| [wbywby11](#wbywby11) | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 |
 | [xieluyao60-coder](#xieluyao60-coder) | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
-| [Xudafu678](#Xudafu678) | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 0 |
-| [Ynotfound](#Ynotfound) | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
+| [Xudafu678](#Xudafu678) | 0 | 0 | 0 | 0 | 0 | 13 | 0 | 0 |
+| [Ynotfound](#Ynotfound) | 0 | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| [yyyyuuu-codex](#yyyyuuu-codex) | 0 | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| [zhitongblog](#zhitongblog) | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
 
 ## Changes by Repository
 
@@ -148,8 +160,8 @@ pie
 
 | PR # | Impact | Contributor | Description |
 |------|--------|-------------|-------------|
-| [#6858](https://github.com/tscircuit/tscircuit/pull/6858) | 🐌 Tiny | tscircuitbot | Updates the package version from 0.0.3390 to 0.0.3391; no implementation changes are included. |
 | [#6857](https://github.com/tscircuit/tscircuit/pull/6857) | 🐌 Tiny | tscircuitbot | Automated update of tscircuit dependencies; no implementation changes are shown. |
+| [#6858](https://github.com/tscircuit/tscircuit/pull/6858) | 🐌 Tiny | tscircuitbot | Updates the package version from 0.0.3390 to 0.0.3391; no implementation changes are included. |
 | [#6850](https://github.com/tscircuit/tscircuit/pull/6850) | 🐌 Tiny | tscircuitbot | Automated package version bump from 0.0.3389 to 0.0.3390; no implementation changes. |
 | [#6849](https://github.com/tscircuit/tscircuit/pull/6849) | 🐌 Tiny | tscircuitbot | Automated update of tscircuit dependencies; no implementation changes are shown. |
 | [#6846](https://github.com/tscircuit/tscircuit/pull/6846) | 🐌 Tiny | tscircuitbot | Updates the package version from 0.0.3387 to 0.0.3388; no runtime implementation changes. |
@@ -169,10 +181,11 @@ pie
 
 
 <details>
-<summary>🐌 Tiny Contributions (5)</summary>
+<summary>🐌 Tiny Contributions (6)</summary>
 
 | PR # | Impact | Contributor | Description |
 |------|--------|-------------|-------------|
+| [#6264](https://github.com/tscircuit/tscircuit.com/pull/6264) | 🐌 Tiny | tscircuitbot | Updates the tscircuiteval dependency from 0.0.1904 to 0.0.1905; no project implementation changes are shown. |
 | [#6262](https://github.com/tscircuit/tscircuit.com/pull/6262) | 🐌 Tiny | tscircuitbot | Updates the tscircuiteval dependency from 0.0.1903 to 0.0.1904; no other changes are shown. |
 | [#6260](https://github.com/tscircuit/tscircuit.com/pull/6260) | 🐌 Tiny | tscircuitbot | Updates the tscircuiteval dependency from 0.0.1902 to 0.0.1903; no other changes are shown. |
 | [#6258](https://github.com/tscircuit/tscircuit.com/pull/6258) | 🐌 Tiny | tscircuitbot | Updates the tscircuiteval dependency from 0.0.1901 to 0.0.1902; no implementation changes are shown. |
@@ -185,10 +198,12 @@ pie
 
 
 <details>
-<summary>🐌 Tiny Contributions (10)</summary>
+<summary>🐌 Tiny Contributions (12)</summary>
 
 | PR # | Impact | Contributor | Description |
 |------|--------|-------------|-------------|
+| [#6372](https://github.com/tscircuit/eval/pull/6372) | 🐌 Tiny | tscircuitbot | Updates the package version from 0.0.1905 to 0.0.1906; no implementation changes. |
+| [#6371](https://github.com/tscircuit/eval/pull/6371) | 🐌 Tiny | tscircuitbot | Updates versions of capacity-autorouter, core, and bus-lanes-solver; no repository implementation changes are shown. |
 | [#6368](https://github.com/tscircuit/eval/pull/6368) | 🐌 Tiny | tscircuitbot | Bumps the tscircuiteval package version from 0.0.1904 to 0.0.1905; no implementation changes are shown. |
 | [#6367](https://github.com/tscircuit/eval/pull/6367) | 🐌 Tiny | tscircuitbot | Updates the tscircuitcore dependency from 0.0.2557 to 0.0.2558; no implementation changes are shown. |
 | [#6365](https://github.com/tscircuit/eval/pull/6365) | 🐌 Tiny | tscircuitbot | Updates the package version from 0.0.1903 to 0.0.1904; no implementation changes are included. |
@@ -291,6 +306,77 @@ pie
 
 </details>
 
+### [tscircuit/props](https://github.com/tscircuit/props)
+
+
+<details>
+<summary>🐌 Tiny Contributions (1)</summary>
+
+| PR # | Impact | Contributor | Description |
+|------|--------|-------------|-------------|
+| [#1154](https://github.com/tscircuit/props/pull/1154) | 🐌 Tiny | imrishabh18 | Adds minTraceClearance to the shared trace schema, accepting finite nonnegative millimeter values or unit strings across trace forms. This is parsing and type support only; Circuit JSON propagation and autorouter behavior are explicitly out of scope. |
+
+</details>
+
+### [tscircuit/jlcsearch](https://github.com/tscircuit/jlcsearch)
+
+
+<details>
+<summary>🐌 Tiny Contributions (4)</summary>
+
+| PR # | Impact | Contributor | Description |
+|------|--------|-------------|-------------|
+| [#699](https://github.com/tscircuit/jlcsearch/pull/699) | 🐌 Tiny | imrishabh18 | Changes live-stock crawl scheduling to prioritize observations nearing expiry, expired stock, and unverified parts; shares scans across catalog aliases and handles JLCPCBs 1,000-page limit without treating partial scans as complete. Adds focused crawl and query tests and updates the workflow and documentation. |
+| [#700](https://github.com/tscircuit/jlcsearch/pull/700) | 🐌 Tiny | imrishabh18 | Changes stock synchronization so expiration marks observations stale without deleting the last verified quantity. Newer checks, including zero, take precedence; confirmed supplier absence clears stock, while failed or inconclusive lookups retain the prior count and timestamp. |
+| [#698](https://github.com/tscircuit/jlcsearch/pull/698) | 🐌 Tiny | seveibar | Adds separate Cameras and Image Sensors catalog categories with classification, filtering, JSON endpoints, navigation, and refreshdatabase integration. |
+| [#708](https://github.com/tscircuit/jlcsearch/pull/708) | 🐌 Tiny | seveibar | Adds client-side, case-insensitive category filtering with an empty-results message to the homepage and populated Categories page. |
+
+</details>
+
+### [tscircuit/circuit-json-to-jlcpcb-quote](https://github.com/tscircuit/circuit-json-to-jlcpcb-quote)
+
+
+<details>
+<summary>🐌 Tiny Contributions (1)</summary>
+
+| PR # | Impact | Contributor | Description |
+|------|--------|-------------|-------------|
+| [#27](https://github.com/tscircuit/circuit-json-to-jlcpcb-quote/pull/27) | 🐌 Tiny | imrishabh18 | Separates PCB, installed-component, and packaging weight estimates, then applies assembly-specific DHLUPS freight models. Adds JLC part masscategory metadata and updates inner-copper-pour handling through a dependency upgrade. This is a substantial estimator feature, but not a broad or critical algorithm change. |
+
+</details>
+
+### [tscircuit/core](https://github.com/tscircuit/core)
+
+
+<details>
+<summary>🐌 Tiny Contributions (9)</summary>
+
+| PR # | Impact | Contributor | Description |
+|------|--------|-------------|-------------|
+| [#6360](https://github.com/tscircuit/core/pull/6360) | 🐌 Tiny | rushabhcodes | Changes Board.boardThickness so omitted flex-board thickness uses the manufacturing-specs default for the selected layer count, while explicit thickness and non-flex defaults are preserved. The test diff asserts 0.11 mm, despite the PR title and description saying 0.12 mm. |
+| [#6359](https://github.com/tscircuit/core/pull/6359) | 🐌 Tiny | rushabhcodes | Adds a focused reproduction for flex boards receiving the incorrect default thickness, plus a check that explicitly specified thickness remains unchanged. It does not include an implementation fix. |
+| [#6371](https://github.com/tscircuit/core/pull/6371) | 🐌 Tiny | ShiboSoftwareDev | Fixes shared-plane routing so via drops and copper use the routers exact drill coordinates rather than a nearby grid point, while preserving the lattice path up to the via. Separates trace and via clearance calculations and updates routing dependency versions. |
+| [#6368](https://github.com/tscircuit/core/pull/6368) | 🐌 Tiny | ShiboSoftwareDev | Updates shared-plane autorouting to support eligible via-in-pad routing, improve pad geometry and terminal handling, and pass drill exclusions and timing constraints to the negotiated router. Adds focused routing tests and a PCB snapshot. |
+| [#6364](https://github.com/tscircuit/core/pull/6364) | 🐌 Tiny | ShiboSoftwareDev | Fixes shared-plane routing so it can honor explicit copper depths, reserve pours on multiple inner layers, intersect routing-layer limits across buses, and use routed-pair length and carrier data for matching. It also updates solver dependencies and adds focused utility tests. |
+| [#6363](https://github.com/tscircuit/core/pull/6363) | 🐌 Tiny | ShiboSoftwareDev | Defaults omitted plated-hole drill offsets to zero for rectangular pads, preventing undefined coordinates from disrupting copper-pour cleanup while preserving explicit offsets. |
+| [#6352](https://github.com/tscircuit/core/pull/6352) | 🐌 Tiny | ShiboSoftwareDev | Adds a guarded shared-plane routing path that plans ground-plane escapes and matched bus routes together, then commits the coordinated routes across compatible local routing phases. It also checks whether inner-layer copper pours cover the board outline before enabling the path. |
+| [#6366](https://github.com/tscircuit/core/pull/6366) | 🐌 Tiny | ShiboSoftwareDev | Adds guidance to the autorouting preflight error message, recommending that users route buses first with the bus_lanes autorouter and linking to the routing guide. Updates the exact-message assertion for the existing over-50-traces case. |
+| [#6351](https://github.com/tscircuit/core/pull/6351) | 🐌 Tiny | AnasSarkiz | Updates the development dependency tscircuitcapacity-autorouter from 0.0.1188 to 0.0.1189; the peer dependency is unchanged. The routing changes described are in the upstream package, not implemented in this repository. |
+
+</details>
+
+### [tscircuit/tscircuit-desktop](https://github.com/tscircuit/tscircuit-desktop)
+
+
+<details>
+<summary>🐌 Tiny Contributions (1)</summary>
+
+| PR # | Impact | Contributor | Description |
+|------|--------|-------------|-------------|
+| [#75](https://github.com/tscircuit/tscircuit-desktop/pull/75) | 🐌 Tiny | rushabhcodes | Adds a Stackup tab to the desktop circuit viewer. It is available when both a PCB board and physical stackup are present; otherwise it remains muted with guidance. The viewer iframe is retained when switching to Stackup. |
+
+</details>
+
 ### [tscircuit/bus-lanes-solver](https://github.com/tscircuit/bus-lanes-solver)
 
 | PR # | Impact | Rating | Contributor | Description |
@@ -309,24 +395,6 @@ pie
 | [#473](https://github.com/tscircuit/bus-lanes-solver/pull/473) | 🐌 Tiny | ShiboSoftwareDev | Optimizes grid visibility checks by skipping continuous board-edge checks for convex outlines, while retaining them for concave outlines. Adds direct point-to-rectangle clearance checks for axis-aligned pads. Reported H616 solve time improves, though AM3352 timings are mixed and include a slower outer-layer solve. |
 | [#468](https://github.com/tscircuit/bus-lanes-solver/pull/468) | 🐌 Tiny | ShiboSoftwareDev | Adds carrier-escape recovery at each signals actual width, protects the last available plane-drop site, and adjusts coupled-pair tuning order for recovered escapes. The changes affect routing runtime behavior; the provided benchmark reports successful DDR and AM3352 routing but also increased median runtime in the AM3352 comparison. |
 | [#477](https://github.com/tscircuit/bus-lanes-solver/pull/477) | 🐌 Tiny | ShiboSoftwareDev | Adds an opt-in delay-balancing API for independent routed signal pairs. It measures endpoint-connected paths using per-layer and via delay rates, then attempts clearance-checked folds on the faster path; blocked adjustments fail without changing the callers routes. |
-
-</details>
-
-### [tscircuit/core](https://github.com/tscircuit/core)
-
-
-<details>
-<summary>🐌 Tiny Contributions (7)</summary>
-
-| PR # | Impact | Contributor | Description |
-|------|--------|-------------|-------------|
-| [#6371](https://github.com/tscircuit/core/pull/6371) | 🐌 Tiny | ShiboSoftwareDev | Fixes shared-plane routing so via drops and copper use the routers exact drill coordinates rather than a nearby grid point, while preserving the lattice path up to the via. Separates trace and via clearance calculations and updates routing dependency versions. |
-| [#6368](https://github.com/tscircuit/core/pull/6368) | 🐌 Tiny | ShiboSoftwareDev | Updates shared-plane autorouting to support eligible via-in-pad routing, improve pad geometry and terminal handling, and pass drill exclusions and timing constraints to the negotiated router. Adds focused routing tests and a PCB snapshot. |
-| [#6364](https://github.com/tscircuit/core/pull/6364) | 🐌 Tiny | ShiboSoftwareDev | Fixes shared-plane routing so it can honor explicit copper depths, reserve pours on multiple inner layers, intersect routing-layer limits across buses, and use routed-pair length and carrier data for matching. It also updates solver dependencies and adds focused utility tests. |
-| [#6363](https://github.com/tscircuit/core/pull/6363) | 🐌 Tiny | ShiboSoftwareDev | Defaults omitted plated-hole drill offsets to zero for rectangular pads, preventing undefined coordinates from disrupting copper-pour cleanup while preserving explicit offsets. |
-| [#6352](https://github.com/tscircuit/core/pull/6352) | 🐌 Tiny | ShiboSoftwareDev | Adds a guarded shared-plane routing path that plans ground-plane escapes and matched bus routes together, then commits the coordinated routes across compatible local routing phases. It also checks whether inner-layer copper pours cover the board outline before enabling the path. |
-| [#6366](https://github.com/tscircuit/core/pull/6366) | 🐌 Tiny | ShiboSoftwareDev | Adds guidance to the autorouting preflight error message, recommending that users route buses first with the bus_lanes autorouter and linking to the routing guide. Updates the exact-message assertion for the existing over-50-traces case. |
-| [#6351](https://github.com/tscircuit/core/pull/6351) | 🐌 Tiny | AnasSarkiz | Updates the development dependency tscircuitcapacity-autorouter from 0.0.1188 to 0.0.1189; the peer dependency is unchanged. The routing changes described are in the upstream package, not implemented in this repository. |
 
 </details>
 
@@ -397,21 +465,6 @@ pie
 
 </details>
 
-### [tscircuit/jlcsearch](https://github.com/tscircuit/jlcsearch)
-
-
-<details>
-<summary>🐌 Tiny Contributions (4)</summary>
-
-| PR # | Impact | Contributor | Description |
-|------|--------|-------------|-------------|
-| [#698](https://github.com/tscircuit/jlcsearch/pull/698) | 🐌 Tiny | seveibar | Adds separate Cameras and Image Sensors catalog categories with classification, filtering, JSON endpoints, navigation, and refreshdatabase integration. |
-| [#708](https://github.com/tscircuit/jlcsearch/pull/708) | 🐌 Tiny | seveibar | Adds client-side, case-insensitive category filtering with an empty-results message to the homepage and populated Categories page. |
-| [#699](https://github.com/tscircuit/jlcsearch/pull/699) | 🐌 Tiny | imrishabh18 | Changes live-stock crawl scheduling to prioritize observations nearing expiry, expired stock, and unverified parts; shares scans across catalog aliases and handles JLCPCBs 1,000-page limit without treating partial scans as complete. Adds focused crawl and query tests and updates the workflow and documentation. |
-| [#700](https://github.com/tscircuit/jlcsearch/pull/700) | 🐌 Tiny | imrishabh18 | Changes stock synchronization so expiration marks observations stale without deleting the last verified quantity. Newer checks, including zero, take precedence; confirmed supplier absence clears stock, while failed or inconclusive lookups retain the prior count and timestamp. |
-
-</details>
-
 ### [tscircuit/digikeysearch.tscircuit.com](https://github.com/tscircuit/digikeysearch.tscircuit.com)
 
 
@@ -468,42 +521,18 @@ pie
 
 </details>
 
-### [tscircuit/circuit-json-to-jlcpcb-quote](https://github.com/tscircuit/circuit-json-to-jlcpcb-quote)
-
-
-<details>
-<summary>🐌 Tiny Contributions (1)</summary>
-
-| PR # | Impact | Contributor | Description |
-|------|--------|-------------|-------------|
-| [#27](https://github.com/tscircuit/circuit-json-to-jlcpcb-quote/pull/27) | 🐌 Tiny | imrishabh18 | Separates PCB, installed-component, and packaging weight estimates, then applies assembly-specific DHLUPS freight models. Adds JLC part masscategory metadata and updates inner-copper-pour handling through a dependency upgrade. This is a substantial estimator feature, but not a broad or critical algorithm change. |
-
-</details>
-
-### [tscircuit/tscircuit-desktop](https://github.com/tscircuit/tscircuit-desktop)
-
-
-<details>
-<summary>🐌 Tiny Contributions (1)</summary>
-
-| PR # | Impact | Contributor | Description |
-|------|--------|-------------|-------------|
-| [#75](https://github.com/tscircuit/tscircuit-desktop/pull/75) | 🐌 Tiny | rushabhcodes | Adds a Stackup tab to the desktop circuit viewer. It is available when both a PCB board and physical stackup are present; otherwise it remains muted with guidance. The viewer iframe is retained when switching to Stackup. |
-
-</details>
-
 ## Changes by Contributor
 
 ### [tscircuitbot](https://github.com/tscircuitbot)
 
 
 <details>
-<summary>🐌 Tiny Contributions (53)</summary>
+<summary>🐌 Tiny Contributions (56)</summary>
 
 | PR # | Impact | Description |
 |------|--------|-------------|
-| [#6858](https://github.com/tscircuit/tscircuit/pull/6858) | 🐌 Tiny | Updates the package version from 0.0.3390 to 0.0.3391; no implementation changes are included. |
 | [#6857](https://github.com/tscircuit/tscircuit/pull/6857) | 🐌 Tiny | Automated update of tscircuit dependencies; no implementation changes are shown. |
+| [#6858](https://github.com/tscircuit/tscircuit/pull/6858) | 🐌 Tiny | Updates the package version from 0.0.3390 to 0.0.3391; no implementation changes are included. |
 | [#6850](https://github.com/tscircuit/tscircuit/pull/6850) | 🐌 Tiny | Automated package version bump from 0.0.3389 to 0.0.3390; no implementation changes. |
 | [#6849](https://github.com/tscircuit/tscircuit/pull/6849) | 🐌 Tiny | Automated update of tscircuit dependencies; no implementation changes are shown. |
 | [#6846](https://github.com/tscircuit/tscircuit/pull/6846) | 🐌 Tiny | Updates the package version from 0.0.3387 to 0.0.3388; no runtime implementation changes. |
@@ -516,11 +545,14 @@ pie
 | [#6841](https://github.com/tscircuit/tscircuit/pull/6841) | 🐌 Tiny | Updates the tscircuitcli dependency from 0.1.2515 to 0.1.2516; no implementation changes are shown. |
 | [#6840](https://github.com/tscircuit/tscircuit/pull/6840) | 🐌 Tiny | Updates the package version from 0.0.3384 to 0.0.3385; no implementation changes. |
 | [#6839](https://github.com/tscircuit/tscircuit/pull/6839) | 🐌 Tiny | Updates several tscircuit package versions in package.json; no implementation changes are included. |
+| [#6264](https://github.com/tscircuit/tscircuit.com/pull/6264) | 🐌 Tiny | Updates the tscircuiteval dependency from 0.0.1904 to 0.0.1905; no project implementation changes are shown. |
 | [#6262](https://github.com/tscircuit/tscircuit.com/pull/6262) | 🐌 Tiny | Updates the tscircuiteval dependency from 0.0.1903 to 0.0.1904; no other changes are shown. |
 | [#6260](https://github.com/tscircuit/tscircuit.com/pull/6260) | 🐌 Tiny | Updates the tscircuiteval dependency from 0.0.1902 to 0.0.1903; no other changes are shown. |
 | [#6258](https://github.com/tscircuit/tscircuit.com/pull/6258) | 🐌 Tiny | Updates the tscircuiteval dependency from 0.0.1901 to 0.0.1902; no implementation changes are shown. |
 | [#6256](https://github.com/tscircuit/tscircuit.com/pull/6256) | 🐌 Tiny | Updates the tscircuiteval dependency from 0.0.1900 to 0.0.1901; no implementation changes are shown. |
 | [#6254](https://github.com/tscircuit/tscircuit.com/pull/6254) | 🐌 Tiny | Updates the tscircuiteval dependency from 0.0.1899 to 0.0.1900; no implementation changes are shown. |
+| [#6372](https://github.com/tscircuit/eval/pull/6372) | 🐌 Tiny | Updates the package version from 0.0.1905 to 0.0.1906; no implementation changes. |
+| [#6371](https://github.com/tscircuit/eval/pull/6371) | 🐌 Tiny | Updates versions of capacity-autorouter, core, and bus-lanes-solver; no repository implementation changes are shown. |
 | [#6368](https://github.com/tscircuit/eval/pull/6368) | 🐌 Tiny | Bumps the tscircuiteval package version from 0.0.1904 to 0.0.1905; no implementation changes are shown. |
 | [#6367](https://github.com/tscircuit/eval/pull/6367) | 🐌 Tiny | Updates the tscircuitcore dependency from 0.0.2557 to 0.0.2558; no implementation changes are shown. |
 | [#6365](https://github.com/tscircuit/eval/pull/6365) | 🐌 Tiny | Updates the package version from 0.0.1903 to 0.0.1904; no implementation changes are included. |
@@ -555,6 +587,36 @@ pie
 | [#4332](https://github.com/tscircuit/tscircuit-autorouter/pull/4332) | 🐌 Tiny | Updates the package version from 0.0.1187 to 0.0.1188; no runtime implementation changes are included. |
 | [#186](https://github.com/tscircuit/copper-pour-solver/pull/186) | 🐌 Tiny | Updates the package version from 0.0.75 to 0.0.76; no implementation changes are included. |
 | [#188](https://github.com/tscircuit/copper-pour-solver/pull/188) | 🐌 Tiny | Updates the package version from 0.0.76 to 0.0.77; no implementation changes are included. |
+
+</details>
+
+### [imrishabh18](https://github.com/imrishabh18)
+
+
+<details>
+<summary>🐌 Tiny Contributions (5)</summary>
+
+| PR # | Impact | Description |
+|------|--------|-------------|
+| [#1154](https://github.com/tscircuit/props/pull/1154) | 🐌 Tiny | Adds minTraceClearance to the shared trace schema, accepting finite nonnegative millimeter values or unit strings across trace forms. This is parsing and type support only; Circuit JSON propagation and autorouter behavior are explicitly out of scope. |
+| [#699](https://github.com/tscircuit/jlcsearch/pull/699) | 🐌 Tiny | Changes live-stock crawl scheduling to prioritize observations nearing expiry, expired stock, and unverified parts; shares scans across catalog aliases and handles JLCPCBs 1,000-page limit without treating partial scans as complete. Adds focused crawl and query tests and updates the workflow and documentation. |
+| [#700](https://github.com/tscircuit/jlcsearch/pull/700) | 🐌 Tiny | Changes stock synchronization so expiration marks observations stale without deleting the last verified quantity. Newer checks, including zero, take precedence; confirmed supplier absence clears stock, while failed or inconclusive lookups retain the prior count and timestamp. |
+| [#6109](https://github.com/tscircuit/cli/pull/6109) | 🐌 Tiny | Updates the pinned JLCPCB quote estimator from 0.0.7 to 0.0.8 and adjusts the expected price-table date in the quote test. The PR contains no implementation changes in this repository. |
+| [#27](https://github.com/tscircuit/circuit-json-to-jlcpcb-quote/pull/27) | 🐌 Tiny | Separates PCB, installed-component, and packaging weight estimates, then applies assembly-specific DHLUPS freight models. Adds JLC part masscategory metadata and updates inner-copper-pour handling through a dependency upgrade. This is a substantial estimator feature, but not a broad or critical algorithm change. |
+
+</details>
+
+### [rushabhcodes](https://github.com/rushabhcodes)
+
+
+<details>
+<summary>🐌 Tiny Contributions (3)</summary>
+
+| PR # | Impact | Description |
+|------|--------|-------------|
+| [#6360](https://github.com/tscircuit/core/pull/6360) | 🐌 Tiny | Changes Board.boardThickness so omitted flex-board thickness uses the manufacturing-specs default for the selected layer count, while explicit thickness and non-flex defaults are preserved. The test diff asserts 0.11 mm, despite the PR title and description saying 0.12 mm. |
+| [#6359](https://github.com/tscircuit/core/pull/6359) | 🐌 Tiny | Adds a focused reproduction for flex boards receiving the incorrect default thickness, plus a check that explicitly specified thickness remains unchanged. It does not include an implementation fix. |
+| [#75](https://github.com/tscircuit/tscircuit-desktop/pull/75) | 🐌 Tiny | Adds a Stackup tab to the desktop circuit viewer. It is available when both a PCB board and physical stackup are present; otherwise it remains muted with guidance. The viewer iframe is retained when switching to Stackup. |
 
 </details>
 
@@ -640,33 +702,6 @@ pie
 | [#22](https://github.com/tscircuit/basic-usbc-devices/pull/22) | 🐌 Tiny | Adds a standalone USB-C-powered, timed electromagnet board, its firmware and host control utility, and assemblysourcing documentation. The board is a new practical circuit design; the PR also adds a component footprint for the hand-installed magnet and build integration. |
 | [#17](https://github.com/tscircuit/devices.tscircuit.com/pull/17) | 🐌 Tiny | Removes the categorical above-9-V safety warning from the NEMA17-CH32 guide and updates its PDF; the default setup instructions and measurement data remain unchanged. |
 | [#16](https://github.com/tscircuit/devices.tscircuit.com/pull/16) | 🐌 Tiny | Adds measured no-load power characteristics and a safety recommendation to the NEMA17 guide and datasheet; no runtime implementation changes. |
-
-</details>
-
-### [imrishabh18](https://github.com/imrishabh18)
-
-
-<details>
-<summary>🐌 Tiny Contributions (4)</summary>
-
-| PR # | Impact | Description |
-|------|--------|-------------|
-| [#699](https://github.com/tscircuit/jlcsearch/pull/699) | 🐌 Tiny | Changes live-stock crawl scheduling to prioritize observations nearing expiry, expired stock, and unverified parts; shares scans across catalog aliases and handles JLCPCBs 1,000-page limit without treating partial scans as complete. Adds focused crawl and query tests and updates the workflow and documentation. |
-| [#700](https://github.com/tscircuit/jlcsearch/pull/700) | 🐌 Tiny | Changes stock synchronization so expiration marks observations stale without deleting the last verified quantity. Newer checks, including zero, take precedence; confirmed supplier absence clears stock, while failed or inconclusive lookups retain the prior count and timestamp. |
-| [#6109](https://github.com/tscircuit/cli/pull/6109) | 🐌 Tiny | Updates the pinned JLCPCB quote estimator from 0.0.7 to 0.0.8 and adjusts the expected price-table date in the quote test. The PR contains no implementation changes in this repository. |
-| [#27](https://github.com/tscircuit/circuit-json-to-jlcpcb-quote/pull/27) | 🐌 Tiny | Separates PCB, installed-component, and packaging weight estimates, then applies assembly-specific DHLUPS freight models. Adds JLC part masscategory metadata and updates inner-copper-pour handling through a dependency upgrade. This is a substantial estimator feature, but not a broad or critical algorithm change. |
-
-</details>
-
-### [rushabhcodes](https://github.com/rushabhcodes)
-
-
-<details>
-<summary>🐌 Tiny Contributions (1)</summary>
-
-| PR # | Impact | Description |
-|------|--------|-------------|
-| [#75](https://github.com/tscircuit/tscircuit-desktop/pull/75) | 🐌 Tiny | Adds a Stackup tab to the desktop circuit viewer. It is available when both a PCB board and physical stackup are present; otherwise it remains muted with guidance. The viewer iframe is retained when switching to Stackup. |
 
 </details>
 
