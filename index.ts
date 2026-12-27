@@ -23,6 +23,7 @@ import { postMergeComment } from "lib/notifications/notify-pr-change"
 import { SENIOR_STAFF_USERNAMES } from "lib/constants"
 import type { AnalyzedPR, ContributorStats } from "lib/types"
 import { fetchCodeownersFile } from "lib/utils/code-owner-utils"
+import { isPrReviewed } from "lib/utils/is-pr-reviewed"
 
 export interface GenerateOverviewOptions {
   updateReadme?: boolean
@@ -62,6 +63,9 @@ export async function generateOverview(
     console.log(`Found ${repoOwners.length} repo owners`)
     const prsWithReviews = await getAllPRs(repo, startDate, currentTime)
     console.log(`Found ${prsWithReviews.length} total PRs`)
+    const reviewedPrNumbers = new Set(
+      prsWithReviews.filter(isPrReviewed).map((pr) => pr.number),
+    )
     for (const pr of prsWithReviews) {
       if (pr.user.login.includes("renovate")) {
         continue
@@ -199,6 +203,10 @@ export async function generateOverview(
           pr.user.login.includes("renovate") ||
           pr.user.login.includes("[bot]")
         ) {
+          return null
+        }
+        if (!reviewedPrNumbers.has(pr.number)) {
+          console.log(`Skipping unreviewed PR #${pr.number} in ${repo}`)
           return null
         }
 
