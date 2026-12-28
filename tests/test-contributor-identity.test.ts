@@ -3,10 +3,30 @@ import {
   createEmptyContributorStats,
   getOrCreateContributorStats,
   getPrsWithCurrentContributorLogins,
+  isRenovateAccount,
   mergeContributorStatsByGitHubId,
   resolveContributorIdentity,
 } from "../lib/contributor-identity"
 import type { AnalyzedPR } from "../lib/types"
+
+describe("Renovate account filtering", () => {
+  test("keeps contributors with renovate in their login", () => {
+    expect(isRenovateAccount("renovate-a-shed")).toBe(false)
+    expect(isRenovateAccount("renovated")).toBe(false)
+    expect(isRenovateAccount("we-renovate")).toBe(false)
+  })
+
+  test("recognizes service accounts and app logins regardless of case", () => {
+    expect(isRenovateAccount("renovate")).toBe(true)
+    expect(isRenovateAccount("Renovate-Bot")).toBe(true)
+    expect(isRenovateAccount("renovate[bot]")).toBe(true)
+    expect(isRenovateAccount("Forking-Renovate[bot]")).toBe(true)
+  })
+
+  test("leaves other bots to the existing bot filter", () => {
+    expect(isRenovateAccount("dependabot[bot]")).toBe(false)
+  })
+})
 
 describe("GitHub contributor identity", () => {
   test("uses the durable account ID when a login changes", () => {
