@@ -6,6 +6,15 @@ export interface GitHubUserIdentity {
   login: string
 }
 
+export function isRenovateAccount(login: string): boolean {
+  const name = login.toLowerCase()
+  return (
+    name === "renovate" ||
+    name === "renovate-bot" ||
+    (name.endsWith("[bot]") && name.includes("renovate"))
+  )
+}
+
 export interface ContributorIdentity {
   contributorIdentityKey: string
   githubId?: number
