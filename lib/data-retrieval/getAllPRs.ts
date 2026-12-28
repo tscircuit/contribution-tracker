@@ -1,5 +1,8 @@
 import { octokit } from "lib/sdks"
-import { resolveContributorIdentity } from "../contributor-identity"
+import {
+  isRenovateAccount,
+  resolveContributorIdentity,
+} from "../contributor-identity"
 import type { PullRequestWithReviews, ReviewerStats } from "../types"
 import { batchProcess } from "../utils/batch-process"
 
@@ -31,7 +34,7 @@ export async function getAllPRs(
   const currentTimeMs = currentTime.getTime()
   const filteredPRs = prs.filter((pr) => {
     if (!pr.user) return false
-    if (pr.user.login.includes("renovate")) return false
+    if (isRenovateAccount(pr.user.login)) return false
     const createdDate = pr.created_at ? new Date(pr.created_at) : null
     const mergedDate = pr.merged_at ? new Date(pr.merged_at) : null
     const createdInRange =
