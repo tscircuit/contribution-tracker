@@ -7,6 +7,7 @@ import { generateMarkdown } from "lib/data-processing/generateMarkdown"
 import {
   getOrCreateContributorStats,
   getPrsWithCurrentContributorLogins,
+  isRenovateAccount,
   mergeContributorStatsByGitHubId,
 } from "lib/contributor-identity"
 import {
@@ -63,7 +64,7 @@ export async function generateOverview(
     const prsWithReviews = await getAllPRs(repo, startDate, currentTime)
     console.log(`Found ${prsWithReviews.length} total PRs`)
     for (const pr of prsWithReviews) {
-      if (pr.user.login.includes("renovate")) {
+      if (isRenovateAccount(pr.user.login)) {
         continue
       }
 
@@ -195,10 +196,7 @@ export async function generateOverview(
     console.log(`Found ${mergedPrs.length} merged PRs`)
     const mergedPrsWithAnalysisResults = await Promise.all(
       mergedPrs.map(async (pr) => {
-        if (
-          pr.user.login.includes("renovate") ||
-          pr.user.login.includes("[bot]")
-        ) {
+        if (isRenovateAccount(pr.user.login) || pr.user.login.includes("[bot]")) {
           return null
         }
 
