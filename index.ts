@@ -1,6 +1,7 @@
 import { pr_attribute_schema } from "lib/ai-stuff/pr-attributes"
 import * as fs from "fs"
 import { analyzePRWithAI } from "lib/ai-stuff/analyze-pr"
+import { isOpenAiQuotaExhausted } from "lib/ai-stuff/sdk"
 import { getContributionOverviewWindow } from "lib/ai/date-utils"
 import { replaceCurrentWeekReadme } from "lib/data-processing/current-week-readme"
 import { generateMarkdown } from "lib/data-processing/generateMarkdown"
@@ -222,6 +223,9 @@ export async function generateOverview(
         }
 
         const analysis = await analyzePRWithAI(pr, repo).catch((e) => {
+          if (isOpenAiQuotaExhausted(e)) {
+            throw new Error("OpenAI credits exhausted during PR analysis")
+          }
           console.error(
             `Error analyzing PR #${pr.number} - ${pr.title} by ${pr.user.login} in ${repo}`,
             e,

@@ -46,6 +46,7 @@ export async function analyzePRWithAI(
   })
   return {
     ...attributes,
+    evaluation_model: result.response.modelId,
     description: cleanDescription(result.object.description),
     user: pr.user,
     html_url: pr.html_url,
