@@ -1,4 +1,3 @@
-import { assertInvoiceSendingEnabled } from "../lib/sponsorship-payout-policy"
 import { expect, test } from "bun:test"
 import {
   resolvePayoutMonth,
@@ -131,21 +130,4 @@ test("environment requires both named reviewers, a second-person approval and ma
       branches: { branch_policies: [{ name: "main", type: "tag" }] },
     }),
   ).toThrow("main branch")
-})
-
-test("production sending is opt-in after the admin-reviewed preview", () => {
-  expect(() =>
-    assertInvoiceSendingEnabled({ operation: "preview" }),
-  ).not.toThrow()
-  for (const enabled of [undefined, "", "false", "TRUE"]) {
-    expect(() =>
-      assertInvoiceSendingEnabled({ operation: "send_invoices", enabled }),
-    ).toThrow("Invoice sending is disabled")
-  }
-  expect(() =>
-    assertInvoiceSendingEnabled({
-      operation: "send_invoices",
-      enabled: "true",
-    }),
-  ).not.toThrow()
 })

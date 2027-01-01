@@ -36,6 +36,6 @@ Use **Actions → Sponsorship Payouts** on **main**. Enter a month as `YYYY-MM`,
 
 Choose **preview** to inspect the current CSV amounts and expense history, or **send_invoices** to create invitations for every eligible contributor in that month's CSV. The source is always `sponsorships/YYYY-MM.csv`, including staff edits. Profiles must match the contributor's verified GitHub identity.
 
-Only seveibar and Abse2001 can authorize runs and reruns. The protected `sponsorship-payouts` environment requires the other authorized reviewer's approval before accessing the payment token. The old September/October test actions are removed.
+Only seveibar and Abse2001 can authorize runs and reruns. The protected `opencollective-payouts` environment requires the other authorized reviewer's approval before accessing the payment token. The old September/October test actions are removed.
 
 See the [production payout guide](./sponsorship-payouts.md) for the required admin setup, month selection, snapshot validation, batch results and duplicate protection. Creation requests notification; delivery is not guaranteed. Expense approval and transfers remain in Open Collective, and bank/tax details stay in its private forms.
